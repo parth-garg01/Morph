@@ -145,3 +145,13 @@ def test_capture_environment_assembles_full_profile():
     restored = type(profile).model_validate_json(profile.model_dump_json())
     assert restored == profile
 
+
+
+def test_capture_survives_a_psutil_without_cpu_freq(monkeypatch):
+    """Apple-silicon builds of psutil have no cpu_freq; capture must not crash."""
+    import psutil
+
+    from morph.profiler.collectors.cpu import collect_cpu
+
+    monkeypatch.delattr(psutil, "cpu_freq", raising=False)
+    assert collect_cpu().clock_mhz.value is None

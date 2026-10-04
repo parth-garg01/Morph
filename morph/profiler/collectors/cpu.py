@@ -9,7 +9,12 @@ from morph.schema.profile import CPUInfo, FieldStatus, ProfileField
 
 def collect_cpu() -> CPUInfo:
     clock_mhz = None
-    freq = psutil.cpu_freq()
+    # psutil does not ship cpu_freq on every platform (Apple-silicon builds
+    # lack it) and it can fail where it exists; the clock speed is optional.
+    try:
+        freq = psutil.cpu_freq()
+    except (AttributeError, NotImplementedError, OSError):
+        freq = None
     if freq is not None:
         clock_mhz = round(freq.max or freq.current)
 
