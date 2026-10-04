@@ -144,3 +144,14 @@ class EnvironmentProfile(BaseModel):
         if problems:
             raise ValueError("; ".join(problems))
         return self
+
+
+#: Every "<section>.<field>" a profile can carry.
+PROFILE_FIELD_PATHS: frozenset[str] = frozenset(
+    f"{section}.{name}"
+    for section, model in (
+        ("os", OSInfo), ("cpu", CPUInfo), ("memory", MemoryInfo), ("locale", LocaleInfo),
+        ("filesystem", FilesystemInfo), ("network", NetworkInfo), ("process", ProcessInfo),
+    )
+    for name in model.model_fields
+)

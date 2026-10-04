@@ -75,9 +75,14 @@ def _locate(path_or_id: Path | str, base_dir: Path | str | None) -> Path:
 def save_regression(
     artifact: RegressionArtifact,
     base_dir: Path | str | None = None,
+    overwrite: bool = True,
 ) -> Path:
-    """Save a RegressionArtifact as a structured directory bundle under base_dir/regression_id."""
+    """Save a RegressionArtifact as a structured directory bundle under base_dir/regression_id.
+
+    With ``overwrite=False`` an existing bundle raises ``FileExistsError``."""
     target_dir = resolve_id(artifact.regression_id, base_dir)
+    if not overwrite and (target_dir / "command.json").exists():
+        raise FileExistsError(f"Regression '{artifact.regression_id}' already exists")
     target_dir.mkdir(parents=True, exist_ok=True)
 
     # 1. environment.json

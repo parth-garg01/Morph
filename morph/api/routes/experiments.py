@@ -13,6 +13,7 @@ from collections import OrderedDict
 from typing import Literal
 
 from fastapi import APIRouter, HTTPException
+from fastapi.responses import JSONResponse
 from pydantic import Field, field_validator, model_validator
 
 from morph.api import defaults, service
@@ -20,6 +21,7 @@ from morph.api.routes.ws import manager
 from morph.api.validation import IdPath
 from morph.schema.events import TrialEvent
 from morph.schema.experiment import ExperimentConfig, ExperimentResult
+from morph.schema.profile import PROFILE_FIELD_PATHS
 
 router = APIRouter()
 jobs = service.JobRegistry()
@@ -74,6 +76,15 @@ class ExperimentRequest(ExperimentConfig):
 
     @model_validator(mode="after")
     def _needs_target(self) -> ExperimentRequest:
+        if self.target_profile is None and self.profile_id:
+            from morph.api.routes.profiles import load_saved_profile
+
+            self.target_profile = load_saved_profile(self.profile_id)
+            if self.target_profile is None:
+                raise ValueError(f"no saved profile with id {self.profile_id!r}")
+        for path in self.parameters or []:
+            if path not in PROFILE_FIELD_PATHS:
+                raise ValueError(f"unknown parameter {path!r}: expected '<section>.<field>' of a profile")
         if self.target_profile is None:
             raise ValueError(
                 "target_profile is required: without a target there is no condition to isolate"
@@ -225,7 +236,15 @@ def list_experiments() -> list[dict]:
     responses={404: {"description": "Unknown or evicted experiment id"}},
 )
 def get_experiment(experiment_id: IdPath) -> ExperimentResult:
-    """Retrieve the result of a previously executed experiment."""
+    """Retrieve the result of a previously executed experiment.
+
+    A streamed experiment that has not produced a result answers **202** with
+    ``{"experiment_id", "status"}`` (``running``, or ``stopped`` once it was
+    cancelled or failed) so a client without a WebSocket can poll."""
+    if experiment_id not in _CACHE and manager.known(experiment_id):
+        job = jobs.get(experiment_id)
+        status = "running" if job is not None and job.running else "stopped"
+        return JSONResponse(status_code=202, content={"experiment_id": experiment_id, "status": status})
     if experiment_id not in _CACHE:
         raise HTTPException(status_code=404, detail=f"Experiment '{experiment_id}' not found")
     return _CACHE[experiment_id]

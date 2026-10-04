@@ -283,3 +283,25 @@ def test_threshold_validation():
     setup = client.post("/threshold", json={**base, "command": "no-such-binary-xyz", "max_trials": 2})
     assert setup.status_code == 422
     assert "setup error" in setup.json()["detail"]
+
+
+def test_saving_over_an_existing_profile_needs_overwrite(tmp_path, monkeypatch):
+    from fastapi.testclient import TestClient
+
+    from morph.api.app import create_app
+    from morph.api.routes import profiles
+    from morph.profiler.capture import capture_environment
+
+    monkeypatch.setattr(profiles, "PROFILES_DIR", tmp_path / "profiles")
+    client = TestClient(create_app())
+    body = {"id": "dup", "profile": capture_environment().model_dump(mode="json")}
+    assert client.post("/profiles", json=body).status_code == 200
+    assert client.post("/profiles", json=body).status_code == 409
+    assert client.post("/profiles", json={**body, "overwrite": True}).status_code == 200
+    # profile_id resolves the saved profile; an unknown one and a bogus parameter are refused
+    exp = {"command": 'python -c "print(1)"', "max_rounds": 1}
+    assert client.post("/experiments", json={**exp, "profile_id": "dup"}).status_code == 200
+    assert client.post("/experiments", json={**exp, "profile_id": "nope"}).status_code == 422
+    bad = {**exp, "profile_id": "dup", "parameters": ["bogus.field"]}
+    assert client.post("/experiments", json=bad).status_code == 422
+    assert client.post("/export/invariant", json={"command": "true"}).status_code == 422

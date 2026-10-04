@@ -32,7 +32,8 @@ class BlameRequest(BaseModel):
 class ExportInvariantRequest(BaseModel):
     project_name: str = "service"
     command: str = Field(min_length=1)
-    safe_latency_ms: float = 160.0
+    # Required: a guardrail may only state a bound the caller actually measured.
+    safe_latency_ms: float = Field(ge=0)
     safe_packet_loss: float = Field(1.0, ge=0, le=100, description="Percent")
     safe_cpu_quota: float = 1.0
     param_name: str = "network.latency_ms"

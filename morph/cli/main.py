@@ -938,6 +938,7 @@ def save(
     base_dir: Path = typer.Option(
         Path(".morph/regressions"), "--dir", help="Where to write the bundle"
     ),
+    force: bool = typer.Option(False, "--force", help="Replace an existing bundle with the same id"),
 ):
     """Freeze a profile + command as a replayable regression bundle."""
     from morph.api.validation import validate_id
@@ -957,7 +958,10 @@ def save(
         expected_max_failure_rate=max_failure_rate,
         failure_signature=failure_signature,
     )
-    out = save_regression(artifact, base_dir=base_dir)
+    try:
+        out = save_regression(artifact, base_dir=base_dir, overwrite=force)
+    except FileExistsError as exc:
+        _fail(f"{exc}; pass --force to replace it")
     console.print(f"[bold green]Saved regression bundle:[/bold green] {out}")
     console.print(f"  replay:  morph replay {regression_id}")
     console.print(f"  export:  morph export {regression_id} -o test_{regression_id}.py")

@@ -35,13 +35,18 @@ def get_all_regressions() -> list[RegressionArtifact]:
     "",
     response_model=dict,
     summary="Save a regression bundle",
-    responses={422: {"description": "Invalid regression_id (must match ^[A-Za-z0-9._-]{1,64}$)"}},
+    responses={
+        409: {"description": "The id exists; resend with ?overwrite=true to replace it"},
+        422: {"description": "Invalid regression_id (must match ^[A-Za-z0-9._-]{1,64}$)"},
+    },
 )
-def create_regression(artifact: RegressionArtifact) -> dict:
+def create_regression(artifact: RegressionArtifact, overwrite: bool = False) -> dict:
     """Save a new regression artifact under ``.morph/regressions/<regression_id>/``."""
     require_id(artifact.regression_id, what="regression_id")
     try:
-        path = save_regression(artifact)
+        path = save_regression(artifact, overwrite=overwrite)
+    except FileExistsError as exc:
+        raise HTTPException(status_code=409, detail=f"{exc}; add ?overwrite=true to replace it") from exc
     except OSError as exc:
         raise HTTPException(status_code=500, detail=f"Failed to save regression: {exc}") from exc
     return {"status": "created", "regression_id": artifact.regression_id, "path": str(path)}

@@ -19,6 +19,7 @@ class SaveProfileRequest(BaseModel):
     id: IdStr
     profile: EnvironmentProfile
     description: str | None = None
+    overwrite: bool = False
 
 
 def _profile_path(profile_id: str) -> Path:
@@ -29,6 +30,17 @@ def _profile_path(profile_id: str) -> Path:
     if root not in path.resolve().parents:
         raise HTTPException(status_code=422, detail=f"Invalid profile id {profile_id!r}")
     return path
+
+
+def load_saved_profile(profile_id: str) -> EnvironmentProfile | None:
+    """The profile saved under `profile_id`, or None. Raises ValueError on a bad id or file."""
+    from morph.api.validation import validate_id
+
+    validate_id(profile_id, what="profile id")
+    path = PROFILES_DIR / f"{profile_id}.json"
+    if not path.is_file():
+        return None
+    return EnvironmentProfile.model_validate_json(path.read_text(encoding="utf-8"))
 
 
 @router.post("/capture", response_model=EnvironmentProfile, summary="Capture this machine's profile")
@@ -46,11 +58,18 @@ def capture_current_profile() -> EnvironmentProfile:
     "",
     response_model=dict[str, str],
     summary="Save a profile",
-    responses={422: {"description": "Invalid id (must match ^[A-Za-z0-9._-]{1,64}$)"}},
+    responses={
+        409: {"description": "The id exists; resend with overwrite=true to replace it"},
+        422: {"description": "Invalid id (must match ^[A-Za-z0-9._-]{1,64}$)"},
+    },
 )
 def save_profile(req: SaveProfileRequest) -> dict[str, str]:
     """Save an environment profile to disk under ``.morph/profiles/<id>.json``."""
     target_file = _profile_path(req.id)
+    if target_file.exists() and not req.overwrite:
+        raise HTTPException(
+            status_code=409, detail=f"Profile '{req.id}' already exists; send overwrite=true to replace it"
+        )
     PROFILES_DIR.mkdir(parents=True, exist_ok=True)
     target_file.write_text(req.profile.model_dump_json(indent=2), encoding="utf-8")
     return {"id": req.id, "status": "saved", "path": str(target_file)}
