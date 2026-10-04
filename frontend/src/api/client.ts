@@ -69,6 +69,7 @@ function readDetail(text: string, fallback: string): string {
 
 /** Turn any thrown value into a sentence a person can act on. */
 export function errorMessage(err: unknown): string {
+  if (err instanceof ApiError && err.status === 409) return 'That name is already in use. Choose a different one.'
   if (err instanceof ApiError) return err.message
   if (err instanceof TypeError && /fetch/i.test(err.message)) {
     return 'Could not reach the Morph server. Start it with `morph serve` (or uvicorn morph.api.app:app).'
