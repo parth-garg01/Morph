@@ -39,6 +39,7 @@ from morph.projects import Project
 from morph.schema.project import ProjectInfo
 
 router = APIRouter()
+UPLOAD_PREFIX = "morph-project-"
 
 REPO_ROOT = Path(morph.__file__).resolve().parent.parent
 # Kept as a module attribute for test fixtures that isolate ~/.morph; the
@@ -241,7 +242,7 @@ async def upload_project(files: list[UploadFile] = File(...)) -> ProjectInfo:
     if len(files) > MAX_UPLOAD_FILES:
         raise HTTPException(status_code=413, detail=f"Upload exceeds {MAX_UPLOAD_FILES} files")
 
-    temp_root = Path(tempfile.mkdtemp(prefix="morph-project-"))
+    temp_root = Path(tempfile.mkdtemp(prefix=UPLOAD_PREFIX))
     total_bytes = 0
     try:
         for upload in files:
@@ -296,6 +297,10 @@ def use_local_project(req: LocalProjectRequest) -> ProjectInfo:
         raise HTTPException(status_code=404, detail=f"Path '{req.path}' does not exist")
     if not resolved.is_dir():
         raise HTTPException(status_code=400, detail=f"Path '{req.path}' is a file, not a directory")
+    for existing in registry.list_projects():
+        # Connecting the same directory again returns the project it already is.
+        if existing.source == "local" and Path(existing.path) == resolved:
+            return _as_info(existing)
     return _as_info(_connect(str(resolved), install=req.install, name=req.name))
 
 
@@ -403,8 +408,18 @@ def update_project(project_id: IdPath, req: ProjectUpdateRequest) -> ProjectInfo
     responses={404: {"description": "No such project"}},
 )
 def delete_project(project_id: IdPath) -> dict[str, bool]:
+    try:
+        project = registry.load(project_id)
+    except KeyError:
+        project = None
     if not registry.delete(project_id):
         raise HTTPException(status_code=404, detail=f"No project {project_id!r}")
+    # An upload lives in a temp folder this server created; nothing else owns
+    # it. A local directory is the user's and is never touched.
+    if project is not None and project.source == "upload":
+        folder = Path(project.path)
+        if folder.name.startswith(UPLOAD_PREFIX) and folder.parent == Path(tempfile.gettempdir()):
+            shutil.rmtree(folder, ignore_errors=True)
     return {"deleted": True}
 
 

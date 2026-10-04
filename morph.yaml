@@ -45,7 +45,8 @@ cloud:
   #
   # (MORPH_WORKER_* are aliases.) A run only goes to the worker on an explicit
   # `morph run --cloud`; tests and CI set MORPH_NO_NETWORK=1 and never connect.
-  host: "34.93.95.6"
+  # Kept out of the repository: set MORPH_CLOUD_HOST in .env (see .env.example).
+  host: ""
   user: "morph-worker"
   ssh_key: ~/.ssh/morph_gcp
 
