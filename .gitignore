@@ -20,6 +20,8 @@ eggs/
 .eggs/
 lib/
 lib64/
+# The Python rule above must not swallow the dashboard's own source folder.
+!frontend/src/lib/
 parts/
 sdist/
 var/
@@ -57,6 +59,7 @@ graphify-out/manifest.json
 Morph_Design_Spec.md
 Morph_PRD.md
 
-# local venv symlink (worktree) and runtime state
+# local venv symlink (worktree) and runtime state; regression bundles stay tracked
 .venv
-.morph/
+.morph/*
+!.morph/regressions/
