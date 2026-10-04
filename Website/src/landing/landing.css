@@ -550,6 +550,14 @@
   background: var(--glow-rose);
 }
 
+/* Always reachable, above the pinned journey, without scrolling the flight. */
+.open-app {
+  position: fixed;
+  top: max(1rem, env(safe-area-inset-top));
+  right: var(--edge);
+  z-index: 20;
+}
+
 .btn-primary:hover {
   background: var(--rose-soft);
   border-color: var(--rose-soft);

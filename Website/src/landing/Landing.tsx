@@ -65,6 +65,10 @@ function Journey() {
 
   return (
     <>
+      {/* `morph serve` puts this page at `/` and the dashboard at `/app`. */}
+      <a className="btn btn-primary open-app" href="/app">
+        Open the app
+      </a>
       <div className="journey-stage" ref={rootRef}>
         <Journey3D progress={progress} />
         <div className="journey-overlay">
@@ -276,6 +280,9 @@ function Products() {
 pip install -r requirements.txt && pip install -e .
 morph demo`}</code></pre>
         <div className="product-cta">
+          <a className="btn btn-primary" href="/app">
+            Open the app
+          </a>
           <a className="btn" href="https://github.com/Ad1th/Morph" target="_blank" rel="noreferrer">
             Star on GitHub
           </a>

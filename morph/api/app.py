@@ -203,6 +203,18 @@ def dashboard_dir() -> Path | None:
     return None
 
 
+def landing_dir() -> Path | None:
+    """The built landing page, if there is one: ``MORPH_LANDING_DIR`` when it
+    is set (and nothing else, so a deployment can point elsewhere or opt out),
+    otherwise ``Website/dist`` next to the package."""
+    explicit = os.environ.get("MORPH_LANDING_DIR")
+    directory = (
+        Path(explicit).expanduser() if explicit
+        else Path(__file__).resolve().parents[2] / "Website" / "dist"
+    )
+    return directory if (directory / "index.html").is_file() else None
+
+
 def _mount_dashboard(app: FastAPI) -> None:
     """Serve the built React dashboard from the same origin as the API.
 
@@ -211,28 +223,35 @@ def _mount_dashboard(app: FastAPI) -> None:
     file returns ``index.html`` so the dashboard's client-side routes
     (``/app/experiment`` ...) survive a reload. Registered last, so API
     routes always win.
+
+    When the landing page is built too (``cd Website && npm run build``) it
+    is the first thing a visitor sees: ``/`` serves it and the dashboard
+    lives under ``/app``. Both builds hash their asset names, so files are
+    looked up in the dashboard first and the landing second.
     """
     directory = dashboard_dir()
     if directory is None:
         return
     from fastapi.responses import FileResponse
-    from fastapi.staticfiles import StaticFiles
 
-    app.mount("/assets", StaticFiles(directory=directory / "assets"), name="dashboard-assets")
+    landing = landing_dir()
+    roots = [d for d in (directory, landing) if d is not None]
     index = directory / "index.html"
 
     @app.get("/{path:path}", include_in_schema=False)
     async def dashboard(path: str, request: Request) -> FileResponse:
-        candidate = (directory / path).resolve()
-        if path and candidate.is_file() and directory in candidate.parents:
-            return FileResponse(candidate)
+        for root in roots:
+            candidate = (root / path).resolve()
+            if path and candidate.is_file() and root in candidate.parents:
+                return FileResponse(candidate)
         # Only a browser navigation gets the SPA shell; an API client asking for
         # JSON at an unknown path still gets a 404 (and the TestClient does too).
         if "text/html" not in request.headers.get("accept", ""):
             raise HTTPException(status_code=404, detail="Not found")
         # The shell names the hashed bundle: never let a browser reuse an old
         # one, or a rebuilt dashboard keeps showing the previous build.
-        return FileResponse(index, headers={"Cache-Control": "no-cache"})
+        shell = landing / "index.html" if landing is not None and not path.strip("/") else index
+        return FileResponse(shell, headers={"Cache-Control": "no-cache"})
 
 
 app = create_app()

@@ -113,7 +113,7 @@ Three surfaces share one service layer:
 
 - **CLI**: everything above, with `--json` on every command for scripting.
 - **TUI**: `morph tui` is a full-screen console with live lanes, evidence tracks, the Bayesian boundary gauge and a verdict card. `morph tui --demo` replays a real run with no root, network or target app. See [`docs/tui.md`](docs/tui.md).
-- **GUI**: `morph serve` starts a local API and, after `npm run build`, serves the React dashboard from the same port (projects, run, experiment, threshold, regressions, environment diff). Hosting notes in [`docs/deployment.md`](docs/deployment.md).
+- **GUI**: `morph serve` starts a local API and, after `npm run build`, serves the React dashboard from the same port (projects, run, experiment, threshold, regressions, environment diff). Build the landing page as well (`cd Website && npm ci && npm run build`) and it becomes the first page at `/`, with the dashboard behind its "Open the app" button at `/app`. Hosting notes in [`docs/deployment.md`](docs/deployment.md).
 
 ---
 
