@@ -1,4 +1,13 @@
+import pytest
+
 from morph.runtime.adapters.base import BaseAdapter, ProxyAdapter
+
+
+@pytest.fixture(autouse=True)
+def _posix_timezone_export(monkeypatch):
+    """These tests pin the POSIX contract (TZ carries the IANA name); the
+    Windows form is covered by test_windows_tz_value and the profiler round trip."""
+    monkeypatch.setattr("morph.runtime.adapters.base.HOST_IS_WINDOWS", False)
 
 
 class DummyAdapter(BaseAdapter):
@@ -64,3 +73,11 @@ def test_proxy_adapter_capabilities_and_locale():
 
     adapter.cleanup()
     assert adapter.get_env_overrides() == {}
+
+
+def test_windows_tz_value_is_a_posix_offset_not_an_iana_name():
+    from morph.runtime.adapters.base import windows_tz_value
+
+    assert windows_tz_value("Asia/Kolkata") == "MRP-5:30"  # POSIX sign: east of UTC is negative
+    assert windows_tz_value("UTC") == "MRP+0"
+    assert windows_tz_value("India Standard Time") is None

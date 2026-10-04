@@ -18,12 +18,22 @@ from morph.schema.profile import FieldStatus
 
 
 @pytest.fixture(autouse=True)
+def _posix_timezone_export(monkeypatch):
+    """These tests pin the POSIX contract (TZ carries the IANA name); the
+    Windows form is covered by test_windows_tz_value and the profiler round trip."""
+    monkeypatch.setattr("morph.runtime.adapters.base.HOST_IS_WINDOWS", False)
+
+
+@pytest.fixture(autouse=True)
 def _no_subprocess(monkeypatch):
     """conftest sets MORPH_NO_NATIVE; this proves it -- any tc/dnctl/sudo call fails the test."""
 
     def boom(*a, **k):  # pragma: no cover - reaching this is the failure
         raise AssertionError(f"adapter spawned a subprocess in a unit test: {a[0]!r}")
 
+    import platform
+
+    platform.uname()  # on Windows the first call shells out to `ver`; it is not an adapter call
     monkeypatch.setattr(subprocess, "run", boom)
 
 

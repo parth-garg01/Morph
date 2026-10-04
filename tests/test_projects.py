@@ -161,12 +161,13 @@ def test_detect_command_none_when_unrecognised(tmp_path):
 
 def test_command_in_env_rewrites_python(tmp_path):
     venv = tmp_path / "venv"
-    (venv / "bin").mkdir(parents=True)
-    (venv / "bin" / "python").write_text("")
-    (venv / "bin" / "python").chmod(0o755)
+    py = runenv.venv_python(venv)
+    py.parent.mkdir(parents=True)
+    py.write_text("")
+    py.chmod(0o755)
 
     out = runenv.command_in_env("python3 main.py --x 1", venv)
-    assert out.startswith(f'"{venv / "bin" / "python"}" main.py --x 1')
+    assert out.startswith(f'"{py}" main.py --x 1')
     assert runenv.command_in_env("npm test", venv) == "npm test"
     assert runenv.command_in_env("python3 main.py", None) == "python3 main.py"
 
@@ -199,13 +200,14 @@ def test_command_in_env_rewrites_console_script(tmp_path):
     venv = tmp_path / "venv"
     bindir = venv / ("Scripts" if __import__("sys").platform == "win32" else "bin")
     bindir.mkdir(parents=True)
-    (bindir / "python").write_text("")
+    py = runenv.venv_python(venv)
+    py.write_text("")
     (bindir / "mytool").write_text("")
 
     out = runenv.command_in_env("mytool --help", venv)
     assert out == f'"{bindir / "mytool"}" --help'
     # pytest -> module form under the venv python
-    assert runenv.command_in_env("pytest -q tests", venv).startswith(f'"{bindir / "python"}" -m pytest')
+    assert runenv.command_in_env("pytest -q tests", venv).startswith(f'"{py}" -m pytest')
     # an unknown bare command is left alone
     assert runenv.command_in_env("make run", venv) == "make run"
 

@@ -2,9 +2,9 @@
 
 There is no Job Object wiring (it needs pywin32, a dependency this project does
 not have), so CPU and memory travel as runtime hints and are reported APPROXIMATED. The MSVC
-CRT ignores LC_ALL/TZ, so locale and timezone are APPROXIMATED: a target that
-reads the variables itself (apps/locale_parse) honours them, `setlocale(LC_ALL,
-"")` does not.
+CRT ignores LC_ALL, so the locale is APPROXIMATED: a target that reads the
+variable itself (apps/locale_parse) honours it, `setlocale(LC_ALL, "")` does
+not. TZ is exported as a fixed POSIX offset (see `_apply_windows_timezone`).
 """
 
 from __future__ import annotations
@@ -87,9 +87,10 @@ class WindowsAdapter(BaseAdapter):
             locale_detail="LC_ALL/LANG exported, but the MSVC CRT ignores them; "
                           "only targets that read the variables themselves honour it",
         )
-        if timezone:
+        if timezone and self._fidelity["locale.timezone"].status == FieldStatus.REPRODUCED:
+            # Only reachable when this adapter is driven from a non-Windows host (tests).
             self._note("locale.timezone", FieldStatus.APPROXIMATED, "env",
-                       "TZ exported, but the MSVC CRT does not read IANA names")
+                       "TZ exported as a fixed offset on Windows; DST transitions are not reproduced")
 
     def cleanup(self) -> None:
         if self._proxy is not None:

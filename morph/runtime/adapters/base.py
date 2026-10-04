@@ -11,6 +11,9 @@ from typing import TYPE_CHECKING, Any
 
 from morph.schema.profile import FieldStatus
 
+#: The child runs on this host, so its C runtime decides how TZ is read.
+HOST_IS_WINDOWS = os.name == "nt"
+
 if TYPE_CHECKING:  # imported lazily at runtime so `python -m ...adapters.proxy` stays clean
     from morph.runtime.adapters.proxy import ProxyServer
 
@@ -193,7 +196,9 @@ class BaseAdapter(ABC):
             self._env_overrides["LC_ALL"] = posix
             self._env_overrides["LANG"] = posix
             self._note("locale.locale", locale_status, "env", locale_detail)
-        if timezone:
+        if timezone and HOST_IS_WINDOWS:
+            self._apply_windows_timezone(timezone)
+        elif timezone:
             self._env_overrides["TZ"] = timezone
             if is_iana_timezone(timezone):
                 self._note("locale.timezone", FieldStatus.REPRODUCED, "env", "TZ exported (IANA zone)")
@@ -202,6 +207,20 @@ class BaseAdapter(ABC):
                     "locale.timezone", FieldStatus.APPROXIMATED, "env",
                     f"TZ={timezone!r} is not an IANA zone name; libc will treat it as UTC",
                 )
+
+    def _apply_windows_timezone(self, timezone: str) -> None:
+        """The MSVC CRT reads TZ, but only as ``tzn[+-]hh[:mm]``: an IANA name
+        is misparsed into the wrong offset. Export the zone's current offset
+        in that form, and the IANA name as MORPH_TZ for targets that read it."""
+        posix = windows_tz_value(timezone)
+        if posix is None:
+            self._note("locale.timezone", FieldStatus.UNAVAILABLE, "",
+                       f"{timezone!r} is not an IANA zone name; TZ left untouched")
+            return
+        self._env_overrides["TZ"] = posix
+        self._env_overrides["MORPH_TZ"] = timezone
+        self._note("locale.timezone", FieldStatus.APPROXIMATED, "env",
+                   f"TZ={posix} (the zone's current UTC offset; DST transitions are not reproduced)")
 
     def __enter__(self) -> BaseAdapter:
         return self
@@ -238,6 +257,21 @@ def is_iana_timezone(name: str) -> bool:
         return True
     except Exception:
         return False
+
+
+def windows_tz_value(name: str) -> str | None:
+    """``Asia/Kolkata`` -> ``MRP-5:30`` (POSIX sign: west of UTC is positive)."""
+    from datetime import datetime
+
+    try:
+        from zoneinfo import ZoneInfo
+
+        offset = datetime.now(ZoneInfo(name or "UTC")).utcoffset()
+    except Exception:
+        return None
+    minutes = -int(offset.total_seconds() // 60)
+    hours, mins = divmod(abs(minutes), 60)
+    return f"MRP{'-' if minutes < 0 else '+'}{hours}" + (f":{mins:02d}" if mins else "")
 
 
 class ProxyAdapter(BaseAdapter):

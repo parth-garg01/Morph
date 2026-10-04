@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 from enum import StrEnum
 from pathlib import Path
 from typing import Any
@@ -55,6 +56,11 @@ app = typer.Typer(
     no_args_is_help=True,
     rich_markup_mode="rich",
 )
+
+for _stream in (sys.stdout, sys.stderr):
+    # A redirected stream on Windows is cp1252, which cannot encode the result tables.
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(encoding="utf-8", errors="replace")
 
 #: Human output (tables, panels). Never used in --json mode.
 console = Console()

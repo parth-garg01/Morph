@@ -105,7 +105,7 @@ def _iana_from_debian_file() -> str | None:
 
 
 def _iana_from_windows() -> str | None:
-    """`tzutil /g` gives a Windows zone name; map it through tzdata's windowsZones when available."""
+    """`tzutil /g` gives a Windows zone name; the ICU that ships with Windows maps it to IANA."""
     try:
         out = subprocess.run(["tzutil", "/g"], capture_output=True, text=True, timeout=5)
         win_name = out.stdout.strip()
@@ -114,10 +114,14 @@ def _iana_from_windows() -> str | None:
     if not win_name:
         return None
     try:
-        from tzdata import windows_zones  # not always shipped; best effort
+        import ctypes
 
-        mapping = getattr(windows_zones, "WINDOWS_TO_IANA", {})
-        return mapping.get(win_name) or None
+        buf = ctypes.create_unicode_buffer(128)
+        status = ctypes.c_int(0)
+        n = ctypes.windll.icu.ucal_getTimeZoneIDForWindowsID(  # Windows 10 1903+
+            ctypes.c_wchar_p(win_name), -1, None, buf, len(buf), ctypes.byref(status)
+        )
+        return buf.value if n > 0 and status.value <= 0 else None
     except Exception:
         return None
 
