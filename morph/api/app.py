@@ -230,7 +230,9 @@ def _mount_dashboard(app: FastAPI) -> None:
         # JSON at an unknown path still gets a 404 (and the TestClient does too).
         if "text/html" not in request.headers.get("accept", ""):
             raise HTTPException(status_code=404, detail="Not found")
-        return FileResponse(index)
+        # The shell names the hashed bundle: never let a browser reuse an old
+        # one, or a rebuilt dashboard keeps showing the previous build.
+        return FileResponse(index, headers={"Cache-Control": "no-cache"})
 
 
 app = create_app()

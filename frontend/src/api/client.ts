@@ -18,17 +18,16 @@ import type {
   ThresholdResult,
 } from './types'
 
-// Same origin by default: the Vite dev proxy rewrites /api/* -> 127.0.0.1:8000
-// Same origin by default: the Vite dev proxy rewrites /api/* -> 127.0.0.1:8000
-// and strips the /api prefix (see vite.config.ts), so a bundled deploy where
-// the API is served alongside the static build needs nothing else. Set
+// Same origin by default, on the versioned prefix the server really mounts
+// (/api/v1): `morph serve` answers it directly for the bundled dashboard and
+// the Vite dev proxy forwards it unchanged (see vite.config.ts). Set
 // VITE_API_URL (no trailing slash, e.g. https://api.morph.dev) when the
 // frontend is deployed separately from the backend — such as the static build
 // on Vercel talking to a Morph Fleet worker — and requests go straight to the
 // API's real paths (no /api prefix; there is no proxy to strip it for you).
 // See frontend/.env.example.
 const API_URL = import.meta.env.VITE_API_URL?.replace(/\/+$/, '')
-const BASE = API_URL ?? '/api'
+const BASE = API_URL ?? '/api/v1'
 
 /** A failed request, with the backend's `detail` already unwrapped. */
 export class ApiError extends Error {
