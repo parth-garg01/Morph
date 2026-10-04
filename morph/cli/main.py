@@ -62,6 +62,8 @@ for _stream in (sys.stdout, sys.stderr):
     if hasattr(_stream, "reconfigure"):
         _stream.reconfigure(encoding="utf-8", errors="replace")
 
+_TIMEOUT_RANGE = {"min": 0.001, "max": defaults.MAX_TIMEOUT_SEC}
+
 #: Human output (tables, panels). Never used in --json mode.
 console = Console()
 #: Diagnostics and progress: always stderr, so stdout stays machine-readable.
@@ -414,7 +416,9 @@ def run(
     project: str | None = typer.Option(None, "--project", help="Connected project id or name"),
     profile: Path | None = typer.Option(None, "--profile", "-p", help="Path to EnvironmentProfile JSON"),
     cwd: str | None = typer.Option(None, "--cwd", help="Working directory for the command"),
-    timeout: float = typer.Option(defaults.TIMEOUT_SEC, "--timeout", min=0.001, help="Timeout in seconds"),
+    timeout: float = typer.Option(
+        defaults.TIMEOUT_SEC, "--timeout", **_TIMEOUT_RANGE, help="Timeout in seconds"
+    ),
     force_proxy: bool = typer.Option(
         False, "--force-proxy", help="Force user-space TCP proxy instead of native OS tools"
     ),
@@ -613,7 +617,7 @@ def experiment(
         defaults.DEMO_PACKET_LOSS_PERCENT, "--loss", help="Default target: packet loss (%)"
     ),
     timeout: float = typer.Option(
-        defaults.TIMEOUT_SEC, "--timeout", min=0.001, help="Per-trial timeout in seconds"
+        defaults.TIMEOUT_SEC, "--timeout", **_TIMEOUT_RANGE, help="Per-trial timeout in seconds"
     ),
     as_json: bool = typer.Option(False, "--json", help="Print the ExperimentResult as JSON only"),
 ):
@@ -656,7 +660,7 @@ def demo(
     ),
     latency: float = typer.Option(defaults.DEMO_LATENCY_MS, "--latency", help="Added latency (ms)"),
     loss: float = typer.Option(defaults.DEMO_PACKET_LOSS_PERCENT, "--loss", help="Packet loss (%)"),
-    timeout: float = typer.Option(60.0, "--timeout", min=0.001, help="Per-trial timeout in seconds"),
+    timeout: float = typer.Option(60.0, "--timeout", **_TIMEOUT_RANGE, help="Per-trial timeout in seconds"),
     as_json: bool = typer.Option(False, "--json", help="Print the ExperimentResult as JSON only"),
 ):
     """Run the flagship apps/pool_retry experiment end to end (sequential mode).
@@ -708,7 +712,7 @@ def threshold(
         None, "--precision", min=1e-9, help="Stop width (default: 2%% of the range)"
     ),
     timeout: float = typer.Option(
-        defaults.TIMEOUT_SEC, "--timeout", min=0.001, help="Per-trial timeout in seconds"
+        defaults.TIMEOUT_SEC, "--timeout", **_TIMEOUT_RANGE, help="Per-trial timeout in seconds"
     ),
     as_json: bool = typer.Option(False, "--json", help="Print the ThresholdResult as JSON only"),
 ):
@@ -805,7 +809,7 @@ def minimize(
         defaults.DEMO_PACKET_LOSS_PERCENT, "--loss", help="Default target: packet loss (%)"
     ),
     timeout: float = typer.Option(
-        defaults.TIMEOUT_SEC, "--timeout", min=0.001, help="Per-trial timeout in seconds"
+        defaults.TIMEOUT_SEC, "--timeout", **_TIMEOUT_RANGE, help="Per-trial timeout in seconds"
     ),
     as_json: bool = typer.Option(False, "--json", help="Print the result as JSON only"),
 ):
@@ -964,7 +968,7 @@ def replay(
     regression_path: str = typer.Argument(..., help="Path to regression bundle or regression ID"),
     trials: int = typer.Option(1, "--trials", "-n", min=1, help="Number of replay trials to execute"),
     timeout: float = typer.Option(
-        defaults.TIMEOUT_SEC, "--timeout", min=0.001, help="Per-trial timeout in seconds"
+        defaults.TIMEOUT_SEC, "--timeout", **_TIMEOUT_RANGE, help="Per-trial timeout in seconds"
     ),
     as_json: bool = typer.Option(False, "--json", help="Print the ReplayResult as JSON only"),
 ):

@@ -1,3 +1,5 @@
+import pytest
+
 from morph.schema import (
     ComparisonResult,
     EnvironmentProfile,
@@ -172,3 +174,33 @@ def test_regression_artifact_schema():
     dump = artifact.model_dump()
     assert dump["regression_id"] == "reg-001"
     assert dump["expected_exit_code"] == 0
+
+
+@pytest.mark.parametrize(
+    "section, name, value",
+    [
+        ("network", "latency_ms", -100),
+        ("network", "packet_loss_percent", 250),
+        ("network", "latency_ms", "fast"),
+        ("cpu", "cores", 0),
+        ("memory", "total_mb", -1),
+        ("locale", "timezone", "Mars/Olympus"),
+    ],
+)
+def test_out_of_range_profile_values_are_rejected(section, name, value):
+    """A typo must fail loudly, not silently become "no condition applied"."""
+    data = sample_profile_dict()
+    data.setdefault(section, {})[name] = {"value": value, "status": "requested"}
+    with pytest.raises(ValueError, match=f"{section}.{name}"):
+        EnvironmentProfile.model_validate(data)
+
+
+def test_threshold_spec_rejects_ranges_outside_the_parameter():
+    from morph.api.service import ThresholdSpec
+
+    ok = {"command": "true", "parameter": "network.latency_ms", "low": 0.0, "high": 50.0}
+    ThresholdSpec(**ok).validate()
+    for bad in ({"low": -50.0}, {"parameter": "network.packet_loss_percent", "high": 500.0},
+                {"parameter": "locale.locale"}, {"high": float("inf")}, {"timeout": 1e9}):
+        with pytest.raises(ValueError):
+            ThresholdSpec(**{**ok, **bad}).validate()

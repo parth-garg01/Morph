@@ -22,7 +22,7 @@ router = APIRouter()
 
 class ReplayRequest(BaseModel):
     trials: int = Field(1, ge=1)
-    timeout: float = Field(defaults.TIMEOUT_SEC, gt=0)
+    timeout: float = Field(defaults.TIMEOUT_SEC, gt=0, le=defaults.MAX_TIMEOUT_SEC)
 
 
 @router.get("", response_model=list[RegressionArtifact], summary="List saved regressions")

@@ -212,8 +212,9 @@ def test_c6_validator_tolerates_none_values():
 def test_c6_worker_check_tolerates_none_and_bools():
     requested = _profile(
         cpu={"cores": {"value": None, "status": "unavailable"}},
-        memory={"total_mb": {"value": True, "status": "requested"}},
     )
+    # The schema now rejects a boolean here on load; a profile built in code can still carry one.
+    requested.memory.total_mb.value = True
     host = _profile(
         cpu={"logical_processors": {"value": 8, "status": "captured"}},
         memory={"total_mb": {"value": 16384, "status": "captured"}},
@@ -222,7 +223,8 @@ def test_c6_worker_check_tolerates_none_and_bools():
 
 
 def test_c6_thresholds_skip_booleans():
-    profile = _profile(network={"latency_ms": {"value": True, "status": "requested"}})
+    profile = _profile()
+    profile.network.latency_ms.value = True  # rejected on load; still possible on a profile built in code
     assert check_thresholds(profile) == []
 
 

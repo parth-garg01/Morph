@@ -42,7 +42,14 @@ from morph.engine.runners import set_profile_parameter, with_unconstrained_netwo
 from morph.schema.comparison import ThresholdResult
 from morph.schema.events import TrialEvent
 from morph.schema.experiment import ExperimentResult
-from morph.schema.profile import EnvironmentProfile, FieldStatus, NetworkInfo, ProfileField
+from morph.schema.profile import (
+    NUMERIC_BOUNDS,
+    EnvironmentProfile,
+    FieldStatus,
+    NetworkInfo,
+    ProfileField,
+    check_numeric,
+)
 from morph.schema.telemetry import RunResult
 
 ResultRunner = Callable[[], RunResult]
@@ -309,8 +316,8 @@ class IsolationSpec:
             raise ValueError("'max_rounds' must be at least 1")
         if not 0.0 < self.alpha < 1.0:
             raise ValueError("'alpha' must be strictly between 0 and 1")
-        if self.timeout <= 0:
-            raise ValueError("'timeout' must be greater than 0")
+        if not 0 < self.timeout <= defaults.MAX_TIMEOUT_SEC:
+            raise ValueError(f"'timeout' must be in (0, {defaults.MAX_TIMEOUT_SEC:g}] seconds")
         if self.target_profile is None:
             raise ValueError(
                 "'target_profile' is required: without a target there is no condition to isolate"
@@ -352,6 +359,16 @@ class ThresholdSpec:
             raise ValueError(f"'method' must be one of {', '.join(defaults.THRESHOLD_METHODS)}")
         if self.high <= self.low:
             raise ValueError("'high' must be greater than 'low'")
+        if self.parameter in NUMERIC_BOUNDS:
+            for value in (self.low, self.high):
+                problem = check_numeric(self.parameter, value)
+                if problem:
+                    raise ValueError(problem)
+        elif self.parameter.split(".")[0] in EnvironmentProfile.model_fields:
+            raise ValueError(
+                f"'{self.parameter}' is not a numeric parameter; a threshold search needs one of: "
+                + ", ".join(sorted(NUMERIC_BOUNDS))
+            )
         if self.trials < 1:
             raise ValueError("'trials' must be at least 1")
         if self.max_trials < 1:
@@ -360,8 +377,8 @@ class ThresholdSpec:
             raise ValueError("'precision' must be greater than 0")
         if not 0.0 < self.credible_mass < 1.0:
             raise ValueError("'credible_mass' must be strictly between 0 and 1")
-        if self.timeout <= 0:
-            raise ValueError("'timeout' must be greater than 0")
+        if not 0 < self.timeout <= defaults.MAX_TIMEOUT_SEC:
+            raise ValueError(f"'timeout' must be in (0, {defaults.MAX_TIMEOUT_SEC:g}] seconds")
         return self
 
     @property
@@ -562,8 +579,8 @@ class MinimizeSpec:
             raise ValueError("'runs' must be at least 1")
         if not 0.0 <= self.failure_rate_threshold < 1.0:
             raise ValueError("'failure_rate_threshold' must be in [0, 1)")
-        if self.timeout <= 0:
-            raise ValueError("'timeout' must be greater than 0")
+        if not 0 < self.timeout <= defaults.MAX_TIMEOUT_SEC:
+            raise ValueError(f"'timeout' must be in (0, {defaults.MAX_TIMEOUT_SEC:g}] seconds")
         if self.conditions is not None:
             for dotted in self.conditions:
                 set_profile_parameter(with_unconstrained_network(self.target_profile), dotted, 0)

@@ -26,7 +26,7 @@ class MinimizeRequest(BaseModel):
     target_profile: EnvironmentProfile
     conditions: list[str] | None = None
     cwd: str | None = None
-    timeout: float = Field(defaults.TIMEOUT_SEC, gt=0)
+    timeout: float = Field(defaults.TIMEOUT_SEC, gt=0, le=defaults.MAX_TIMEOUT_SEC)
     runs: int = Field(3, ge=1)
     failure_rate_threshold: float = Field(0.5, ge=0, lt=1)
 

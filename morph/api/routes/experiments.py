@@ -54,7 +54,10 @@ class ExperimentRequest(ExperimentConfig):
     """
 
     trials: int = Field(defaults.TRIALS, ge=1, description="Trials per condition (batch mode)")
-    timeout_sec: float = Field(defaults.TIMEOUT_SEC, gt=0, description="Per-trial timeout, seconds")
+    timeout_sec: float = Field(
+        defaults.TIMEOUT_SEC, gt=0, le=defaults.MAX_TIMEOUT_SEC,
+        description="Per-trial timeout, seconds",
+    )
     mode: Literal["sequential", "batch"] = defaults.DEFAULT_EXPERIMENT_MODE
     max_rounds: int = Field(
         defaults.SEQUENTIAL_MAX_ROUNDS, ge=1, description="Round budget (sequential mode)"

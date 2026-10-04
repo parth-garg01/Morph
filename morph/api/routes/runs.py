@@ -15,7 +15,7 @@ router = APIRouter()
 class RunRequest(BaseModel):
     command: str = Field(min_length=1, description="Shell-style command line")
     profile: EnvironmentProfile | None = None
-    timeout: float = Field(defaults.TIMEOUT_SEC, gt=0)
+    timeout: float = Field(defaults.TIMEOUT_SEC, gt=0, le=defaults.MAX_TIMEOUT_SEC)
     cwd: str | None = None
     force_proxy: bool = False
     # Only used on the no-profile path below; with a profile, env vars come

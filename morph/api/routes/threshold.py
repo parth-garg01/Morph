@@ -48,7 +48,7 @@ class ThresholdRequest(BaseModel):
     credible_mass: float = Field(defaults.THRESHOLD_CREDIBLE_MASS, gt=0, lt=1)
     profile: EnvironmentProfile | None = None
     cwd: str | None = None
-    timeout: float = Field(defaults.TIMEOUT_SEC, gt=0)
+    timeout: float = Field(defaults.TIMEOUT_SEC, gt=0, le=defaults.MAX_TIMEOUT_SEC)
     target: str = "local"
 
     @field_validator("command")

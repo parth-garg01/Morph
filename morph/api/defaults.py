@@ -56,6 +56,8 @@ THRESHOLD_HIGH = 500.0
 
 #: Per-trial timeout in seconds.
 TIMEOUT_SEC = 30.0
+#: Upper bound for any timeout a caller may ask for (the OS wait overflows far above it).
+MAX_TIMEOUT_SEC = 86_400.0
 
 # --- demo / default target ------------------------------------------------- #
 
