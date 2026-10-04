@@ -33,7 +33,7 @@ def export_ci_test(
     # A plain (non-raw) triple-quoted string would have Python's tokenizer
     # treat "\U" in "\Users" as the start of a \UXXXXXXXX unicode escape,
     # making the generated file fail to even compile.
-    code = f'''r"""Standalone Morph Invariant CI Test.
+    code = f'''r"""Morph Invariant CI Test.
 
 Generated automatically by Morph Flight Recorder.
 Verifies that the application survives environment constraints:
@@ -43,14 +43,26 @@ Verifies that the application survives environment constraints:
 - Created: {artifact.created_at}
 """
 
-import pytest
+from pathlib import Path
+
 from morph.regression.replay import replay_regression
+
+BUNDLE = {target_ref!r}
+
+
+def _bundle():
+    """The bundle beside this file (or under any parent), so the cwd does not matter."""
+    for folder in Path(__file__).resolve().parents:
+        candidate = folder / ".morph" / "regressions" / BUNDLE
+        if candidate.is_dir():
+            return candidate
+    return BUNDLE
 
 
 def test_morph_{safe_name}_environment_invariant():
     """Verify application complies with the recorded regression threshold."""
     result = replay_regression(
-        {target_ref!r},
+        _bundle(),
         trials=1,
     )
     assert result.matches_expected, (

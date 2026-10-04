@@ -44,8 +44,13 @@ EXIT_TIMEOUT = 124
 
 _EPILOG = (
     "Exit codes: 0 success / no effect; 1 failure result (run failed, replay violated, "
-    "effect found); 2 usage or setup error (bad flags, missing file, malformed profile, "
-    "command cannot launch); 3 threshold found no boundary in range; 124 run timed out."
+    "effect found, minimize could not reproduce the failure); 2 usage or setup error (bad flags, "
+    "missing file, malformed profile, command cannot launch); 3 threshold found no boundary in "
+    "range; 124 run timed out. `morph run` is a wrapper: when the application fails it exits "
+    "with the application's own code (1 if there is none), so use --json and read \"passed\", "
+    "\"exit_code\" and \"error_type\" when the application itself may exit 3 or 124. An "
+    "application that exits 2 is treated as unable to attempt the test (a setup error, never "
+    "counted in a failure rate), so reserve 2 for that in the command you test."
 )
 
 app = typer.Typer(
@@ -483,7 +488,10 @@ def run(
 
     status_style = "bold green" if result.passed else "bold red"
     peak_memory = f"{result.peak_memory_mb:.1f} MB" if result.peak_memory_mb is not None else "N/A"
-    err_text = f"\nError: {result.error_type}: {result.error_message}" if not result.passed else ""
+    err_text = ""
+    if not result.passed:
+        detail = ": ".join(str(x) for x in (result.error_type, result.error_message) if x)
+        err_text = f"\nError: {detail or f'exited with code {result.exit_code}'}"
     console.print(Panel(
         f"Exit Code: {result.exit_code}\n"
         f"Duration: {result.duration_ms:.1f}ms\n"
@@ -646,6 +654,10 @@ def experiment(
     except ValueError as exc:
         _fail(str(exc), as_json=as_json)
 
+    if not result.experiment_id:
+        import uuid
+
+        result.experiment_id = f"exp-{uuid.uuid4().hex[:8]}"
     if as_json:
         _emit_json(result)
     else:
