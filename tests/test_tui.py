@@ -765,7 +765,8 @@ async def test_projects_screen_connects_and_opens_experiment(tmp_path, monkeypat
         assert await _wait(pilot, lambda: not screen._busy and screen._rows)
         assert [r.name for r in screen._rows] == ["tuiproj"]
         assert screen._rows[0].command == "python3 main.py"
-        assert app.focused.id == "proj-table"  # rows -> letter keys act on the table
+        # rows -> letter keys act on the table; the focus move lands a refresh after the rows do
+        assert await _wait(pilot, lambda: app.focused is not None and app.focused.id == "proj-table")
 
         await pilot.press("e")
         await pilot.pause()

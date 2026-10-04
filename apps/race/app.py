@@ -92,7 +92,10 @@ def _run_once(use_lock: bool, lock: threading.Lock, yield_in_window: bool) -> in
         try:
             if "k" not in cache:          # check
                 if yield_in_window:
-                    time.sleep(0)         # a preemption landing inside the window
+                    # A preemption landing inside the window. Not sleep(0): on
+                    # macOS that returns before the other threads have woken
+                    # from the barrier, so nothing enters the window with us.
+                    time.sleep(0.0005)
                 for _ in range(SPIN):     # the race window
                     pass
                 calls[0] += 1             # act

@@ -38,6 +38,7 @@ from __future__ import annotations
 import http.server
 import json
 import os
+import socketserver
 import sys
 import threading
 import time
@@ -58,7 +59,12 @@ class _Handler(http.server.BaseHTTPRequestHandler):
     wbufsize = -1
 
     def do_GET(self) -> None:
-        time.sleep(RESP_DELAY_S)
+        # One long sleep overshoots by 25 % and more on virtualised macOS (timer
+        # coalescing), which alone eats the 50 ms margin under the client's
+        # deadline. Short sleeps against a monotonic deadline stay accurate.
+        until = time.monotonic() + RESP_DELAY_S
+        while (left := until - time.monotonic()) > 0:
+            time.sleep(min(left, 0.002))
         self.send_response(200)
         self.send_header("Content-Length", "2")
         self.end_headers()
@@ -79,6 +85,13 @@ class _QuietServer(http.server.ThreadingHTTPServer):
     """
 
     daemon_threads = True
+
+    def server_bind(self) -> None:
+        # HTTPServer.server_bind names the server with socket.getfqdn(), a
+        # reverse DNS lookup of 127.0.0.1 that stalls for ~35 s on macOS CI
+        # runners. Nothing here uses the name, so bind without resolving it.
+        socketserver.TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address[:2]
 
     def handle_error(self, request, client_address) -> None:
         exc = sys.exc_info()[1]

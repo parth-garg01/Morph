@@ -44,6 +44,7 @@ from __future__ import annotations
 import http.server
 import json
 import os
+import socketserver
 import sys
 import threading
 import time
@@ -102,6 +103,13 @@ class _QuietServer(http.server.ThreadingHTTPServer):
     otherwise flood stderr, which Morph parses for the failure signal."""
 
     daemon_threads = True
+
+    def server_bind(self) -> None:
+        # HTTPServer.server_bind names the server with socket.getfqdn(), a
+        # reverse DNS lookup of 127.0.0.1 that stalls for ~35 s on macOS CI
+        # runners. Nothing here uses the name, so bind without resolving it.
+        socketserver.TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address[:2]
 
     def handle_error(self, request, client_address) -> None:
         exc = sys.exc_info()[1]
