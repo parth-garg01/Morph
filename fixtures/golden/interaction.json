@@ -1,0 +1,104 @@
+{
+ "detect": [
+  {
+   "cells": [
+    "....",
+    "....",
+    "....",
+    "xxxx"
+   ],
+   "excess_failure_rate": 1.0,
+   "interaction_confirmed": true,
+   "interaction_probability": 0.9999,
+   "n": 8
+  },
+  {
+   "cells": [
+    "....",
+    ".x..",
+    "..x.",
+    "xxxx"
+   ],
+   "excess_failure_rate": 0.5,
+   "interaction_confirmed": true,
+   "interaction_probability": 0.9694,
+   "n": 8
+  },
+  {
+   "cells": [
+    ".",
+    "x.",
+    "x.",
+    "xxx."
+   ],
+   "excess_failure_rate": -0.25,
+   "interaction_confirmed": false,
+   "interaction_probability": 0.2087,
+   "n": 8
+  },
+  {
+   "cells": [
+    "....",
+    "....",
+    "....",
+    "...."
+   ],
+   "excess_failure_rate": 0.0,
+   "interaction_confirmed": false,
+   "interaction_probability": 0.5019,
+   "n": 8
+  }
+ ],
+ "probability": [
+  {
+   "failures": [
+    0,
+    0,
+    0,
+    10
+   ],
+   "probability": 1.0,
+   "total": 10
+  },
+  {
+   "failures": [
+    0,
+    4,
+    4,
+    8
+   ],
+   "probability": 0.50435,
+   "total": 10
+  },
+  {
+   "failures": [
+    2,
+    3,
+    3,
+    9
+   ],
+   "probability": 0.9655,
+   "total": 10
+  },
+  {
+   "failures": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "probability": 0.499,
+   "total": 10
+  },
+  {
+   "failures": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "probability": 0.5015,
+   "total": 10
+  }
+ ]
+}

@@ -1,0 +1,6322 @@
+{
+ "components": {
+  "schemas": {
+   "BlameRequest": {
+    "properties": {
+     "fail_output": {
+      "minLength": 1,
+      "title": "Fail Output",
+      "type": "string"
+     },
+     "fail_param_label": {
+      "default": "185ms",
+      "title": "Fail Param Label",
+      "type": "string"
+     },
+     "pass_output": {
+      "minLength": 1,
+      "title": "Pass Output",
+      "type": "string"
+     },
+     "pass_param_label": {
+      "default": "170ms",
+      "title": "Pass Param Label",
+      "type": "string"
+     },
+     "project_path": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Project Path"
+     }
+    },
+    "required": [
+     "pass_output",
+     "fail_output"
+    ],
+    "title": "BlameRequest",
+    "type": "object"
+   },
+   "BlameTrace": {
+    "properties": {
+     "duration_ms": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Duration Ms"
+     },
+     "file": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "File"
+     },
+     "function": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Function"
+     },
+     "line": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Line"
+     },
+     "operation": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Operation"
+     },
+     "parameter_val": {
+      "title": "Parameter Val",
+      "type": "string"
+     },
+     "run_type": {
+      "enum": [
+       "PASS",
+       "FAIL"
+      ],
+      "title": "Run Type",
+      "type": "string"
+     },
+     "status_or_exception": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Status Or Exception"
+     },
+     "summary_line": {
+      "default": "",
+      "title": "Summary Line",
+      "type": "string"
+     }
+    },
+    "required": [
+     "run_type",
+     "parameter_val"
+    ],
+    "title": "BlameTrace",
+    "type": "object"
+   },
+   "Body_upload_project_api_v1_projects_upload_post": {
+    "properties": {
+     "files": {
+      "items": {
+       "contentMediaType": "application/octet-stream",
+       "type": "string"
+      },
+      "title": "Files",
+      "type": "array"
+     }
+    },
+    "required": [
+     "files"
+    ],
+    "title": "Body_upload_project_api_v1_projects_upload_post",
+    "type": "object"
+   },
+   "Body_upload_project_projects_upload_post": {
+    "properties": {
+     "files": {
+      "items": {
+       "contentMediaType": "application/octet-stream",
+       "type": "string"
+      },
+      "title": "Files",
+      "type": "array"
+     }
+    },
+    "required": [
+     "files"
+    ],
+    "title": "Body_upload_project_projects_upload_post",
+    "type": "object"
+   },
+   "CPUInfo": {
+    "properties": {
+     "architecture": {
+      "$ref": "#/components/schemas/ProfileField"
+     },
+     "clock_mhz": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ProfileField"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "cores": {
+      "$ref": "#/components/schemas/ProfileField"
+     },
+     "logical_processors": {
+      "$ref": "#/components/schemas/ProfileField"
+     },
+     "quota_percent": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ProfileField"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "architecture",
+     "cores",
+     "logical_processors"
+    ],
+    "title": "CPUInfo",
+    "type": "object"
+   },
+   "ComparisonResult": {
+    "description": "One treatment condition against the baseline.\n\n``p_value`` is always the one-sided Fisher p for H1 \"the treatment fails\nMORE often than baseline\" (or the anytime-valid p in sequential mode);\n``p_value_decrease`` is the mirror-image one-sided p, used only to label a\n``significant_decrease`` (fix verification). ``risk_difference`` is\n``treatment rate - baseline rate`` with a 95 % Newcombe hybrid-score\ninterval in ``risk_difference_ci``.",
+    "properties": {
+     "alpha": {
+      "default": 0.05,
+      "title": "Alpha",
+      "type": "number"
+     },
+     "baseline": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/TrialBatch"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "baseline_failures": {
+      "default": 0,
+      "title": "Baseline Failures",
+      "type": "integer"
+     },
+     "baseline_total": {
+      "default": 0,
+      "title": "Baseline Total",
+      "type": "integer"
+     },
+     "condition_label": {
+      "default": "",
+      "title": "Condition Label",
+      "type": "string"
+     },
+     "e_value": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "E Value"
+     },
+     "effect_label": {
+      "default": "no_effect",
+      "enum": [
+       "no_effect",
+       "significant_increase",
+       "significant_decrease"
+      ],
+      "title": "Effect Label",
+      "type": "string"
+     },
+     "is_significant": {
+      "default": false,
+      "title": "Is Significant",
+      "type": "boolean"
+     },
+     "method": {
+      "default": "fisher",
+      "enum": [
+       "fisher",
+       "fisher_holm",
+       "paired_e_value"
+      ],
+      "title": "Method",
+      "type": "string"
+     },
+     "p_value": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "P Value"
+     },
+     "p_value_adjusted": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "P Value Adjusted"
+     },
+     "p_value_decrease": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "P Value Decrease"
+     },
+     "pairs": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pairs"
+     },
+     "risk_difference": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Risk Difference"
+     },
+     "risk_difference_ci": {
+      "anyOf": [
+       {
+        "maxItems": 2,
+        "minItems": 2,
+        "prefixItems": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "number"
+         }
+        ],
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Risk Difference Ci"
+     },
+     "stopped_early": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Stopped Early"
+     },
+     "treatment": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/TrialBatch"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "treatment_failures": {
+      "default": 0,
+      "title": "Treatment Failures",
+      "type": "integer"
+     },
+     "treatment_total": {
+      "default": 0,
+      "title": "Treatment Total",
+      "type": "integer"
+     }
+    },
+    "title": "ComparisonResult",
+    "type": "object"
+   },
+   "DeviceCodeRequest": {
+    "properties": {
+     "client_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Client Id"
+     },
+     "scope": {
+      "default": "repo,read:user",
+      "title": "Scope",
+      "type": "string"
+     }
+    },
+    "title": "DeviceCodeRequest",
+    "type": "object"
+   },
+   "DifferentialBlameResult": {
+    "properties": {
+     "culpable_code": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Culpable Code"
+     },
+     "culpable_file": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Culpable File"
+     },
+     "culpable_line": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Culpable Line"
+     },
+     "divergence_summary": {
+      "default": "",
+      "title": "Divergence Summary",
+      "type": "string"
+     },
+     "explanation": {
+      "default": "",
+      "title": "Explanation",
+      "type": "string"
+     },
+     "fail_trace": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/BlameTrace"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "pass_trace": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/BlameTrace"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "suggested_fix": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Suggested Fix"
+     }
+    },
+    "title": "DifferentialBlameResult",
+    "type": "object"
+   },
+   "EnvironmentProfile": {
+    "properties": {
+     "cpu": {
+      "$ref": "#/components/schemas/CPUInfo"
+     },
+     "env_vars": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "default": {},
+      "title": "Env Vars",
+      "type": "object"
+     },
+     "filesystem": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/FilesystemInfo"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "locale": {
+      "$ref": "#/components/schemas/LocaleInfo"
+     },
+     "memory": {
+      "$ref": "#/components/schemas/MemoryInfo"
+     },
+     "network": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/NetworkInfo"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "os": {
+      "$ref": "#/components/schemas/OSInfo"
+     },
+     "process": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ProcessInfo"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "version": {
+      "default": "1.0",
+      "title": "Version",
+      "type": "string"
+     }
+    },
+    "required": [
+     "os",
+     "cpu",
+     "memory",
+     "locale"
+    ],
+    "title": "EnvironmentProfile",
+    "type": "object"
+   },
+   "ExperimentRequest": {
+    "description": "`ExperimentConfig` plus the sequential-mode knobs, with validation.\n\n``mode=\"sequential\"`` (default) runs paired round-robin trials with an\nanytime-valid e-value and stops each condition early once the evidence is\ndecisive; ``max_rounds`` bounds the trials per condition. ``mode=\"batch\"``\nruns ``trials`` per condition and one Fisher test at the end.",
+    "properties": {
+     "alpha": {
+      "default": 0.05,
+      "description": "Family-wise error rate",
+      "exclusiveMaximum": 1.0,
+      "exclusiveMinimum": 0.0,
+      "title": "Alpha",
+      "type": "number"
+     },
+     "command": {
+      "title": "Command",
+      "type": "string"
+     },
+     "cwd": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Working directory for every trial",
+      "title": "Cwd"
+     },
+     "max_rounds": {
+      "default": 12,
+      "description": "Round budget (sequential mode)",
+      "minimum": 1.0,
+      "title": "Max Rounds",
+      "type": "integer"
+     },
+     "mode": {
+      "default": "sequential",
+      "enum": [
+       "sequential",
+       "batch"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "parameters": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Parameters"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Profile Id"
+     },
+     "target_profile": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/EnvironmentProfile"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "timeout_sec": {
+      "default": 30.0,
+      "description": "Per-trial timeout, seconds",
+      "exclusiveMinimum": 0.0,
+      "maximum": 86400.0,
+      "title": "Timeout Sec",
+      "type": "number"
+     },
+     "trials": {
+      "default": 5,
+      "description": "Trials per condition (batch mode)",
+      "minimum": 1.0,
+      "title": "Trials",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "command"
+    ],
+    "title": "ExperimentRequest",
+    "type": "object"
+   },
+   "ExperimentResult": {
+    "properties": {
+     "baseline": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/TrialBatch"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "classification": {
+      "default": "unknown",
+      "enum": [
+       "environment_caused",
+       "environment_exposed",
+       "application_internal",
+       "no_effect",
+       "unknown"
+      ],
+      "title": "Classification",
+      "type": "string"
+     },
+     "comparisons": {
+      "items": {
+       "$ref": "#/components/schemas/ComparisonResult"
+      },
+      "title": "Comparisons",
+      "type": "array"
+     },
+     "experiment_id": {
+      "default": "",
+      "title": "Experiment Id",
+      "type": "string"
+     },
+     "interactions": {
+      "items": {
+       "$ref": "#/components/schemas/ComparisonResult"
+      },
+      "title": "Interactions",
+      "type": "array"
+     },
+     "strongest_condition": {
+      "default": "",
+      "title": "Strongest Condition",
+      "type": "string"
+     },
+     "summary": {
+      "default": "",
+      "title": "Summary",
+      "type": "string"
+     },
+     "target_profile": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/EnvironmentProfile"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "thresholds": {
+      "items": {
+       "$ref": "#/components/schemas/ThresholdResult"
+      },
+      "title": "Thresholds",
+      "type": "array"
+     },
+     "warnings": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+     }
+    },
+    "title": "ExperimentResult",
+    "type": "object"
+   },
+   "ExportInvariantRequest": {
+    "properties": {
+     "boundary_estimate": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Boundary Estimate"
+     },
+     "command": {
+      "minLength": 1,
+      "title": "Command",
+      "type": "string"
+     },
+     "divergence_summary": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Divergence Summary"
+     },
+     "param_name": {
+      "default": "network.latency_ms",
+      "title": "Param Name",
+      "type": "string"
+     },
+     "project_name": {
+      "default": "service",
+      "title": "Project Name",
+      "type": "string"
+     },
+     "safe_cpu_quota": {
+      "default": 1.0,
+      "title": "Safe Cpu Quota",
+      "type": "number"
+     },
+     "safe_latency_ms": {
+      "minimum": 0.0,
+      "title": "Safe Latency Ms",
+      "type": "number"
+     },
+     "safe_packet_loss": {
+      "default": 1.0,
+      "description": "Percent",
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "Safe Packet Loss",
+      "type": "number"
+     }
+    },
+    "required": [
+     "command",
+     "safe_latency_ms"
+    ],
+    "title": "ExportInvariantRequest",
+    "type": "object"
+   },
+   "ExportInvariantResponse": {
+    "properties": {
+     "code": {
+      "title": "Code",
+      "type": "string"
+     },
+     "filename": {
+      "default": "test_morph_invariant.py",
+      "title": "Filename",
+      "type": "string"
+     },
+     "summary": {
+      "title": "Summary",
+      "type": "string"
+     }
+    },
+    "required": [
+     "code",
+     "summary"
+    ],
+    "title": "ExportInvariantResponse",
+    "type": "object"
+   },
+   "FidelityEntry": {
+    "description": "How faithfully one profile field was applied for this run.\n\n`status` is a FieldStatus value: \"reproduced\" (a native mechanism enforced\nit), \"approximated\" (applied, but only partly or only for cooperating\ntargets), or \"unavailable\" (nothing on this host enforces it).",
+    "properties": {
+     "detail": {
+      "default": "",
+      "title": "Detail",
+      "type": "string"
+     },
+     "mechanism": {
+      "default": "",
+      "title": "Mechanism",
+      "type": "string"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     }
+    },
+    "required": [
+     "status"
+    ],
+    "title": "FidelityEntry",
+    "type": "object"
+   },
+   "FieldStatus": {
+    "enum": [
+     "captured",
+     "requested",
+     "reproduced",
+     "approximated",
+     "unavailable"
+    ],
+    "title": "FieldStatus",
+    "type": "string"
+   },
+   "FilesystemInfo": {
+    "properties": {
+     "case_sensitive": {
+      "$ref": "#/components/schemas/ProfileField"
+     },
+     "disk_read_latency_ms": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ProfileField"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "disk_space_limit_mb": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ProfileField"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "disk_write_latency_ms": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ProfileField"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "filesystem_type": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ProfileField"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "read_only": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ProfileField"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "case_sensitive"
+    ],
+    "title": "FilesystemInfo",
+    "type": "object"
+   },
+   "GithubProjectRequest": {
+    "properties": {
+     "branch": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Branch"
+     },
+     "install": {
+      "default": false,
+      "title": "Install",
+      "type": "boolean"
+     },
+     "name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Name"
+     },
+     "repo": {
+      "minLength": 1,
+      "title": "Repo",
+      "type": "string"
+     },
+     "token": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Token"
+     }
+    },
+    "required": [
+     "repo"
+    ],
+    "title": "GithubProjectRequest",
+    "type": "object"
+   },
+   "GithubReposRequest": {
+    "properties": {
+     "token": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Token"
+     }
+    },
+    "title": "GithubReposRequest",
+    "type": "object"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "title": "Detail",
+      "type": "array"
+     }
+    },
+    "title": "HTTPValidationError",
+    "type": "object"
+   },
+   "HostInfo": {
+    "properties": {
+     "arch": {
+      "title": "Arch",
+      "type": "string"
+     },
+     "family": {
+      "title": "Family",
+      "type": "string"
+     },
+     "version": {
+      "title": "Version",
+      "type": "string"
+     }
+    },
+    "required": [
+     "family",
+     "version",
+     "arch"
+    ],
+    "title": "HostInfo",
+    "type": "object"
+   },
+   "LocalProjectRequest": {
+    "properties": {
+     "install": {
+      "default": false,
+      "title": "Install",
+      "type": "boolean"
+     },
+     "name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Name"
+     },
+     "path": {
+      "minLength": 1,
+      "title": "Path",
+      "type": "string"
+     }
+    },
+    "required": [
+     "path"
+    ],
+    "title": "LocalProjectRequest",
+    "type": "object"
+   },
+   "LocaleInfo": {
+    "properties": {
+     "language_tag": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ProfileField"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "locale": {
+      "$ref": "#/components/schemas/ProfileField"
+     },
+     "timezone": {
+      "$ref": "#/components/schemas/ProfileField"
+     }
+    },
+    "required": [
+     "locale",
+     "timezone"
+    ],
+    "title": "LocaleInfo",
+    "type": "object"
+   },
+   "MemoryInfo": {
+    "properties": {
+     "pressure_percent": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ProfileField"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "swap_mb": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ProfileField"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "total_mb": {
+      "$ref": "#/components/schemas/ProfileField"
+     }
+    },
+    "required": [
+     "total_mb"
+    ],
+    "title": "MemoryInfo",
+    "type": "object"
+   },
+   "MinimizeRequest": {
+    "description": "Which of the target's deviations are actually needed for the failure?\n\n``conditions`` defaults to every profile field the target deviates in from\nthe host (network latency/loss, CPU, memory, locale, process limits).\nEach candidate subset is run ``runs`` times; it \"fails\" when the failure\nrate exceeds ``failure_rate_threshold``.",
+    "properties": {
+     "command": {
+      "minLength": 1,
+      "title": "Command",
+      "type": "string"
+     },
+     "conditions": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Conditions"
+     },
+     "cwd": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Cwd"
+     },
+     "failure_rate_threshold": {
+      "default": 0.5,
+      "exclusiveMaximum": 1.0,
+      "minimum": 0.0,
+      "title": "Failure Rate Threshold",
+      "type": "number"
+     },
+     "runs": {
+      "default": 3,
+      "minimum": 1.0,
+      "title": "Runs",
+      "type": "integer"
+     },
+     "target_profile": {
+      "$ref": "#/components/schemas/EnvironmentProfile"
+     },
+     "timeout": {
+      "default": 30.0,
+      "exclusiveMinimum": 0.0,
+      "maximum": 86400.0,
+      "title": "Timeout",
+      "type": "number"
+     }
+    },
+    "required": [
+     "command",
+     "target_profile"
+    ],
+    "title": "MinimizeRequest",
+    "type": "object"
+   },
+   "MinimizeResponse": {
+    "properties": {
+     "conditions": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Conditions",
+      "type": "array"
+     },
+     "history": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "History",
+      "type": "array"
+     },
+     "minimal": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Minimal",
+      "type": "array"
+     },
+     "oracle_calls": {
+      "title": "Oracle Calls",
+      "type": "integer"
+     },
+     "reproduced": {
+      "title": "Reproduced",
+      "type": "boolean"
+     },
+     "summary": {
+      "title": "Summary",
+      "type": "string"
+     }
+    },
+    "required": [
+     "conditions",
+     "minimal",
+     "reproduced",
+     "oracle_calls",
+     "history",
+     "summary"
+    ],
+    "title": "MinimizeResponse",
+    "type": "object"
+   },
+   "NetworkInfo": {
+    "properties": {
+     "available": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ProfileField"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "bandwidth_mbps": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ProfileField"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "connection_type": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ProfileField"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "jitter_ms": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ProfileField"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "latency_ms": {
+      "$ref": "#/components/schemas/ProfileField"
+     },
+     "packet_loss_percent": {
+      "$ref": "#/components/schemas/ProfileField"
+     }
+    },
+    "required": [
+     "latency_ms",
+     "packet_loss_percent"
+    ],
+    "title": "NetworkInfo",
+    "type": "object"
+   },
+   "OSInfo": {
+    "properties": {
+     "family": {
+      "$ref": "#/components/schemas/ProfileField"
+     },
+     "kernel_version": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ProfileField"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "version": {
+      "$ref": "#/components/schemas/ProfileField"
+     }
+    },
+    "required": [
+     "family",
+     "version"
+    ],
+    "title": "OSInfo",
+    "type": "object"
+   },
+   "ParameterMetadata": {
+    "properties": {
+     "controllable": {
+      "default": true,
+      "title": "Controllable",
+      "type": "boolean"
+     },
+     "default": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Default"
+     },
+     "detectable": {
+      "default": true,
+      "title": "Detectable",
+      "type": "boolean"
+     },
+     "experimentable": {
+      "default": false,
+      "title": "Experimentable",
+      "type": "boolean"
+     },
+     "field_path": {
+      "title": "Field Path",
+      "type": "string"
+     },
+     "max": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Max"
+     },
+     "min": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Min"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "platform_support": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "default": {},
+      "title": "Platform Support",
+      "type": "object"
+     },
+     "step": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Step"
+     },
+     "unit": {
+      "title": "Unit",
+      "type": "string"
+     }
+    },
+    "required": [
+     "name",
+     "field_path",
+     "unit"
+    ],
+    "title": "ParameterMetadata",
+    "type": "object"
+   },
+   "PlatformInfo": {
+    "properties": {
+     "host": {
+      "$ref": "#/components/schemas/HostInfo"
+     },
+     "targets": {
+      "items": {
+       "$ref": "#/components/schemas/RunTarget"
+      },
+      "title": "Targets",
+      "type": "array"
+     }
+    },
+    "required": [
+     "host",
+     "targets"
+    ],
+    "title": "PlatformInfo",
+    "type": "object"
+   },
+   "PollTokenRequest": {
+    "properties": {
+     "client_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Client Id"
+     },
+     "device_code": {
+      "title": "Device Code",
+      "type": "string"
+     }
+    },
+    "required": [
+     "device_code"
+    ],
+    "title": "PollTokenRequest",
+    "type": "object"
+   },
+   "ProcessInfo": {
+    "properties": {
+     "fd_limit": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ProfileField"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "max_processes": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ProfileField"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "thread_limit": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ProfileField"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "timeout_s": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ProfileField"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "title": "ProcessInfo",
+    "type": "object"
+   },
+   "ProfileField": {
+    "properties": {
+     "status": {
+      "$ref": "#/components/schemas/FieldStatus",
+      "default": "requested"
+     },
+     "value": {
+      "title": "Value"
+     }
+    },
+    "required": [
+     "value"
+    ],
+    "title": "ProfileField",
+    "type": "object"
+   },
+   "ProjectInfo": {
+    "properties": {
+     "branch": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Branch"
+     },
+     "commit": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Commit"
+     },
+     "created_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Created At"
+     },
+     "deps_failed": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Deps Failed",
+      "type": "array"
+     },
+     "entrypoints": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Entrypoints",
+      "type": "array"
+     },
+     "file_count": {
+      "title": "File Count",
+      "type": "integer"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "path": {
+      "title": "Path",
+      "type": "string"
+     },
+     "project_id": {
+      "title": "Project Id",
+      "type": "string"
+     },
+     "repo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Repo"
+     },
+     "source": {
+      "default": "local",
+      "title": "Source",
+      "type": "string"
+     },
+     "suggested_command": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Suggested Command"
+     },
+     "suggested_cwd": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Suggested Cwd"
+     },
+     "venv": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Venv"
+     }
+    },
+    "required": [
+     "project_id",
+     "name",
+     "path",
+     "file_count"
+    ],
+    "title": "ProjectInfo",
+    "type": "object"
+   },
+   "ProjectUpdateRequest": {
+    "properties": {
+     "command": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Command"
+     },
+     "cwd": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Cwd"
+     }
+    },
+    "title": "ProjectUpdateRequest",
+    "type": "object"
+   },
+   "RegressionArtifact": {
+    "properties": {
+     "command": {
+      "title": "Command",
+      "type": "string"
+     },
+     "created_at": {
+      "title": "Created At",
+      "type": "string"
+     },
+     "environment": {
+      "$ref": "#/components/schemas/EnvironmentProfile"
+     },
+     "expected_exit_code": {
+      "default": 0,
+      "title": "Expected Exit Code",
+      "type": "integer"
+     },
+     "expected_max_failure_rate": {
+      "default": 0.0,
+      "title": "Expected Max Failure Rate",
+      "type": "number"
+     },
+     "failure_signature": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Failure Signature"
+     },
+     "metadata": {
+      "additionalProperties": true,
+      "title": "Metadata",
+      "type": "object"
+     },
+     "regression_id": {
+      "title": "Regression Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "regression_id",
+     "environment",
+     "command"
+    ],
+    "title": "RegressionArtifact",
+    "type": "object"
+   },
+   "ReplayRequest": {
+    "properties": {
+     "timeout": {
+      "default": 30.0,
+      "exclusiveMinimum": 0.0,
+      "maximum": 86400.0,
+      "title": "Timeout",
+      "type": "number"
+     },
+     "trials": {
+      "default": 1,
+      "minimum": 1.0,
+      "title": "Trials",
+      "type": "integer"
+     }
+    },
+    "title": "ReplayRequest",
+    "type": "object"
+   },
+   "ReplayResult": {
+    "description": "Result of replaying a regression artifact under simulated conditions.",
+    "properties": {
+     "failure_rate": {
+      "title": "Failure Rate",
+      "type": "number"
+     },
+     "failures": {
+      "title": "Failures",
+      "type": "integer"
+     },
+     "matches_expected": {
+      "title": "Matches Expected",
+      "type": "boolean"
+     },
+     "passed": {
+      "title": "Passed",
+      "type": "boolean"
+     },
+     "regression": {
+      "$ref": "#/components/schemas/RegressionArtifact"
+     },
+     "regression_id": {
+      "title": "Regression Id",
+      "type": "string"
+     },
+     "runs": {
+      "items": {
+       "$ref": "#/components/schemas/RunResult"
+      },
+      "title": "Runs",
+      "type": "array"
+     },
+     "summary": {
+      "default": "",
+      "title": "Summary",
+      "type": "string"
+     },
+     "total_runs": {
+      "title": "Total Runs",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "regression_id",
+     "passed",
+     "matches_expected",
+     "failure_rate",
+     "total_runs",
+     "failures",
+     "regression"
+    ],
+    "title": "ReplayResult",
+    "type": "object"
+   },
+   "RunRequest": {
+    "properties": {
+     "command": {
+      "description": "Shell-style command line",
+      "minLength": 1,
+      "title": "Command",
+      "type": "string"
+     },
+     "cwd": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Cwd"
+     },
+     "env_overrides": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "title": "Env Overrides",
+      "type": "object"
+     },
+     "force_proxy": {
+      "default": false,
+      "title": "Force Proxy",
+      "type": "boolean"
+     },
+     "profile": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/EnvironmentProfile"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "target": {
+      "default": "local",
+      "title": "Target",
+      "type": "string"
+     },
+     "timeout": {
+      "default": 30.0,
+      "exclusiveMinimum": 0.0,
+      "maximum": 86400.0,
+      "title": "Timeout",
+      "type": "number"
+     }
+    },
+    "required": [
+     "command"
+    ],
+    "title": "RunRequest",
+    "type": "object"
+   },
+   "RunResult": {
+    "properties": {
+     "adapter": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Adapter"
+     },
+     "command": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Command"
+     },
+     "duration_ms": {
+      "default": 0.0,
+      "title": "Duration Ms",
+      "type": "number"
+     },
+     "error_message": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error Message"
+     },
+     "error_type": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error Type"
+     },
+     "exit_code": {
+      "title": "Exit Code",
+      "type": "integer"
+     },
+     "fidelity": {
+      "additionalProperties": {
+       "$ref": "#/components/schemas/FidelityEntry"
+      },
+      "title": "Fidelity",
+      "type": "object"
+     },
+     "host_fingerprint": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Host Fingerprint"
+     },
+     "invalid": {
+      "default": false,
+      "title": "Invalid",
+      "type": "boolean"
+     },
+     "invalid_reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Invalid Reason"
+     },
+     "morph_version": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Morph Version"
+     },
+     "passed": {
+      "title": "Passed",
+      "type": "boolean"
+     },
+     "peak_memory_mb": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Peak Memory Mb"
+     },
+     "profile_hash": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Profile Hash"
+     },
+     "run_id": {
+      "title": "Run Id",
+      "type": "string"
+     },
+     "seed": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Seed"
+     },
+     "stderr": {
+      "default": "",
+      "title": "Stderr",
+      "type": "string"
+     },
+     "stdout": {
+      "default": "",
+      "title": "Stdout",
+      "type": "string"
+     },
+     "telemetry": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/TelemetryData"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "timestamp": {
+      "title": "Timestamp",
+      "type": "string"
+     }
+    },
+    "required": [
+     "exit_code",
+     "passed"
+    ],
+    "title": "RunResult",
+    "type": "object"
+   },
+   "RunTarget": {
+    "properties": {
+     "available": {
+      "title": "Available",
+      "type": "boolean"
+     },
+     "capabilities": {
+      "additionalProperties": {
+       "type": "boolean"
+      },
+      "title": "Capabilities",
+      "type": "object"
+     },
+     "family": {
+      "title": "Family",
+      "type": "string"
+     },
+     "fidelity": {
+      "additionalProperties": {
+       "additionalProperties": {
+        "type": "string"
+       },
+       "type": "object"
+      },
+      "title": "Fidelity",
+      "type": "object"
+     },
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "label": {
+      "title": "Label",
+      "type": "string"
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason"
+     }
+    },
+    "required": [
+     "id",
+     "family",
+     "label",
+     "available"
+    ],
+    "title": "RunTarget",
+    "type": "object"
+   },
+   "SafeBoundaryPoint": {
+    "properties": {
+     "status": {
+      "default": "boundary",
+      "enum": [
+       "safe",
+       "boundary",
+       "failing"
+      ],
+      "title": "Status",
+      "type": "string"
+     },
+     "x": {
+      "title": "X",
+      "type": "number"
+     },
+     "y": {
+      "title": "Y",
+      "type": "number"
+     }
+    },
+    "required": [
+     "x",
+     "y"
+    ],
+    "title": "SafeBoundaryPoint",
+    "type": "object"
+   },
+   "SaveProfileRequest": {
+    "properties": {
+     "description": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Description"
+     },
+     "id": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9._-]{1,64}$",
+      "title": "Id",
+      "type": "string"
+     },
+     "overwrite": {
+      "default": false,
+      "title": "Overwrite",
+      "type": "boolean"
+     },
+     "profile": {
+      "$ref": "#/components/schemas/EnvironmentProfile"
+     }
+    },
+    "required": [
+     "id",
+     "profile"
+    ],
+    "title": "SaveProfileRequest",
+    "type": "object"
+   },
+   "SearchPoint": {
+    "description": "One value a threshold search evaluated.",
+    "properties": {
+     "failure_rate": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Failure Rate"
+     },
+     "passed": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Passed"
+     },
+     "value": {
+      "title": "Value",
+      "type": "number"
+     }
+    },
+    "required": [
+     "value"
+    ],
+    "title": "SearchPoint",
+    "type": "object"
+   },
+   "SurfaceGridPoint": {
+    "properties": {
+     "duration_ms": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Duration Ms"
+     },
+     "exit_code": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": 0,
+      "title": "Exit Code"
+     },
+     "failure_rate": {
+      "default": 0.0,
+      "title": "Failure Rate",
+      "type": "number"
+     },
+     "passed": {
+      "title": "Passed",
+      "type": "boolean"
+     },
+     "runs": {
+      "default": 1,
+      "title": "Runs",
+      "type": "integer"
+     },
+     "stderr": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Stderr"
+     },
+     "stdout": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Stdout"
+     },
+     "x": {
+      "title": "X",
+      "type": "number"
+     },
+     "y": {
+      "title": "Y",
+      "type": "number"
+     }
+    },
+    "required": [
+     "x",
+     "y",
+     "passed"
+    ],
+    "title": "SurfaceGridPoint",
+    "type": "object"
+   },
+   "SurfaceRequest": {
+    "properties": {
+     "adapter_name": {
+      "default": "proxy",
+      "title": "Adapter Name",
+      "type": "string"
+     },
+     "command": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Command"
+     },
+     "cwd": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Cwd"
+     },
+     "failure_rate_threshold": {
+      "default": 0.5,
+      "title": "Failure Rate Threshold",
+      "type": "number"
+     },
+     "param_x": {
+      "default": "network.latency_ms",
+      "title": "Param X",
+      "type": "string"
+     },
+     "param_y": {
+      "default": "network.packet_loss_percent",
+      "title": "Param Y",
+      "type": "string"
+     },
+     "project_path": {
+      "title": "Project Path",
+      "type": "string"
+     },
+     "runs_per_point": {
+      "default": 1,
+      "title": "Runs Per Point",
+      "type": "integer"
+     },
+     "supplied_profile": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Supplied Profile"
+     },
+     "timeout": {
+      "default": 30.0,
+      "title": "Timeout",
+      "type": "number"
+     },
+     "x_max": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": 300.0,
+      "title": "X Max"
+     },
+     "x_min": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": 50.0,
+      "title": "X Min"
+     },
+     "x_steps": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": 6,
+      "title": "X Steps"
+     },
+     "x_values": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "number"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "X Values"
+     },
+     "y_max": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": 5.0,
+      "title": "Y Max"
+     },
+     "y_min": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": 0.0,
+      "title": "Y Min"
+     },
+     "y_steps": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": 6,
+      "title": "Y Steps"
+     },
+     "y_values": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "number"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Y Values"
+     }
+    },
+    "required": [
+     "project_path"
+    ],
+    "title": "SurfaceRequest",
+    "type": "object"
+   },
+   "SurfaceResult": {
+    "properties": {
+     "blame": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/DifferentialBlameResult"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "failing_count": {
+      "default": 0,
+      "title": "Failing Count",
+      "type": "integer"
+     },
+     "grid": {
+      "items": {
+       "items": {
+        "$ref": "#/components/schemas/SurfaceGridPoint"
+       },
+       "type": "array"
+      },
+      "title": "Grid",
+      "type": "array"
+     },
+     "highest_passing_point": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/SurfaceGridPoint"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "lowest_failing_point": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/SurfaceGridPoint"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "param_x": {
+      "title": "Param X",
+      "type": "string"
+     },
+     "param_x_label": {
+      "title": "Param X Label",
+      "type": "string"
+     },
+     "param_x_unit": {
+      "default": "",
+      "title": "Param X Unit",
+      "type": "string"
+     },
+     "param_y": {
+      "title": "Param Y",
+      "type": "string"
+     },
+     "param_y_label": {
+      "title": "Param Y Label",
+      "type": "string"
+     },
+     "param_y_unit": {
+      "default": "",
+      "title": "Param Y Unit",
+      "type": "string"
+     },
+     "passing_count": {
+      "default": 0,
+      "title": "Passing Count",
+      "type": "integer"
+     },
+     "points": {
+      "items": {
+       "$ref": "#/components/schemas/SurfaceGridPoint"
+      },
+      "title": "Points",
+      "type": "array"
+     },
+     "safe_boundary": {
+      "items": {
+       "$ref": "#/components/schemas/SafeBoundaryPoint"
+      },
+      "title": "Safe Boundary",
+      "type": "array"
+     },
+     "summary": {
+      "default": "",
+      "title": "Summary",
+      "type": "string"
+     },
+     "total_points": {
+      "default": 0,
+      "title": "Total Points",
+      "type": "integer"
+     },
+     "x_values": {
+      "items": {
+       "type": "number"
+      },
+      "title": "X Values",
+      "type": "array"
+     },
+     "y_values": {
+      "items": {
+       "type": "number"
+      },
+      "title": "Y Values",
+      "type": "array"
+     }
+    },
+    "required": [
+     "param_x",
+     "param_y",
+     "param_x_label",
+     "param_y_label",
+     "x_values",
+     "y_values"
+    ],
+    "title": "SurfaceResult",
+    "type": "object"
+   },
+   "TelemetryData": {
+    "properties": {
+     "cpu_percent": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Cpu Percent"
+     },
+     "extra": {
+      "additionalProperties": true,
+      "title": "Extra",
+      "type": "object"
+     },
+     "memory_rss_mb": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Memory Rss Mb"
+     },
+     "network_rx_bytes": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Network Rx Bytes"
+     },
+     "network_tx_bytes": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Network Tx Bytes"
+     }
+    },
+    "title": "TelemetryData",
+    "type": "object"
+   },
+   "ThresholdRequest": {
+    "description": "Where along ``parameter`` does ``command`` start failing?\n\n``method=\"bayes\"`` (default) is probabilistic bisection: noise-aware, returns\na credible interval and the probability that a boundary lies in the range\nat all. ``method=\"bisect\"`` is deterministic halving with ``trials`` runs\nper probe. ``precision`` defaults to 2 % of ``high - low``.",
+    "properties": {
+     "command": {
+      "minLength": 1,
+      "title": "Command",
+      "type": "string"
+     },
+     "credible_mass": {
+      "default": 0.9,
+      "exclusiveMaximum": 1.0,
+      "exclusiveMinimum": 0.0,
+      "title": "Credible Mass",
+      "type": "number"
+     },
+     "cwd": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Cwd"
+     },
+     "high": {
+      "default": 500.0,
+      "title": "High",
+      "type": "number"
+     },
+     "low": {
+      "default": 0.0,
+      "title": "Low",
+      "type": "number"
+     },
+     "max_trials": {
+      "default": 30,
+      "description": "Total trial budget (bayes)",
+      "minimum": 1.0,
+      "title": "Max Trials",
+      "type": "integer"
+     },
+     "method": {
+      "default": "bayes",
+      "enum": [
+       "bayes",
+       "bisect"
+      ],
+      "title": "Method",
+      "type": "string"
+     },
+     "parameter": {
+      "description": "Dotted profile field, e.g. network.latency_ms",
+      "title": "Parameter",
+      "type": "string"
+     },
+     "precision": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Stop width; default 2 % of range",
+      "title": "Precision"
+     },
+     "profile": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/EnvironmentProfile"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "target": {
+      "default": "local",
+      "title": "Target",
+      "type": "string"
+     },
+     "timeout": {
+      "default": 30.0,
+      "exclusiveMinimum": 0.0,
+      "maximum": 86400.0,
+      "title": "Timeout",
+      "type": "number"
+     },
+     "trials": {
+      "default": 3,
+      "description": "Trials per probe (bisect)",
+      "minimum": 1.0,
+      "title": "Trials",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "command",
+     "parameter"
+    ],
+    "title": "ThresholdRequest",
+    "type": "object"
+   },
+   "ThresholdResult": {
+    "description": "Where along one parameter failures begin.\n\n``method`` is ``\"bisection\"`` (deterministic halving, majority vote per\nprobe; :func:`morph.engine.threshold.search_threshold`) or\n``\"probabilistic_bisection\"`` (Bayesian, noise-aware;\n:func:`morph.engine.boundary.locate_boundary`). For the latter\n``safe_value`` / ``failure_value`` are the bounds of the ``credible_mass``\ninterval and ``boundary_estimate`` its posterior median.\n\n``outcome`` says what the search concluded: ``boundary_found`` (a boundary\nlies inside ``[low, high]``), ``never_fails`` / ``always_fails`` (the whole\nrange passed / failed, so no boundary is reported), or ``inconclusive``.\n``boundary_estimate`` is ``None`` unless ``outcome == \"boundary_found\"``.\nFor plain bisection the bracket ``failure_value - safe_value <= precision``\nis only as trustworthy as the majority vote at each probe: on a flaky\napplication it fabricates precision (see ``morph.engine.boundary``).",
+    "properties": {
+     "boundary_estimate": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Boundary Estimate"
+     },
+     "ceiling_failure_rate": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ceiling Failure Rate"
+     },
+     "credible_high": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Credible High"
+     },
+     "credible_low": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Credible Low"
+     },
+     "credible_mass": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Credible Mass"
+     },
+     "dose_response": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Dose Response",
+      "type": "array"
+     },
+     "failure_value": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Failure Value"
+     },
+     "floor_failure_rate": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Floor Failure Rate"
+     },
+     "method": {
+      "default": "bisection",
+      "enum": [
+       "bisection",
+       "probabilistic_bisection"
+      ],
+      "title": "Method",
+      "type": "string"
+     },
+     "outcome": {
+      "default": "inconclusive",
+      "enum": [
+       "boundary_found",
+       "never_fails",
+       "always_fails",
+       "inconclusive"
+      ],
+      "title": "Outcome",
+      "type": "string"
+     },
+     "parameter": {
+      "title": "Parameter",
+      "type": "string"
+     },
+     "posterior": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Posterior",
+      "type": "array"
+     },
+     "probability_always_fails": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Probability Always Fails"
+     },
+     "probability_boundary_in_range": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Probability Boundary In Range"
+     },
+     "probability_never_fails": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Probability Never Fails"
+     },
+     "safe_value": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Safe Value"
+     },
+     "search_points": {
+      "items": {
+       "$ref": "#/components/schemas/SearchPoint"
+      },
+      "title": "Search Points",
+      "type": "array"
+     },
+     "trials": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Trials"
+     }
+    },
+    "required": [
+     "parameter"
+    ],
+    "title": "ThresholdResult",
+    "type": "object"
+   },
+   "TrialBatch": {
+    "properties": {
+     "condition_label": {
+      "title": "Condition Label",
+      "type": "string"
+     },
+     "failure_rate": {
+      "description": "Always ``failures / total_runs`` (0.0 for an empty batch); it cannot be\nset to a value that disagrees with the counts.",
+      "readOnly": true,
+      "title": "Failure Rate",
+      "type": "number"
+     },
+     "failures": {
+      "title": "Failures",
+      "type": "integer"
+     },
+     "profile_overrides": {
+      "additionalProperties": true,
+      "title": "Profile Overrides",
+      "type": "object"
+     },
+     "run_results": {
+      "items": {
+       "$ref": "#/components/schemas/RunResult"
+      },
+      "title": "Run Results",
+      "type": "array"
+     },
+     "total_runs": {
+      "title": "Total Runs",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "condition_label",
+     "total_runs",
+     "failures",
+     "failure_rate"
+    ],
+    "title": "TrialBatch",
+    "type": "object"
+   },
+   "ValidationError": {
+    "properties": {
+     "ctx": {
+      "title": "Context",
+      "type": "object"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "title": "Location",
+      "type": "array"
+     },
+     "msg": {
+      "title": "Message",
+      "type": "string"
+     },
+     "type": {
+      "title": "Error Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError",
+    "type": "object"
+   }
+  }
+ },
+ "info": {
+  "description": "Local environment reproduction and causal experiment API. Every route is available under `/api/v1` and, for existing clients, at the root.",
+  "title": "Morph API Server",
+  "version": "0.1.0"
+ },
+ "openapi": "3.1.0",
+ "paths": {
+  "/api/v1/blame": {
+   "post": {
+    "description": "Diff a passing and a failing trace to point at the first divergent frame.\nBoth traces are required: nothing is invented from empty input.",
+    "operationId": "run_differential_blame_api_v1_blame_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/BlameRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DifferentialBlameResult"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Differential blame between a passing and a failing trace",
+    "tags": [
+     "surface"
+    ]
+   }
+  },
+  "/api/v1/experiments": {
+   "get": {
+    "description": "Ids, classification and status of every experiment still in memory (newest last).",
+    "operationId": "list_experiments_api_v1_experiments_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "additionalProperties": true,
+          "type": "object"
+         },
+         "title": "Response List Experiments Api V1 Experiments Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "List cached experiments",
+    "tags": [
+     "experiments"
+    ]
+   },
+   "post": {
+    "description": "Run the full isolation experiment and return the verdict.\n\nBlocks for the whole run; prefer ``POST /experiments/stream`` from a UI.\nA command that cannot launch (missing binary, bad ``cwd``) is a **422**,\nnever a verdict.",
+    "operationId": "create_experiment_api_v1_experiments_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ExperimentRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ExperimentResult"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Invalid request or the command cannot launch (setup error)"
+     }
+    },
+    "summary": "Run an isolation experiment (blocking)",
+    "tags": [
+     "experiments"
+    ]
+   }
+  },
+  "/api/v1/experiments/stream": {
+   "post": {
+    "description": "Start the experiment in the background; subscribe to\n``/ws/experiment/{experiment_id}`` for progress.\n\nEvery engine :class:`TrialEvent` is forwarded as ``{\"type\": \"event\", ...}``\n(including ``kind=\"evidence\"`` frames in sequential mode, carrying\n``e_value``, ``evidence_threshold``, ``pairs`` and ``decisive``). The run\nends with ``{\"type\": \"done\", \"result\": ExperimentResult}`` or\n``{\"type\": \"error\", \"message\": ..., \"setup_error\": bool, \"cancelled\": bool}``.\nThe result is also available from ``GET /experiments/{experiment_id}``.\n\nThe command is probed once *before* this returns, so a setup error is a\nsynchronous **422** instead of an error frame.",
+    "operationId": "create_experiment_stream_api_v1_experiments_stream_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ExperimentRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Create Experiment Stream Api V1 Experiments Stream Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Invalid request or the command cannot launch (setup error)"
+     }
+    },
+    "summary": "Start an experiment and stream progress over WebSocket",
+    "tags": [
+     "experiments"
+    ]
+   }
+  },
+  "/api/v1/experiments/{experiment_id}": {
+   "delete": {
+    "description": "Ask a running experiment to stop after its current trial, or drop a\nfinished one from the cache. Cleanup of any applied shaping happens in the\nworker's own ``finally``.",
+    "operationId": "delete_experiment_api_v1_experiments__experiment_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "experiment_id",
+      "required": true,
+      "schema": {
+       "maxLength": 64,
+       "minLength": 1,
+       "pattern": "^[A-Za-z0-9._-]{1,64}$",
+       "title": "Experiment Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Delete Experiment Api V1 Experiments  Experiment Id  Delete",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "404": {
+      "description": "Unknown experiment id"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Cancel a running experiment (or forget a finished one)",
+    "tags": [
+     "experiments"
+    ]
+   },
+   "get": {
+    "description": "Retrieve the result of a previously executed experiment.\n\nA streamed experiment that has not produced a result answers **202** with\n``{\"experiment_id\", \"status\"}`` (``running``, or ``stopped`` once it was\ncancelled or failed) so a client without a WebSocket can poll.",
+    "operationId": "get_experiment_api_v1_experiments__experiment_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "experiment_id",
+      "required": true,
+      "schema": {
+       "maxLength": 64,
+       "minLength": 1,
+       "pattern": "^[A-Za-z0-9._-]{1,64}$",
+       "title": "Experiment Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ExperimentResult"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "404": {
+      "description": "Unknown or evicted experiment id"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Fetch a completed experiment",
+    "tags": [
+     "experiments"
+    ]
+   }
+  },
+  "/api/v1/export/invariant": {
+   "post": {
+    "description": "Generate an executable ``test_morph_invariant.py`` regression test file.",
+    "operationId": "export_invariant_guardrail_api_v1_export_invariant_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ExportInvariantRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ExportInvariantResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Generate a pytest guardrail from a safe operating point",
+    "tags": [
+     "surface"
+    ]
+   }
+  },
+  "/api/v1/minimize": {
+   "post": {
+    "description": "Delta debugging (ddmin) over the target's deviating conditions: returns a\n1-minimal subset that still fails, plus every subset tried.",
+    "operationId": "minimize_api_v1_minimize_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MinimizeRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MinimizeResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "description": "Unknown condition or nothing deviates from the host"
+     },
+     "422": {
+      "description": "Invalid request or the command cannot launch (setup error)"
+     }
+    },
+    "summary": "Find the minimal set of conditions that reproduces the failure",
+    "tags": [
+     "minimize"
+    ]
+   }
+  },
+  "/api/v1/parameters": {
+   "get": {
+    "description": "Return the full parameter metadata catalog (MVP + Phase 2).",
+    "operationId": "get_parameter_catalog_api_v1_parameters_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": {
+          "$ref": "#/components/schemas/ParameterMetadata"
+         },
+         "title": "Response Get Parameter Catalog Api V1 Parameters Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Get Parameter Catalog",
+    "tags": [
+     "parameters"
+    ]
+   }
+  },
+  "/api/v1/platform": {
+   "get": {
+    "description": "Report the host OS and the run targets that are genuinely available.",
+    "operationId": "get_platform_api_v1_platform_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/PlatformInfo"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Host OS and available run targets",
+    "tags": [
+     "platform"
+    ]
+   }
+  },
+  "/api/v1/profiles": {
+   "get": {
+    "description": "List all saved profiles in .morph/profiles.",
+    "operationId": "list_profiles_api_v1_profiles_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "additionalProperties": {
+           "type": "string"
+          },
+          "type": "object"
+         },
+         "title": "Response List Profiles Api V1 Profiles Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "List saved profiles",
+    "tags": [
+     "profiles"
+    ]
+   },
+   "post": {
+    "description": "Save an environment profile to disk under ``.morph/profiles/<id>.json``.",
+    "operationId": "save_profile_api_v1_profiles_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SaveProfileRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": {
+          "type": "string"
+         },
+         "title": "Response Save Profile Api V1 Profiles Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "409": {
+      "description": "The id exists; resend with overwrite=true to replace it"
+     },
+     "422": {
+      "description": "Invalid id (must match ^[A-Za-z0-9._-]{1,64}$)"
+     }
+    },
+    "summary": "Save a profile",
+    "tags": [
+     "profiles"
+    ]
+   }
+  },
+  "/api/v1/profiles/capture": {
+   "post": {
+    "description": "Capture the physical environment of the current machine.",
+    "operationId": "capture_current_profile_api_v1_profiles_capture_post",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/EnvironmentProfile"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Capture this machine's profile",
+    "tags": [
+     "profiles"
+    ]
+   }
+  },
+  "/api/v1/profiles/fidelity": {
+   "post": {
+    "description": "Per-field plan from the active adapter: ``reproduced`` (a native\nmechanism enforces it), ``approximated`` (applied only partly, e.g. the\nuser-space proxy), or ``unavailable`` (nothing on this host enforces it),\neach with the mechanism and a detail string. Runs nothing.",
+    "operationId": "profile_fidelity_api_v1_profiles_fidelity_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/EnvironmentProfile"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": {
+          "$ref": "#/components/schemas/FidelityEntry"
+         },
+         "title": "Response Profile Fidelity Api V1 Profiles Fidelity Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "How faithfully this host would apply each field of a profile",
+    "tags": [
+     "profiles"
+    ]
+   }
+  },
+  "/api/v1/profiles/reconcile": {
+   "post": {
+    "description": "Reconcile profile fields against host adapter capabilities.\n\nSets field statuses to REPRODUCED, APPROXIMATED, or UNAVAILABLE.",
+    "operationId": "reconcile_profile_api_v1_profiles_reconcile_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/EnvironmentProfile"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/EnvironmentProfile"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Reconcile a profile with this host",
+    "tags": [
+     "profiles"
+    ]
+   }
+  },
+  "/api/v1/profiles/{profile_id}": {
+   "delete": {
+    "operationId": "delete_profile_api_v1_profiles__profile_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "profile_id",
+      "required": true,
+      "schema": {
+       "maxLength": 64,
+       "minLength": 1,
+       "pattern": "^[A-Za-z0-9._-]{1,64}$",
+       "title": "Profile Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": {
+          "type": "string"
+         },
+         "title": "Response Delete Profile Api V1 Profiles  Profile Id  Delete",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "404": {
+      "description": "No such profile"
+     },
+     "422": {
+      "description": "Invalid id"
+     }
+    },
+    "summary": "Delete a saved profile",
+    "tags": [
+     "profiles"
+    ]
+   },
+   "get": {
+    "description": "Get a saved profile by ID.",
+    "operationId": "get_profile_api_v1_profiles__profile_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "profile_id",
+      "required": true,
+      "schema": {
+       "maxLength": 64,
+       "minLength": 1,
+       "pattern": "^[A-Za-z0-9._-]{1,64}$",
+       "title": "Profile Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/EnvironmentProfile"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "404": {
+      "description": "No such profile"
+     },
+     "422": {
+      "description": "Invalid id"
+     }
+    },
+    "summary": "Load a saved profile",
+    "tags": [
+     "profiles"
+    ]
+   }
+  },
+  "/api/v1/projects": {
+   "get": {
+    "operationId": "list_projects_api_v1_projects_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/ProjectInfo"
+         },
+         "title": "Response List Projects Api V1 Projects Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "List connected projects",
+    "tags": [
+     "projects"
+    ]
+   }
+  },
+  "/api/v1/projects/github": {
+   "post": {
+    "description": "Clone into ``~/.morph/checkouts/<owner>-<repo>`` and register the project.\nThe token, if any, is used server-side only.",
+    "operationId": "connect_github_project_api_v1_projects_github_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/GithubProjectRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProjectInfo"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "description": "Invalid repository identifier or clone failure"
+     },
+     "401": {
+      "description": "Authentication failed (private repo without a usable token)"
+     },
+     "404": {
+      "description": "Repository or branch not found"
+     },
+     "408": {
+      "description": "Clone timed out"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Clone and connect a GitHub repository",
+    "tags": [
+     "projects"
+    ]
+   }
+  },
+  "/api/v1/projects/github/auth-status": {
+   "get": {
+    "description": "Reports the token *source* (never the token) so the dashboard can skip\nthe device flow when the machine is already authenticated.",
+    "operationId": "github_auth_status_api_v1_projects_github_auth_status_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Github Auth Status Api V1 Projects Github Auth Status Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Whether the server can authenticate to GitHub on its own",
+    "tags": [
+     "projects"
+    ]
+   }
+  },
+  "/api/v1/projects/github/device-code": {
+   "post": {
+    "description": "Request a device verification code from GitHub OAuth.",
+    "operationId": "request_device_code_api_v1_projects_github_device_code_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DeviceCodeRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Request Device Code Api V1 Projects Github Device Code Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Start the GitHub device flow",
+    "tags": [
+     "projects"
+    ]
+   }
+  },
+  "/api/v1/projects/github/poll-token": {
+   "post": {
+    "description": "Poll GitHub OAuth for access token completion using the device code.",
+    "operationId": "poll_device_token_api_v1_projects_github_poll_token_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PollTokenRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Poll Device Token Api V1 Projects Github Poll Token Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Poll the GitHub device flow",
+    "tags": [
+     "projects"
+    ]
+   }
+  },
+  "/api/v1/projects/github/repos": {
+   "post": {
+    "description": "Repositories accessible to the request token, or to the server's own\ntoken (env / ``gh`` CLI) when none is given. The token never leaves the server.",
+    "operationId": "list_github_repositories_api_v1_projects_github_repos_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "anyOf": [
+         {
+          "$ref": "#/components/schemas/GithubReposRequest"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Req"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "additionalProperties": true,
+          "type": "object"
+         },
+         "title": "Response List Github Repositories Api V1 Projects Github Repos Post",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "description": "No token given and none available on the server"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List repositories the token can see",
+    "tags": [
+     "projects"
+    ]
+   }
+  },
+  "/api/v1/projects/local": {
+   "post": {
+    "description": "Register a directory that already exists on this machine (relative\npaths resolve against the Morph repo root).",
+    "operationId": "use_local_project_api_v1_projects_local_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LocalProjectRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProjectInfo"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "description": "Path is a file"
+     },
+     "404": {
+      "description": "Path does not exist"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Connect a directory on this machine",
+    "tags": [
+     "projects"
+    ]
+   }
+  },
+  "/api/v1/projects/upload": {
+   "post": {
+    "description": "Write an uploaded project tree to a temp dir, detect its command, register it.",
+    "operationId": "upload_project_api_v1_projects_upload_post",
+    "requestBody": {
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "$ref": "#/components/schemas/Body_upload_project_api_v1_projects_upload_post"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProjectInfo"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "description": "A filename is absolute, escapes the upload, or is empty"
+     },
+     "413": {
+      "description": "Upload exceeds the size or file-count limit"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Upload a project directory",
+    "tags": [
+     "projects"
+    ]
+   }
+  },
+  "/api/v1/projects/{project_id}": {
+   "delete": {
+    "operationId": "delete_project_api_v1_projects__project_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "project_id",
+      "required": true,
+      "schema": {
+       "maxLength": 64,
+       "minLength": 1,
+       "pattern": "^[A-Za-z0-9._-]{1,64}$",
+       "title": "Project Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": {
+          "type": "boolean"
+         },
+         "title": "Response Delete Project Api V1 Projects  Project Id  Delete",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "404": {
+      "description": "No such project"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Forget a connected project",
+    "tags": [
+     "projects"
+    ]
+   },
+   "get": {
+    "operationId": "get_project_api_v1_projects__project_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "project_id",
+      "required": true,
+      "schema": {
+       "maxLength": 64,
+       "minLength": 1,
+       "pattern": "^[A-Za-z0-9._-]{1,64}$",
+       "title": "Project Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProjectInfo"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "404": {
+      "description": "No such project"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Fetch a connected project",
+    "tags": [
+     "projects"
+    ]
+   },
+   "put": {
+    "description": "Persist the command the user typed when detection returned ``null``.",
+    "operationId": "update_project_api_v1_projects__project_id__put",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "project_id",
+      "required": true,
+      "schema": {
+       "maxLength": 64,
+       "minLength": 1,
+       "pattern": "^[A-Za-z0-9._-]{1,64}$",
+       "title": "Project Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ProjectUpdateRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProjectInfo"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "404": {
+      "description": "No such project"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Set the run command / cwd of a project",
+    "tags": [
+     "projects"
+    ]
+   }
+  },
+  "/api/v1/projects/{project_id}/install": {
+   "post": {
+    "description": "Build the project an isolated venv and install its dependencies.",
+    "operationId": "install_project_api_v1_projects__project_id__install_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "project_id",
+      "required": true,
+      "schema": {
+       "maxLength": 64,
+       "minLength": 1,
+       "pattern": "^[A-Za-z0-9._-]{1,64}$",
+       "title": "Project Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProjectInfo"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "404": {
+      "description": "No such project"
+     },
+     "410": {
+      "description": "Project directory is gone"
+     },
+     "422": {
+      "description": "Environment could not be built"
+     }
+    },
+    "summary": "Build a venv and install dependencies",
+    "tags": [
+     "projects"
+    ]
+   }
+  },
+  "/api/v1/regressions": {
+   "get": {
+    "description": "List all saved regression artifacts.",
+    "operationId": "get_all_regressions_api_v1_regressions_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/RegressionArtifact"
+         },
+         "title": "Response Get All Regressions Api V1 Regressions Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "List saved regressions",
+    "tags": [
+     "regressions"
+    ]
+   },
+   "post": {
+    "description": "Save a new regression artifact under ``.morph/regressions/<regression_id>/``.",
+    "operationId": "create_regression_api_v1_regressions_post",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "overwrite",
+      "required": false,
+      "schema": {
+       "default": false,
+       "title": "Overwrite",
+       "type": "boolean"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RegressionArtifact"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Create Regression Api V1 Regressions Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "409": {
+      "description": "The id exists; resend with ?overwrite=true to replace it"
+     },
+     "422": {
+      "description": "Invalid regression_id (must match ^[A-Za-z0-9._-]{1,64}$)"
+     }
+    },
+    "summary": "Save a regression bundle",
+    "tags": [
+     "regressions"
+    ]
+   }
+  },
+  "/api/v1/regressions/{regression_id}": {
+   "delete": {
+    "description": "Delete a regression artifact from disk.",
+    "operationId": "remove_regression_by_id_api_v1_regressions__regression_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "regression_id",
+      "required": true,
+      "schema": {
+       "maxLength": 64,
+       "minLength": 1,
+       "pattern": "^[A-Za-z0-9._-]{1,64}$",
+       "title": "Regression Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Remove Regression By Id Api V1 Regressions  Regression Id  Delete",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "404": {
+      "description": "No such regression"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Delete a regression bundle",
+    "tags": [
+     "regressions"
+    ]
+   },
+   "get": {
+    "description": "Load a specific regression artifact.",
+    "operationId": "get_regression_by_id_api_v1_regressions__regression_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "regression_id",
+      "required": true,
+      "schema": {
+       "maxLength": 64,
+       "minLength": 1,
+       "pattern": "^[A-Za-z0-9._-]{1,64}$",
+       "title": "Regression Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RegressionArtifact"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "404": {
+      "description": "No such regression"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Load a regression bundle",
+    "tags": [
+     "regressions"
+    ]
+   }
+  },
+  "/api/v1/regressions/{regression_id}/replay": {
+   "post": {
+    "description": "Replay a saved regression artifact and verify against expected tolerances.",
+    "operationId": "replay_regression_by_id_api_v1_regressions__regression_id__replay_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "regression_id",
+      "required": true,
+      "schema": {
+       "maxLength": 64,
+       "minLength": 1,
+       "pattern": "^[A-Za-z0-9._-]{1,64}$",
+       "title": "Regression Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "anyOf": [
+         {
+          "$ref": "#/components/schemas/ReplayRequest"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Req"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ReplayResult"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "404": {
+      "description": "No such regression"
+     },
+     "422": {
+      "description": "The bundle's command cannot launch (setup error)"
+     }
+    },
+    "summary": "Replay a regression bundle",
+    "tags": [
+     "regressions"
+    ]
+   }
+  },
+  "/api/v1/run": {
+   "post": {
+    "description": "Execute a single run of a command under an environment profile.\n\nA run that *fails* returns 200 with ``passed: false``; a run that never\nstarts (``exit_code`` 126/127, ``FileNotFoundError``) is a **422** so it is\nnever mistaken for an application failure.",
+    "operationId": "execute_run_api_v1_run_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RunRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RunResult"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "description": "Unsupported run target or empty command"
+     },
+     "422": {
+      "description": "The command cannot launch (setup error): missing binary, bad cwd"
+     }
+    },
+    "summary": "Run a command once under a profile",
+    "tags": [
+     "runs"
+    ]
+   }
+  },
+  "/api/v1/surface": {
+   "post": {
+    "description": "Compute the failure-rate grid across two environment dimensions\n(at most 20x20 points, 400 trials per request).",
+    "operationId": "run_surface_heatmap_api_v1_surface_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SurfaceRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SurfaceResult"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Grid too large or empty"
+     }
+    },
+    "summary": "Compute a 2D failure surface",
+    "tags": [
+     "surface"
+    ]
+   }
+  },
+  "/api/v1/threshold": {
+   "post": {
+    "description": "Search ``[low, high]`` for the value at which failures begin.\n\nReturns the full :class:`ThresholdResult`: ``outcome`` says whether a\nboundary was found in range (``boundary_found``), or the whole range\npassed (``never_fails``) / failed (``always_fails``). In ``bayes`` mode\n``credible_low`` / ``credible_high`` bracket the boundary with\n``credible_mass`` probability and ``probability_boundary_in_range`` is\nreported honestly (a range with no boundary gives ``boundary_estimate: null``).",
+    "operationId": "find_threshold_api_v1_threshold_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ThresholdRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ThresholdResult"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "description": "Unknown parameter or bad range"
+     },
+     "422": {
+      "description": "Invalid request or the command cannot launch (setup error)"
+     }
+    },
+    "summary": "Locate the failure boundary of one parameter (blocking)",
+    "tags": [
+     "threshold"
+    ]
+   }
+  },
+  "/api/v1/threshold/stream": {
+   "post": {
+    "description": "Start the search in the background; subscribe to\n``/ws/threshold/{threshold_id}`` for ``search_probe`` events, then\n``{\"type\": \"done\", \"result\": ThresholdResult}`` or an ``error`` frame.\nThe command is probed synchronously first, so a setup error is a **422**.",
+    "operationId": "find_threshold_stream_api_v1_threshold_stream_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ThresholdRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Find Threshold Stream Api V1 Threshold Stream Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "description": "Unknown parameter or bad range"
+     },
+     "422": {
+      "description": "Invalid request or the command cannot launch (setup error)"
+     }
+    },
+    "summary": "Start a threshold search and stream probes over WebSocket",
+    "tags": [
+     "threshold"
+    ]
+   }
+  },
+  "/api/v1/threshold/{threshold_id}": {
+   "delete": {
+    "description": "Ask a running search to stop after its current probe, or drop a\nfinished one so late subscribers no longer get its replay.",
+    "operationId": "delete_threshold_api_v1_threshold__threshold_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "threshold_id",
+      "required": true,
+      "schema": {
+       "maxLength": 64,
+       "minLength": 1,
+       "pattern": "^[A-Za-z0-9._-]{1,64}$",
+       "title": "Threshold Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Delete Threshold Api V1 Threshold  Threshold Id  Delete",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "404": {
+      "description": "Unknown threshold id"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Cancel a running threshold search (or forget a finished one)",
+    "tags": [
+     "threshold"
+    ]
+   }
+  },
+  "/blame": {
+   "post": {
+    "description": "Diff a passing and a failing trace to point at the first divergent frame.\nBoth traces are required: nothing is invented from empty input.",
+    "operationId": "run_differential_blame_blame_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/BlameRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DifferentialBlameResult"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Differential blame between a passing and a failing trace",
+    "tags": [
+     "surface"
+    ]
+   }
+  },
+  "/experiments": {
+   "get": {
+    "description": "Ids, classification and status of every experiment still in memory (newest last).",
+    "operationId": "list_experiments_experiments_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "additionalProperties": true,
+          "type": "object"
+         },
+         "title": "Response List Experiments Experiments Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "List cached experiments",
+    "tags": [
+     "experiments"
+    ]
+   },
+   "post": {
+    "description": "Run the full isolation experiment and return the verdict.\n\nBlocks for the whole run; prefer ``POST /experiments/stream`` from a UI.\nA command that cannot launch (missing binary, bad ``cwd``) is a **422**,\nnever a verdict.",
+    "operationId": "create_experiment_experiments_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ExperimentRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ExperimentResult"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Invalid request or the command cannot launch (setup error)"
+     }
+    },
+    "summary": "Run an isolation experiment (blocking)",
+    "tags": [
+     "experiments"
+    ]
+   }
+  },
+  "/experiments/stream": {
+   "post": {
+    "description": "Start the experiment in the background; subscribe to\n``/ws/experiment/{experiment_id}`` for progress.\n\nEvery engine :class:`TrialEvent` is forwarded as ``{\"type\": \"event\", ...}``\n(including ``kind=\"evidence\"`` frames in sequential mode, carrying\n``e_value``, ``evidence_threshold``, ``pairs`` and ``decisive``). The run\nends with ``{\"type\": \"done\", \"result\": ExperimentResult}`` or\n``{\"type\": \"error\", \"message\": ..., \"setup_error\": bool, \"cancelled\": bool}``.\nThe result is also available from ``GET /experiments/{experiment_id}``.\n\nThe command is probed once *before* this returns, so a setup error is a\nsynchronous **422** instead of an error frame.",
+    "operationId": "create_experiment_stream_experiments_stream_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ExperimentRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Create Experiment Stream Experiments Stream Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Invalid request or the command cannot launch (setup error)"
+     }
+    },
+    "summary": "Start an experiment and stream progress over WebSocket",
+    "tags": [
+     "experiments"
+    ]
+   }
+  },
+  "/experiments/{experiment_id}": {
+   "delete": {
+    "description": "Ask a running experiment to stop after its current trial, or drop a\nfinished one from the cache. Cleanup of any applied shaping happens in the\nworker's own ``finally``.",
+    "operationId": "delete_experiment_experiments__experiment_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "experiment_id",
+      "required": true,
+      "schema": {
+       "maxLength": 64,
+       "minLength": 1,
+       "pattern": "^[A-Za-z0-9._-]{1,64}$",
+       "title": "Experiment Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Delete Experiment Experiments  Experiment Id  Delete",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "404": {
+      "description": "Unknown experiment id"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Cancel a running experiment (or forget a finished one)",
+    "tags": [
+     "experiments"
+    ]
+   },
+   "get": {
+    "description": "Retrieve the result of a previously executed experiment.\n\nA streamed experiment that has not produced a result answers **202** with\n``{\"experiment_id\", \"status\"}`` (``running``, or ``stopped`` once it was\ncancelled or failed) so a client without a WebSocket can poll.",
+    "operationId": "get_experiment_experiments__experiment_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "experiment_id",
+      "required": true,
+      "schema": {
+       "maxLength": 64,
+       "minLength": 1,
+       "pattern": "^[A-Za-z0-9._-]{1,64}$",
+       "title": "Experiment Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ExperimentResult"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "404": {
+      "description": "Unknown or evicted experiment id"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Fetch a completed experiment",
+    "tags": [
+     "experiments"
+    ]
+   }
+  },
+  "/export/invariant": {
+   "post": {
+    "description": "Generate an executable ``test_morph_invariant.py`` regression test file.",
+    "operationId": "export_invariant_guardrail_export_invariant_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ExportInvariantRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ExportInvariantResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Generate a pytest guardrail from a safe operating point",
+    "tags": [
+     "surface"
+    ]
+   }
+  },
+  "/health": {
+   "get": {
+    "description": "Cheap, non-blocking: safe to poll while long experiments occupy the thread pool.",
+    "operationId": "health_check_health_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Health Check Health Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Liveness probe",
+    "tags": [
+     "meta"
+    ]
+   }
+  },
+  "/minimize": {
+   "post": {
+    "description": "Delta debugging (ddmin) over the target's deviating conditions: returns a\n1-minimal subset that still fails, plus every subset tried.",
+    "operationId": "minimize_minimize_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MinimizeRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MinimizeResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "description": "Unknown condition or nothing deviates from the host"
+     },
+     "422": {
+      "description": "Invalid request or the command cannot launch (setup error)"
+     }
+    },
+    "summary": "Find the minimal set of conditions that reproduces the failure",
+    "tags": [
+     "minimize"
+    ]
+   }
+  },
+  "/parameters": {
+   "get": {
+    "description": "Return the full parameter metadata catalog (MVP + Phase 2).",
+    "operationId": "get_parameter_catalog_parameters_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": {
+          "$ref": "#/components/schemas/ParameterMetadata"
+         },
+         "title": "Response Get Parameter Catalog Parameters Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Get Parameter Catalog",
+    "tags": [
+     "parameters"
+    ]
+   }
+  },
+  "/platform": {
+   "get": {
+    "description": "Report the host OS and the run targets that are genuinely available.",
+    "operationId": "get_platform_platform_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/PlatformInfo"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Host OS and available run targets",
+    "tags": [
+     "platform"
+    ]
+   }
+  },
+  "/profiles": {
+   "get": {
+    "description": "List all saved profiles in .morph/profiles.",
+    "operationId": "list_profiles_profiles_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "additionalProperties": {
+           "type": "string"
+          },
+          "type": "object"
+         },
+         "title": "Response List Profiles Profiles Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "List saved profiles",
+    "tags": [
+     "profiles"
+    ]
+   },
+   "post": {
+    "description": "Save an environment profile to disk under ``.morph/profiles/<id>.json``.",
+    "operationId": "save_profile_profiles_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SaveProfileRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": {
+          "type": "string"
+         },
+         "title": "Response Save Profile Profiles Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "409": {
+      "description": "The id exists; resend with overwrite=true to replace it"
+     },
+     "422": {
+      "description": "Invalid id (must match ^[A-Za-z0-9._-]{1,64}$)"
+     }
+    },
+    "summary": "Save a profile",
+    "tags": [
+     "profiles"
+    ]
+   }
+  },
+  "/profiles/capture": {
+   "post": {
+    "description": "Capture the physical environment of the current machine.",
+    "operationId": "capture_current_profile_profiles_capture_post",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/EnvironmentProfile"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Capture this machine's profile",
+    "tags": [
+     "profiles"
+    ]
+   }
+  },
+  "/profiles/fidelity": {
+   "post": {
+    "description": "Per-field plan from the active adapter: ``reproduced`` (a native\nmechanism enforces it), ``approximated`` (applied only partly, e.g. the\nuser-space proxy), or ``unavailable`` (nothing on this host enforces it),\neach with the mechanism and a detail string. Runs nothing.",
+    "operationId": "profile_fidelity_profiles_fidelity_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/EnvironmentProfile"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": {
+          "$ref": "#/components/schemas/FidelityEntry"
+         },
+         "title": "Response Profile Fidelity Profiles Fidelity Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "How faithfully this host would apply each field of a profile",
+    "tags": [
+     "profiles"
+    ]
+   }
+  },
+  "/profiles/reconcile": {
+   "post": {
+    "description": "Reconcile profile fields against host adapter capabilities.\n\nSets field statuses to REPRODUCED, APPROXIMATED, or UNAVAILABLE.",
+    "operationId": "reconcile_profile_profiles_reconcile_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/EnvironmentProfile"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/EnvironmentProfile"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Reconcile a profile with this host",
+    "tags": [
+     "profiles"
+    ]
+   }
+  },
+  "/profiles/{profile_id}": {
+   "delete": {
+    "operationId": "delete_profile_profiles__profile_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "profile_id",
+      "required": true,
+      "schema": {
+       "maxLength": 64,
+       "minLength": 1,
+       "pattern": "^[A-Za-z0-9._-]{1,64}$",
+       "title": "Profile Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": {
+          "type": "string"
+         },
+         "title": "Response Delete Profile Profiles  Profile Id  Delete",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "404": {
+      "description": "No such profile"
+     },
+     "422": {
+      "description": "Invalid id"
+     }
+    },
+    "summary": "Delete a saved profile",
+    "tags": [
+     "profiles"
+    ]
+   },
+   "get": {
+    "description": "Get a saved profile by ID.",
+    "operationId": "get_profile_profiles__profile_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "profile_id",
+      "required": true,
+      "schema": {
+       "maxLength": 64,
+       "minLength": 1,
+       "pattern": "^[A-Za-z0-9._-]{1,64}$",
+       "title": "Profile Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/EnvironmentProfile"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "404": {
+      "description": "No such profile"
+     },
+     "422": {
+      "description": "Invalid id"
+     }
+    },
+    "summary": "Load a saved profile",
+    "tags": [
+     "profiles"
+    ]
+   }
+  },
+  "/projects": {
+   "get": {
+    "operationId": "list_projects_projects_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/ProjectInfo"
+         },
+         "title": "Response List Projects Projects Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "List connected projects",
+    "tags": [
+     "projects"
+    ]
+   }
+  },
+  "/projects/github": {
+   "post": {
+    "description": "Clone into ``~/.morph/checkouts/<owner>-<repo>`` and register the project.\nThe token, if any, is used server-side only.",
+    "operationId": "connect_github_project_projects_github_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/GithubProjectRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProjectInfo"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "description": "Invalid repository identifier or clone failure"
+     },
+     "401": {
+      "description": "Authentication failed (private repo without a usable token)"
+     },
+     "404": {
+      "description": "Repository or branch not found"
+     },
+     "408": {
+      "description": "Clone timed out"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Clone and connect a GitHub repository",
+    "tags": [
+     "projects"
+    ]
+   }
+  },
+  "/projects/github/auth-status": {
+   "get": {
+    "description": "Reports the token *source* (never the token) so the dashboard can skip\nthe device flow when the machine is already authenticated.",
+    "operationId": "github_auth_status_projects_github_auth_status_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Github Auth Status Projects Github Auth Status Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Whether the server can authenticate to GitHub on its own",
+    "tags": [
+     "projects"
+    ]
+   }
+  },
+  "/projects/github/device-code": {
+   "post": {
+    "description": "Request a device verification code from GitHub OAuth.",
+    "operationId": "request_device_code_projects_github_device_code_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DeviceCodeRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Request Device Code Projects Github Device Code Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Start the GitHub device flow",
+    "tags": [
+     "projects"
+    ]
+   }
+  },
+  "/projects/github/poll-token": {
+   "post": {
+    "description": "Poll GitHub OAuth for access token completion using the device code.",
+    "operationId": "poll_device_token_projects_github_poll_token_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PollTokenRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Poll Device Token Projects Github Poll Token Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Poll the GitHub device flow",
+    "tags": [
+     "projects"
+    ]
+   }
+  },
+  "/projects/github/repos": {
+   "post": {
+    "description": "Repositories accessible to the request token, or to the server's own\ntoken (env / ``gh`` CLI) when none is given. The token never leaves the server.",
+    "operationId": "list_github_repositories_projects_github_repos_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "anyOf": [
+         {
+          "$ref": "#/components/schemas/GithubReposRequest"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Req"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "additionalProperties": true,
+          "type": "object"
+         },
+         "title": "Response List Github Repositories Projects Github Repos Post",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "401": {
+      "description": "No token given and none available on the server"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List repositories the token can see",
+    "tags": [
+     "projects"
+    ]
+   }
+  },
+  "/projects/local": {
+   "post": {
+    "description": "Register a directory that already exists on this machine (relative\npaths resolve against the Morph repo root).",
+    "operationId": "use_local_project_projects_local_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LocalProjectRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProjectInfo"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "description": "Path is a file"
+     },
+     "404": {
+      "description": "Path does not exist"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Connect a directory on this machine",
+    "tags": [
+     "projects"
+    ]
+   }
+  },
+  "/projects/upload": {
+   "post": {
+    "description": "Write an uploaded project tree to a temp dir, detect its command, register it.",
+    "operationId": "upload_project_projects_upload_post",
+    "requestBody": {
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "$ref": "#/components/schemas/Body_upload_project_projects_upload_post"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProjectInfo"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "description": "A filename is absolute, escapes the upload, or is empty"
+     },
+     "413": {
+      "description": "Upload exceeds the size or file-count limit"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Upload a project directory",
+    "tags": [
+     "projects"
+    ]
+   }
+  },
+  "/projects/{project_id}": {
+   "delete": {
+    "operationId": "delete_project_projects__project_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "project_id",
+      "required": true,
+      "schema": {
+       "maxLength": 64,
+       "minLength": 1,
+       "pattern": "^[A-Za-z0-9._-]{1,64}$",
+       "title": "Project Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": {
+          "type": "boolean"
+         },
+         "title": "Response Delete Project Projects  Project Id  Delete",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "404": {
+      "description": "No such project"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Forget a connected project",
+    "tags": [
+     "projects"
+    ]
+   },
+   "get": {
+    "operationId": "get_project_projects__project_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "project_id",
+      "required": true,
+      "schema": {
+       "maxLength": 64,
+       "minLength": 1,
+       "pattern": "^[A-Za-z0-9._-]{1,64}$",
+       "title": "Project Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProjectInfo"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "404": {
+      "description": "No such project"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Fetch a connected project",
+    "tags": [
+     "projects"
+    ]
+   },
+   "put": {
+    "description": "Persist the command the user typed when detection returned ``null``.",
+    "operationId": "update_project_projects__project_id__put",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "project_id",
+      "required": true,
+      "schema": {
+       "maxLength": 64,
+       "minLength": 1,
+       "pattern": "^[A-Za-z0-9._-]{1,64}$",
+       "title": "Project Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ProjectUpdateRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProjectInfo"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "404": {
+      "description": "No such project"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Set the run command / cwd of a project",
+    "tags": [
+     "projects"
+    ]
+   }
+  },
+  "/projects/{project_id}/install": {
+   "post": {
+    "description": "Build the project an isolated venv and install its dependencies.",
+    "operationId": "install_project_projects__project_id__install_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "project_id",
+      "required": true,
+      "schema": {
+       "maxLength": 64,
+       "minLength": 1,
+       "pattern": "^[A-Za-z0-9._-]{1,64}$",
+       "title": "Project Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProjectInfo"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "404": {
+      "description": "No such project"
+     },
+     "410": {
+      "description": "Project directory is gone"
+     },
+     "422": {
+      "description": "Environment could not be built"
+     }
+    },
+    "summary": "Build a venv and install dependencies",
+    "tags": [
+     "projects"
+    ]
+   }
+  },
+  "/regressions": {
+   "get": {
+    "description": "List all saved regression artifacts.",
+    "operationId": "get_all_regressions_regressions_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/RegressionArtifact"
+         },
+         "title": "Response Get All Regressions Regressions Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "List saved regressions",
+    "tags": [
+     "regressions"
+    ]
+   },
+   "post": {
+    "description": "Save a new regression artifact under ``.morph/regressions/<regression_id>/``.",
+    "operationId": "create_regression_regressions_post",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "overwrite",
+      "required": false,
+      "schema": {
+       "default": false,
+       "title": "Overwrite",
+       "type": "boolean"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RegressionArtifact"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Create Regression Regressions Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "409": {
+      "description": "The id exists; resend with ?overwrite=true to replace it"
+     },
+     "422": {
+      "description": "Invalid regression_id (must match ^[A-Za-z0-9._-]{1,64}$)"
+     }
+    },
+    "summary": "Save a regression bundle",
+    "tags": [
+     "regressions"
+    ]
+   }
+  },
+  "/regressions/{regression_id}": {
+   "delete": {
+    "description": "Delete a regression artifact from disk.",
+    "operationId": "remove_regression_by_id_regressions__regression_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "regression_id",
+      "required": true,
+      "schema": {
+       "maxLength": 64,
+       "minLength": 1,
+       "pattern": "^[A-Za-z0-9._-]{1,64}$",
+       "title": "Regression Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Remove Regression By Id Regressions  Regression Id  Delete",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "404": {
+      "description": "No such regression"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Delete a regression bundle",
+    "tags": [
+     "regressions"
+    ]
+   },
+   "get": {
+    "description": "Load a specific regression artifact.",
+    "operationId": "get_regression_by_id_regressions__regression_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "regression_id",
+      "required": true,
+      "schema": {
+       "maxLength": 64,
+       "minLength": 1,
+       "pattern": "^[A-Za-z0-9._-]{1,64}$",
+       "title": "Regression Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RegressionArtifact"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "404": {
+      "description": "No such regression"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Load a regression bundle",
+    "tags": [
+     "regressions"
+    ]
+   }
+  },
+  "/regressions/{regression_id}/replay": {
+   "post": {
+    "description": "Replay a saved regression artifact and verify against expected tolerances.",
+    "operationId": "replay_regression_by_id_regressions__regression_id__replay_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "regression_id",
+      "required": true,
+      "schema": {
+       "maxLength": 64,
+       "minLength": 1,
+       "pattern": "^[A-Za-z0-9._-]{1,64}$",
+       "title": "Regression Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "anyOf": [
+         {
+          "$ref": "#/components/schemas/ReplayRequest"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Req"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ReplayResult"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "404": {
+      "description": "No such regression"
+     },
+     "422": {
+      "description": "The bundle's command cannot launch (setup error)"
+     }
+    },
+    "summary": "Replay a regression bundle",
+    "tags": [
+     "regressions"
+    ]
+   }
+  },
+  "/run": {
+   "post": {
+    "description": "Execute a single run of a command under an environment profile.\n\nA run that *fails* returns 200 with ``passed: false``; a run that never\nstarts (``exit_code`` 126/127, ``FileNotFoundError``) is a **422** so it is\nnever mistaken for an application failure.",
+    "operationId": "execute_run_run_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RunRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RunResult"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "description": "Unsupported run target or empty command"
+     },
+     "422": {
+      "description": "The command cannot launch (setup error): missing binary, bad cwd"
+     }
+    },
+    "summary": "Run a command once under a profile",
+    "tags": [
+     "runs"
+    ]
+   }
+  },
+  "/surface": {
+   "post": {
+    "description": "Compute the failure-rate grid across two environment dimensions\n(at most 20x20 points, 400 trials per request).",
+    "operationId": "run_surface_heatmap_surface_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SurfaceRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SurfaceResult"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Grid too large or empty"
+     }
+    },
+    "summary": "Compute a 2D failure surface",
+    "tags": [
+     "surface"
+    ]
+   }
+  },
+  "/threshold": {
+   "post": {
+    "description": "Search ``[low, high]`` for the value at which failures begin.\n\nReturns the full :class:`ThresholdResult`: ``outcome`` says whether a\nboundary was found in range (``boundary_found``), or the whole range\npassed (``never_fails``) / failed (``always_fails``). In ``bayes`` mode\n``credible_low`` / ``credible_high`` bracket the boundary with\n``credible_mass`` probability and ``probability_boundary_in_range`` is\nreported honestly (a range with no boundary gives ``boundary_estimate: null``).",
+    "operationId": "find_threshold_threshold_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ThresholdRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ThresholdResult"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "description": "Unknown parameter or bad range"
+     },
+     "422": {
+      "description": "Invalid request or the command cannot launch (setup error)"
+     }
+    },
+    "summary": "Locate the failure boundary of one parameter (blocking)",
+    "tags": [
+     "threshold"
+    ]
+   }
+  },
+  "/threshold/stream": {
+   "post": {
+    "description": "Start the search in the background; subscribe to\n``/ws/threshold/{threshold_id}`` for ``search_probe`` events, then\n``{\"type\": \"done\", \"result\": ThresholdResult}`` or an ``error`` frame.\nThe command is probed synchronously first, so a setup error is a **422**.",
+    "operationId": "find_threshold_stream_threshold_stream_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ThresholdRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Find Threshold Stream Threshold Stream Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "description": "Unknown parameter or bad range"
+     },
+     "422": {
+      "description": "Invalid request or the command cannot launch (setup error)"
+     }
+    },
+    "summary": "Start a threshold search and stream probes over WebSocket",
+    "tags": [
+     "threshold"
+    ]
+   }
+  },
+  "/threshold/{threshold_id}": {
+   "delete": {
+    "description": "Ask a running search to stop after its current probe, or drop a\nfinished one so late subscribers no longer get its replay.",
+    "operationId": "delete_threshold_threshold__threshold_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "threshold_id",
+      "required": true,
+      "schema": {
+       "maxLength": 64,
+       "minLength": 1,
+       "pattern": "^[A-Za-z0-9._-]{1,64}$",
+       "title": "Threshold Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Delete Threshold Threshold  Threshold Id  Delete",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "404": {
+      "description": "Unknown threshold id"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Cancel a running threshold search (or forget a finished one)",
+    "tags": [
+     "threshold"
+    ]
+   }
+  },
+  "/version": {
+   "get": {
+    "operationId": "version_version_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Version Version Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Morph and runtime versions",
+    "tags": [
+     "meta"
+    ]
+   }
+  }
+ },
+ "tags": [
+  {
+   "description": "Liveness and version.",
+   "name": "meta"
+  },
+  {
+   "description": "Capture, save, load and reconcile environment profiles.",
+   "name": "profiles"
+  },
+  {
+   "description": "Parameter metadata the UI renders its controls from.",
+   "name": "parameters"
+  },
+  {
+   "description": "Run a command once under a profile.",
+   "name": "runs"
+  },
+  {
+   "description": "Causal isolation experiments: sequential (e-value, early stopping) or batch (Fisher). Stream progress over `/ws/experiment/{id}`.",
+   "name": "experiments"
+  },
+  {
+   "description": "Locate the value of one parameter at which failures begin (probabilistic bisection by default). Stream over `/ws/threshold/{id}`.",
+   "name": "threshold"
+  },
+  {
+   "description": "Minimal failing condition set: delta debugging over the target's deviations.",
+   "name": "minimize"
+  },
+  {
+   "description": "Flight-recorder bundles: save, replay, delete.",
+   "name": "regressions"
+  },
+  {
+   "description": "Connect a local directory, upload, or GitHub repo to run.",
+   "name": "projects"
+  },
+  {
+   "description": "Host OS, adapter capabilities and available run targets.",
+   "name": "platform"
+  },
+  {
+   "description": "2D failure surface, differential blame, invariant export.",
+   "name": "surface"
+  },
+  {
+   "description": "Progress streams for experiments and threshold searches.",
+   "name": "websocket"
+  }
+ ]
+}

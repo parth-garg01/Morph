@@ -1,1 +1,3 @@
 * text=auto eol=lf
+fixtures/golden/** linguist-generated=true -diff
+contracts/*.json linguist-generated=true
