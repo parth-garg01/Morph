@@ -1,0 +1,3 @@
+{
+  "command": "python3 -m apps.pool_retry test"
+}
