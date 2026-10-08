@@ -9,3 +9,4 @@ pub mod sequential;
 pub mod batch;
 pub mod threshold;
 pub mod boundary;
+pub mod minimize;
