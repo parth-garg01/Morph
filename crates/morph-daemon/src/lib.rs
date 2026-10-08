@@ -9,3 +9,4 @@ pub mod ws;
 pub mod state;
 pub mod security;
 pub mod dashboard;
+pub mod routes;
