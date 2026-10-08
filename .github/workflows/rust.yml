@@ -47,3 +47,20 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       - run: cargo test --workspace --locked
+
+  linux-root:
+    name: native shaping (Linux, root)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Kernel modules and cgroup v2
+        run: |
+          sudo modprobe sch_netem || true
+          test -f /sys/fs/cgroup/cgroup.controllers
+          tc -V
+      - name: Root tests (tc netem, cgroups, crash recovery)
+        env:
+          MORPH_ROOT_TESTS: "1"
+        run: cargo test -p morph-shaperd --test root_linux --locked -- --test-threads=1 --nocapture
