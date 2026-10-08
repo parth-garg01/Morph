@@ -162,3 +162,34 @@ fn plans_without_applying() {
         "none needed"
     );
 }
+
+/// The real helper binary in dry-run mode behind the real client.
+#[cfg(unix)]
+#[test]
+fn the_client_talks_to_a_dry_run_helper() {
+    let bin = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../target/debug/morph-shaperd");
+    if !bin.exists() {
+        eprintln!("skipping: build morph-shaperd first");
+        return;
+    }
+    let dir = std::env::temp_dir().join(format!("morph-client-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let argv: Vec<std::ffi::OsString> = vec![
+        bin.into(),
+        "--stdio".into(),
+        "--dry-run".into(),
+        "--state-dir".into(),
+        dir.clone().into(),
+    ];
+    let client = Arc::new(morph_shape::HelperClient::spawn(&argv, "stdio").unwrap());
+    assert_eq!(client.platform, "dry-run");
+    let mut a = Adapter::new(Platform::Linux, Some(client.clone()));
+    a.apply_network(100.0, 2.0, None, None).unwrap();
+    a.apply_resources(None, Some(25.0), None);
+    assert_eq!(a.fidelity()["network.latency_ms"].mechanism, "dry run");
+    assert_eq!(a.fidelity()["cpu.quota_percent"].status, "reproduced");
+    a.attach(std::process::id()).unwrap();
+    a.cleanup();
+    let log = std::fs::read_to_string(dir.join("dry-run.log")).unwrap();
+    assert_eq!(log.matches("revert").count(), 2, "{log}");
+}
