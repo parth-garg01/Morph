@@ -1,0 +1,25 @@
+[package]
+name = "morph-types"
+description = "Morph's data contract: profiles, run results, experiment results, events, bundles, config."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+schemars.workspace = true
+chrono.workspace = true
+chrono-tz.workspace = true
+uuid.workspace = true
+sha2.workspace = true
+hex.workspace = true
+indexmap.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

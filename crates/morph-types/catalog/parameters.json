@@ -1,0 +1,461 @@
+{
+ "cpu_cores": {
+  "name": "CPU cores",
+  "field_path": "cpu.cores",
+  "unit": "count",
+  "min": 1.0,
+  "max": null,
+  "default": null,
+  "step": 1.0,
+  "detectable": true,
+  "controllable": true,
+  "experimentable": true,
+  "platform_support": {
+   "windows": "local",
+   "darwin": "local",
+   "linux": "local"
+  }
+ },
+ "cpu_quota": {
+  "name": "CPU quota",
+  "field_path": "cpu.quota_percent",
+  "unit": "%",
+  "min": 1.0,
+  "max": null,
+  "default": null,
+  "step": 1.0,
+  "detectable": true,
+  "controllable": true,
+  "experimentable": true,
+  "platform_support": {
+   "windows": "approx",
+   "darwin": "approx",
+   "linux": "local"
+  }
+ },
+ "ram_limit": {
+  "name": "RAM limit",
+  "field_path": "memory.total_mb",
+  "unit": "MiB",
+  "min": 256.0,
+  "max": null,
+  "default": null,
+  "step": null,
+  "detectable": true,
+  "controllable": true,
+  "experimentable": true,
+  "platform_support": {
+   "windows": "local",
+   "darwin": "unsupported",
+   "linux": "local"
+  }
+ },
+ "network_latency": {
+  "name": "Network latency",
+  "field_path": "network.latency_ms",
+  "unit": "ms",
+  "min": 0.0,
+  "max": 5000.0,
+  "default": 0.0,
+  "step": null,
+  "detectable": true,
+  "controllable": true,
+  "experimentable": true,
+  "platform_support": {
+   "windows": "local",
+   "darwin": "local",
+   "linux": "local"
+  }
+ },
+ "packet_loss": {
+  "name": "Packet loss",
+  "field_path": "network.packet_loss_percent",
+  "unit": "%",
+  "min": 0.0,
+  "max": 30.0,
+  "default": 0.0,
+  "step": null,
+  "detectable": true,
+  "controllable": true,
+  "experimentable": true,
+  "platform_support": {
+   "windows": "local",
+   "darwin": "local",
+   "linux": "local"
+  }
+ },
+ "bandwidth": {
+  "name": "Bandwidth",
+  "field_path": "network.bandwidth_mbps",
+  "unit": "Mbit/s",
+  "min": 0.1,
+  "max": 1000.0,
+  "default": "Unlimited",
+  "step": null,
+  "detectable": false,
+  "controllable": true,
+  "experimentable": true,
+  "platform_support": {
+   "windows": "approx",
+   "darwin": "approx",
+   "linux": "local"
+  }
+ },
+ "jitter": {
+  "name": "Jitter",
+  "field_path": "network.jitter_ms",
+  "unit": "ms",
+  "min": 0.0,
+  "max": 500.0,
+  "default": 0.0,
+  "step": null,
+  "detectable": true,
+  "controllable": true,
+  "experimentable": true,
+  "platform_support": {
+   "windows": "local",
+   "darwin": "local",
+   "linux": "local"
+  }
+ },
+ "locale": {
+  "name": "Locale",
+  "field_path": "locale.locale",
+  "unit": "BCP-47",
+  "min": null,
+  "max": null,
+  "default": null,
+  "step": null,
+  "detectable": true,
+  "controllable": true,
+  "experimentable": false,
+  "platform_support": {
+   "windows": "local",
+   "darwin": "local",
+   "linux": "local"
+  }
+ },
+ "timezone": {
+  "name": "Timezone",
+  "field_path": "locale.timezone",
+  "unit": "IANA name",
+  "min": null,
+  "max": null,
+  "default": null,
+  "step": null,
+  "detectable": true,
+  "controllable": true,
+  "experimentable": false,
+  "platform_support": {
+   "windows": "local",
+   "darwin": "local",
+   "linux": "local"
+  }
+ },
+ "memory_pressure": {
+  "name": "Memory pressure",
+  "field_path": "memory.pressure_percent",
+  "unit": "% of limit pre-consumed",
+  "min": 0.0,
+  "max": 95.0,
+  "default": 0.0,
+  "step": 5.0,
+  "detectable": false,
+  "controllable": false,
+  "experimentable": false,
+  "platform_support": {
+   "windows": "unsupported",
+   "darwin": "unsupported",
+   "linux": "unsupported"
+  }
+ },
+ "swap": {
+  "name": "Swap",
+  "field_path": "memory.swap_mb",
+  "unit": "MiB",
+  "min": 0.0,
+  "max": 8192.0,
+  "default": 0.0,
+  "step": 256.0,
+  "detectable": true,
+  "controllable": false,
+  "experimentable": false,
+  "platform_support": {
+   "windows": "unsupported",
+   "darwin": "unsupported",
+   "linux": "unsupported"
+  }
+ },
+ "cpu_architecture": {
+  "name": "CPU architecture",
+  "field_path": "cpu.architecture",
+  "unit": "",
+  "min": null,
+  "max": null,
+  "default": null,
+  "step": null,
+  "detectable": true,
+  "controllable": false,
+  "experimentable": false,
+  "platform_support": {
+   "windows": "worker",
+   "darwin": "worker",
+   "linux": "worker"
+  }
+ },
+ "os": {
+  "name": "OS",
+  "field_path": "os.family",
+  "unit": "",
+  "min": null,
+  "max": null,
+  "default": null,
+  "step": null,
+  "detectable": true,
+  "controllable": false,
+  "experimentable": false,
+  "platform_support": {
+   "windows": "worker",
+   "darwin": "worker",
+   "linux": "worker"
+  }
+ },
+ "os_version": {
+  "name": "OS version",
+  "field_path": "os.version",
+  "unit": "",
+  "min": null,
+  "max": null,
+  "default": null,
+  "step": null,
+  "detectable": true,
+  "controllable": false,
+  "experimentable": false,
+  "platform_support": {
+   "windows": "worker",
+   "darwin": "worker",
+   "linux": "worker"
+  }
+ },
+ "kernel_version": {
+  "name": "Kernel version",
+  "field_path": "os.kernel_version",
+  "unit": "",
+  "min": null,
+  "max": null,
+  "default": null,
+  "step": null,
+  "detectable": true,
+  "controllable": false,
+  "experimentable": false,
+  "platform_support": {
+   "windows": "worker",
+   "darwin": "worker",
+   "linux": "worker"
+  }
+ },
+ "filesystem_type": {
+  "name": "Filesystem type",
+  "field_path": "filesystem.filesystem_type",
+  "unit": "",
+  "min": null,
+  "max": null,
+  "default": null,
+  "step": null,
+  "detectable": true,
+  "controllable": false,
+  "experimentable": false,
+  "platform_support": {
+   "windows": "worker",
+   "darwin": "worker",
+   "linux": "worker"
+  }
+ },
+ "disk_space_limit": {
+  "name": "Disk space limit",
+  "field_path": "filesystem.disk_space_limit_mb",
+  "unit": "MiB",
+  "min": 100.0,
+  "max": null,
+  "default": null,
+  "step": null,
+  "detectable": true,
+  "controllable": false,
+  "experimentable": false,
+  "platform_support": {
+   "windows": "unsupported",
+   "darwin": "unsupported",
+   "linux": "unsupported"
+  }
+ },
+ "disk_read_latency": {
+  "name": "Disk read latency",
+  "field_path": "filesystem.disk_read_latency_ms",
+  "unit": "ms/op",
+  "min": 0.0,
+  "max": 100.0,
+  "default": 0.0,
+  "step": 0.5,
+  "detectable": false,
+  "controllable": false,
+  "experimentable": false,
+  "platform_support": {
+   "windows": "unsupported",
+   "darwin": "unsupported",
+   "linux": "unsupported"
+  }
+ },
+ "disk_write_latency": {
+  "name": "Disk write latency",
+  "field_path": "filesystem.disk_write_latency_ms",
+  "unit": "ms/op",
+  "min": 0.0,
+  "max": 100.0,
+  "default": 0.0,
+  "step": 0.5,
+  "detectable": false,
+  "controllable": false,
+  "experimentable": false,
+  "platform_support": {
+   "windows": "unsupported",
+   "darwin": "unsupported",
+   "linux": "unsupported"
+  }
+ },
+ "read_only_filesystem": {
+  "name": "Read-only filesystem",
+  "field_path": "filesystem.read_only",
+  "unit": "",
+  "min": null,
+  "max": null,
+  "default": false,
+  "step": null,
+  "detectable": false,
+  "controllable": false,
+  "experimentable": false,
+  "platform_support": {
+   "windows": "unsupported",
+   "darwin": "unsupported",
+   "linux": "unsupported"
+  }
+ },
+ "case_sensitivity": {
+  "name": "Case sensitivity",
+  "field_path": "filesystem.case_sensitive",
+  "unit": "",
+  "min": null,
+  "max": null,
+  "default": null,
+  "step": null,
+  "detectable": true,
+  "controllable": false,
+  "experimentable": false,
+  "platform_support": {
+   "windows": "worker",
+   "darwin": "worker",
+   "linux": "approx"
+  }
+ },
+ "process_timeout": {
+  "name": "Process timeout",
+  "field_path": "process.timeout_s",
+  "unit": "s",
+  "min": 1.0,
+  "max": 3600.0,
+  "default": null,
+  "step": 1.0,
+  "detectable": false,
+  "controllable": true,
+  "experimentable": false,
+  "platform_support": {
+   "windows": "local",
+   "darwin": "local",
+   "linux": "local"
+  }
+ },
+ "max_processes": {
+  "name": "Max processes",
+  "field_path": "process.max_processes",
+  "unit": "count",
+  "min": 1.0,
+  "max": 4096.0,
+  "default": null,
+  "step": 1.0,
+  "detectable": true,
+  "controllable": true,
+  "experimentable": false,
+  "platform_support": {
+   "windows": "unsupported",
+   "darwin": "local",
+   "linux": "local"
+  }
+ },
+ "thread_limit": {
+  "name": "Thread limit",
+  "field_path": "process.thread_limit",
+  "unit": "count",
+  "min": 1.0,
+  "max": 10000.0,
+  "default": null,
+  "step": 1.0,
+  "detectable": false,
+  "controllable": false,
+  "experimentable": false,
+  "platform_support": {
+   "windows": "unsupported",
+   "darwin": "unsupported",
+   "linux": "unsupported"
+  }
+ },
+ "fd_limit": {
+  "name": "File descriptor limit",
+  "field_path": "process.fd_limit",
+  "unit": "count",
+  "min": 64.0,
+  "max": 1048576.0,
+  "default": null,
+  "step": 1024.0,
+  "detectable": true,
+  "controllable": true,
+  "experimentable": false,
+  "platform_support": {
+   "windows": "unsupported",
+   "darwin": "local",
+   "linux": "local"
+  }
+ },
+ "network_availability": {
+  "name": "Network availability",
+  "field_path": "network.available",
+  "unit": "",
+  "min": null,
+  "max": null,
+  "default": true,
+  "step": null,
+  "detectable": false,
+  "controllable": true,
+  "experimentable": false,
+  "platform_support": {
+   "windows": "local",
+   "darwin": "local",
+   "linux": "local"
+  }
+ },
+ "connection_type": {
+  "name": "Connection type",
+  "field_path": "network.connection_type",
+  "unit": "",
+  "min": null,
+  "max": null,
+  "default": null,
+  "step": null,
+  "detectable": false,
+  "controllable": true,
+  "experimentable": false,
+  "platform_support": {
+   "windows": "local",
+   "darwin": "local",
+   "linux": "local"
+  }
+ }
+}
