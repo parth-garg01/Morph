@@ -1,0 +1,21 @@
+[package]
+name = "morph-stats"
+description = "Morph's statistics: anytime-valid e-values, exact tests, Holm, Wilson, the boundary posterior."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+morph-types.workspace = true
+statrs.workspace = true
+rand.workspace = true
+rand_chacha.workspace = true
+rand_distr.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true
