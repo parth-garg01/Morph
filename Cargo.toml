@@ -1,0 +1,67 @@
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.2.0"
+edition = "2021"
+rust-version = "1.85"
+license = "UNLICENSED"
+repository = "https://github.com/morph-proj/morph"
+authors = ["Morph contributors"]
+
+[workspace.dependencies]
+# internal crates
+morph-types = { path = "crates/morph-types" }
+morph-stats = { path = "crates/morph-stats" }
+morph-engine = { path = "crates/morph-engine" }
+morph-profile = { path = "crates/morph-profile" }
+morph-exec = { path = "crates/morph-exec" }
+morph-shape = { path = "crates/morph-shape" }
+morph-shape-proto = { path = "crates/morph-shape-proto" }
+morph-runtime = { path = "crates/morph-runtime" }
+morph-regress = { path = "crates/morph-regress" }
+morph-projects = { path = "crates/morph-projects" }
+morph-remote = { path = "crates/morph-remote" }
+morph-service = { path = "crates/morph-service" }
+morph-daemon = { path = "crates/morph-daemon" }
+
+# external crates
+anyhow = "1"
+thiserror = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+serde_yaml = "0.9"
+schemars = { version = "0.8", features = ["preserve_order", "indexmap2"] }
+statrs = "0.17"
+rand = "0.8"
+rand_chacha = "0.3"
+rand_distr = "0.4"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+chrono-tz = "0.10"
+uuid = { version = "1", features = ["v4"] }
+sha2 = "0.10"
+hex = "0.4"
+tokio = { version = "1", features = ["full"] }
+axum = { version = "0.8", features = ["ws", "multipart"] }
+tower-http = { version = "0.6", features = ["cors", "fs"] }
+clap = { version = "4", features = ["derive", "env"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+libc = "0.2"
+shell-words = "1"
+dirs = "5"
+tempfile = "3"
+indexmap = { version = "2", features = ["serde"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+
+[workspace.lints.clippy]
+dbg_macro = "warn"
+todo = "warn"

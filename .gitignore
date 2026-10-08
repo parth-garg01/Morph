@@ -63,3 +63,6 @@ Morph_PRD.md
 .venv
 .morph/*
 !.morph/regressions/
+
+# Rust
+/target/
