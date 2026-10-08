@@ -6,3 +6,5 @@
 //! - [`journal`]: the crash-safe record of changes made without the helper.
 
 pub mod proxy;
+pub mod hints;
+pub mod locale;
