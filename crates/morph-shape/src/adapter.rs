@@ -298,11 +298,15 @@ impl Adapter {
 
     // ------------------------------------------------------------- cpu, memory
 
+    /// Apply CPU and memory limits. `enforce` allows a cgroup (the helper's
+    /// or a delegated one); without it only runtime hints are exported. The
+    /// runtime enforces requested values, never ones captured from a host.
     pub fn apply_resources(
         &mut self,
         max_cores: Option<u64>,
         quota_percent: Option<f64>,
         memory_mb: Option<u64>,
+        enforce: bool,
     ) {
         if let Some(cores) = max_cores.filter(|c| *c > 0) {
             let h = cpu_hint_env(cores);
@@ -317,7 +321,7 @@ impl Adapter {
         }
 
         // 1. A per-run cgroup from the helper (Linux, root).
-        if self.platform == Platform::Linux {
+        if enforce && self.platform == Platform::Linux {
             if let Some(native) = self.native.clone().filter(|n| n.capabilities().cgroups) {
                 let spec = ResourceSpec {
                     cpu_quota_percent: quota,
@@ -347,7 +351,7 @@ impl Adapter {
         }
 
         // 2. A delegated cgroup the child joins itself.
-        if let Some(base) = self.delegated_base() {
+        if let Some(base) = self.delegated_base().filter(|_| enforce) {
             let mut cpu_ok = quota.is_none();
             if let Some(q) = quota {
                 let period = 100_000u64;

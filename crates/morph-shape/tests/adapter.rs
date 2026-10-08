@@ -79,7 +79,7 @@ fn helper_path_reports_reproduced_and_reverts_on_cleanup() {
     let helper = Arc::new(FakeHelper::default());
     let mut a = Adapter::new(Platform::Linux, Some(helper.clone()));
     a.apply_network(50.0, 0.0, Some(10.0), None).unwrap();
-    a.apply_resources(Some(2), Some(50.0), Some(512));
+    a.apply_resources(Some(2), Some(50.0), Some(512), true);
     let f = a.fidelity();
     assert_eq!(f["network.latency_ms"].status, "reproduced");
     assert_eq!(f["network.bandwidth_mbps"].mechanism, "tc netem on lo");
@@ -93,6 +93,16 @@ fn helper_path_reports_reproduced_and_reverts_on_cleanup() {
     let calls = helper.calls.lock().unwrap().clone();
     assert!(calls.iter().any(|c| c == "attach 4242"));
     assert!(calls.last().unwrap().starts_with("revert run-"));
+}
+
+#[test]
+fn captured_values_are_hinted_not_enforced() {
+    let helper = Arc::new(FakeHelper::default());
+    let mut a = Adapter::new(Platform::Linux, Some(helper.clone()));
+    a.apply_resources(Some(8), Some(100.0), Some(16384), false);
+    assert_eq!(a.fidelity()["cpu.quota_percent"].status, "approximated");
+    assert!(!a.needs_attach());
+    assert!(helper.calls.lock().unwrap().is_empty());
 }
 
 #[test]
@@ -126,7 +136,7 @@ fn locale_and_timezone() {
 #[test]
 fn hints_without_cgroups() {
     let mut a = Adapter::new(Platform::Macos, None);
-    a.apply_resources(Some(2), Some(50.0), Some(1024));
+    a.apply_resources(Some(2), Some(50.0), Some(1024), true);
     let env = a.env_overrides();
     assert_eq!(env["GOMAXPROCS"], "2");
     assert_eq!(env["MORPH_CPU_QUOTA_PERCENT"], "50.0");
@@ -185,7 +195,7 @@ fn the_client_talks_to_a_dry_run_helper() {
     assert_eq!(client.platform, "dry-run");
     let mut a = Adapter::new(Platform::Linux, Some(client.clone()));
     a.apply_network(100.0, 2.0, None, None).unwrap();
-    a.apply_resources(None, Some(25.0), None);
+    a.apply_resources(None, Some(25.0), None, true);
     assert_eq!(a.fidelity()["network.latency_ms"].mechanism, "dry run");
     assert_eq!(a.fidelity()["cpu.quota_percent"].status, "reproduced");
     a.attach(std::process::id()).unwrap();
