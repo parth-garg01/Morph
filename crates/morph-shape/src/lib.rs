@@ -8,3 +8,4 @@
 pub mod proxy;
 pub mod hints;
 pub mod locale;
+pub mod journal;
