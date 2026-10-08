@@ -1,0 +1,37 @@
+[package]
+name = "morph-daemon"
+description = "Morph's HTTP and WebSocket API for the dashboard (axum)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+morph-types.workspace = true
+morph-engine.workspace = true
+morph-profile.workspace = true
+morph-shape.workspace = true
+morph-runtime.workspace = true
+morph-regress.workspace = true
+morph-projects.workspace = true
+morph-remote.workspace = true
+morph-service.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+schemars.workspace = true
+tokio.workspace = true
+axum.workspace = true
+tower-http.workspace = true
+indexmap.workspace = true
+uuid.workspace = true
+tempfile.workspace = true
+tracing.workspace = true
+futures-util = "0.3"
+
+[dev-dependencies]
+tower = { version = "0.5", features = ["util"] }
+http-body-util = "0.1"
+tokio-tungstenite = "0.24"
+
+[lints]
+workspace = true
