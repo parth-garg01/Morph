@@ -1,0 +1,17 @@
+[package]
+name = "morph-engine"
+description = "Morph's experiment engine: sequential and batch isolation, interaction, threshold search, ddmin."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+morph-types.workspace = true
+morph-stats.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true

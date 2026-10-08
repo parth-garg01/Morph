@@ -65,3 +65,5 @@ unsafe_code = "deny"
 [workspace.lints.clippy]
 dbg_macro = "warn"
 todo = "warn"
+# `!(x > y)` is deliberate: it also rejects NaN.
+neg_cmp_op_on_partial_ord = "allow"
