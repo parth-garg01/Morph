@@ -1,0 +1,30 @@
+[package]
+name = "morph-service"
+description = "The one orchestration layer behind the CLI and the daemon."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+morph-types.workspace = true
+morph-stats.workspace = true
+morph-engine.workspace = true
+morph-profile.workspace = true
+morph-exec.workspace = true
+morph-shape.workspace = true
+morph-runtime.workspace = true
+morph-regress.workspace = true
+morph-projects.workspace = true
+morph-remote.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+serde_yaml.workspace = true
+thiserror.workspace = true
+dirs.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true
