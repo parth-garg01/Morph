@@ -1,0 +1,19 @@
+[package]
+name = "morph-remote"
+description = "Runs on another machine over SSH when this host cannot honour a profile."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+morph-types.workspace = true
+morph-profile.workspace = true
+morph-runtime.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+regex = "1"
+
+[lints]
+workspace = true
