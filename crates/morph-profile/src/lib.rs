@@ -5,3 +5,4 @@
 //! the link type. No browser history, documents or credentials.
 
 pub mod host;
+pub mod collectors;
