@@ -1,0 +1,146 @@
+[
+ {
+  "alpha": 0.05,
+  "hypotheses": 1,
+  "n": 4,
+  "one_sided": true
+ },
+ {
+  "alpha": 0.05,
+  "hypotheses": 1,
+  "n": 4,
+  "one_sided": false
+ },
+ {
+  "alpha": 0.05,
+  "hypotheses": 2,
+  "n": 4,
+  "one_sided": true
+ },
+ {
+  "alpha": 0.05,
+  "hypotheses": 2,
+  "n": 5,
+  "one_sided": false
+ },
+ {
+  "alpha": 0.05,
+  "hypotheses": 3,
+  "n": 4,
+  "one_sided": true
+ },
+ {
+  "alpha": 0.05,
+  "hypotheses": 3,
+  "n": 5,
+  "one_sided": false
+ },
+ {
+  "alpha": 0.05,
+  "hypotheses": 5,
+  "n": 5,
+  "one_sided": true
+ },
+ {
+  "alpha": 0.05,
+  "hypotheses": 5,
+  "n": 5,
+  "one_sided": false
+ },
+ {
+  "alpha": 0.01,
+  "hypotheses": 1,
+  "n": 5,
+  "one_sided": true
+ },
+ {
+  "alpha": 0.01,
+  "hypotheses": 1,
+  "n": 5,
+  "one_sided": false
+ },
+ {
+  "alpha": 0.01,
+  "hypotheses": 2,
+  "n": 5,
+  "one_sided": true
+ },
+ {
+  "alpha": 0.01,
+  "hypotheses": 2,
+  "n": 6,
+  "one_sided": false
+ },
+ {
+  "alpha": 0.01,
+  "hypotheses": 3,
+  "n": 6,
+  "one_sided": true
+ },
+ {
+  "alpha": 0.01,
+  "hypotheses": 3,
+  "n": 6,
+  "one_sided": false
+ },
+ {
+  "alpha": 0.01,
+  "hypotheses": 5,
+  "n": 6,
+  "one_sided": true
+ },
+ {
+  "alpha": 0.01,
+  "hypotheses": 5,
+  "n": 7,
+  "one_sided": false
+ },
+ {
+  "alpha": 0.1,
+  "hypotheses": 1,
+  "n": 3,
+  "one_sided": true
+ },
+ {
+  "alpha": 0.1,
+  "hypotheses": 1,
+  "n": 4,
+  "one_sided": false
+ },
+ {
+  "alpha": 0.1,
+  "hypotheses": 2,
+  "n": 4,
+  "one_sided": true
+ },
+ {
+  "alpha": 0.1,
+  "hypotheses": 2,
+  "n": 4,
+  "one_sided": false
+ },
+ {
+  "alpha": 0.1,
+  "hypotheses": 3,
+  "n": 4,
+  "one_sided": true
+ },
+ {
+  "alpha": 0.1,
+  "hypotheses": 3,
+  "n": 4,
+  "one_sided": false
+ },
+ {
+  "alpha": 0.1,
+  "hypotheses": 5,
+  "n": 4,
+  "one_sided": true
+ },
+ {
+  "alpha": 0.1,
+  "hypotheses": 5,
+  "n": 5,
+  "one_sided": false
+ }
+]

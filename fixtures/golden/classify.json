@@ -1,0 +1,66 @@
+[
+ {
+  "bf": 0,
+  "bt": 10,
+  "significant": true,
+  "tf": 9,
+  "tt": 10,
+  "verdict": "environment_caused"
+ },
+ {
+  "bf": 1,
+  "bt": 10,
+  "significant": true,
+  "tf": 8,
+  "tt": 10,
+  "verdict": "environment_exposed"
+ },
+ {
+  "bf": 5,
+  "bt": 10,
+  "significant": true,
+  "tf": 9,
+  "tt": 10,
+  "verdict": "application_internal"
+ },
+ {
+  "bf": 1,
+  "bt": 5,
+  "significant": true,
+  "tf": 5,
+  "tt": 5,
+  "verdict": "environment_exposed"
+ },
+ {
+  "bf": 0,
+  "bt": 10,
+  "significant": false,
+  "tf": 2,
+  "tt": 10,
+  "verdict": "no_effect"
+ },
+ {
+  "bf": 3,
+  "bt": 10,
+  "significant": true,
+  "tf": 3,
+  "tt": 10,
+  "verdict": "application_internal"
+ },
+ {
+  "bf": 4,
+  "bt": 20,
+  "significant": true,
+  "tf": 18,
+  "tt": 20,
+  "verdict": "environment_exposed"
+ },
+ {
+  "bf": 0,
+  "bt": 0,
+  "significant": false,
+  "tf": 0,
+  "tt": 0,
+  "verdict": "no_effect"
+ }
+]

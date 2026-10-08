@@ -1,0 +1,13394 @@
+[
+ {
+  "confidence": 0.9,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.0
+  ],
+  "total": 0
+ },
+ {
+  "confidence": 0.95,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.0
+  ],
+  "total": 0
+ },
+ {
+  "confidence": 0.99,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.0
+  ],
+  "total": 0
+ },
+ {
+  "confidence": 0.9,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.7301340512159458
+  ],
+  "total": 1
+ },
+ {
+  "confidence": 0.95,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.7934506856227626
+  ],
+  "total": 1
+ },
+ {
+  "confidence": 0.99,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.8690224567198142
+  ],
+  "total": 1
+ },
+ {
+  "confidence": 0.9,
+  "failures": 1,
+  "interval": [
+   0.26986594878405434,
+   1.0
+  ],
+  "total": 1
+ },
+ {
+  "confidence": 0.95,
+  "failures": 1,
+  "interval": [
+   0.20654931437723745,
+   1.0
+  ],
+  "total": 1
+ },
+ {
+  "confidence": 0.99,
+  "failures": 1,
+  "interval": [
+   0.13097754328018596,
+   1.0
+  ],
+  "total": 1
+ },
+ {
+  "confidence": 0.9,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.5749693909936535
+  ],
+  "total": 2
+ },
+ {
+  "confidence": 0.95,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.6576197724933469
+  ],
+  "total": 2
+ },
+ {
+  "confidence": 0.99,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.7683817082692723
+  ],
+  "total": 2
+ },
+ {
+  "confidence": 0.9,
+  "failures": 1,
+  "interval": [
+   0.12086631942227372,
+   0.8791336805777263
+  ],
+  "total": 2
+ },
+ {
+  "confidence": 0.95,
+  "failures": 1,
+  "interval": [
+   0.09453120573423074,
+   0.9054687942657693
+  ],
+  "total": 2
+ },
+ {
+  "confidence": 0.99,
+  "failures": 1,
+  "interval": [
+   0.06171307677810184,
+   0.9382869232218982
+  ],
+  "total": 2
+ },
+ {
+  "confidence": 0.9,
+  "failures": 2,
+  "interval": [
+   0.4250306090063465,
+   1.0
+  ],
+  "total": 2
+ },
+ {
+  "confidence": 0.95,
+  "failures": 2,
+  "interval": [
+   0.34238022750665303,
+   1.0
+  ],
+  "total": 2
+ },
+ {
+  "confidence": 0.99,
+  "failures": 2,
+  "interval": [
+   0.23161829173072768,
+   1.0
+  ],
+  "total": 2
+ },
+ {
+  "confidence": 0.9,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.4741955741575127
+  ],
+  "total": 3
+ },
+ {
+  "confidence": 0.95,
+  "failures": 0,
+  "interval": [
+   5.551115123125783e-17,
+   0.5614970317550454
+  ],
+  "total": 3
+ },
+ {
+  "confidence": 0.99,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.688631842745253
+  ],
+  "total": 3
+ },
+ {
+  "confidence": 0.9,
+  "failures": 1,
+  "interval": [
+   0.07826572633372841,
+   0.7464661317187757
+  ],
+  "total": 3
+ },
+ {
+  "confidence": 0.95,
+  "failures": 1,
+  "interval": [
+   0.06149194472039621,
+   0.7923403991979522
+  ],
+  "total": 3
+ },
+ {
+  "confidence": 0.99,
+  "failures": 1,
+  "interval": [
+   0.04042662929608465,
+   0.855783984952333
+  ],
+  "total": 3
+ },
+ {
+  "confidence": 0.9,
+  "failures": 2,
+  "interval": [
+   0.2535338682812241,
+   0.9217342736662715
+  ],
+  "total": 3
+ },
+ {
+  "confidence": 0.95,
+  "failures": 2,
+  "interval": [
+   0.2076596008020477,
+   0.9385080552796037
+  ],
+  "total": 3
+ },
+ {
+  "confidence": 0.99,
+  "failures": 2,
+  "interval": [
+   0.1442160150476669,
+   0.9595733707039152
+  ],
+  "total": 3
+ },
+ {
+  "confidence": 0.9,
+  "failures": 3,
+  "interval": [
+   0.5258044258424872,
+   1.0
+  ],
+  "total": 3
+ },
+ {
+  "confidence": 0.95,
+  "failures": 3,
+  "interval": [
+   0.4385029682449546,
+   1.0
+  ],
+  "total": 3
+ },
+ {
+  "confidence": 0.99,
+  "failures": 3,
+  "interval": [
+   0.3113681572547469,
+   1.0
+  ],
+  "total": 3
+ },
+ {
+  "confidence": 0.9,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.40347862520270455
+  ],
+  "total": 4
+ },
+ {
+  "confidence": 0.95,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.4898908364545973
+  ],
+  "total": 4
+ },
+ {
+  "confidence": 0.99,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.6238797470192704
+  ],
+  "total": 4
+ },
+ {
+  "confidence": 0.9,
+  "failures": 1,
+  "interval": [
+   0.05790732119985875,
+   0.6438319914014936
+  ],
+  "total": 4
+ },
+ {
+  "confidence": 0.95,
+  "failures": 1,
+  "interval": [
+   0.04558726080970055,
+   0.6993581574175981
+  ],
+  "total": 4
+ },
+ {
+  "confidence": 0.99,
+  "failures": 1,
+  "interval": [
+   0.030065595548953106,
+   0.7818742779606822
+  ],
+  "total": 4
+ },
+ {
+  "confidence": 0.9,
+  "failures": 2,
+  "interval": [
+   0.18240016325464498,
+   0.817599836745355
+  ],
+  "total": 4
+ },
+ {
+  "confidence": 0.95,
+  "failures": 2,
+  "interval": [
+   0.15003898915214947,
+   0.8499610108478506
+  ],
+  "total": 4
+ },
+ {
+  "confidence": 0.99,
+  "failures": 2,
+  "interval": [
+   0.10506970646097863,
+   0.8949302935390213
+  ],
+  "total": 4
+ },
+ {
+  "confidence": 0.9,
+  "failures": 3,
+  "interval": [
+   0.35616800859850645,
+   0.9420926788001414
+  ],
+  "total": 4
+ },
+ {
+  "confidence": 0.95,
+  "failures": 3,
+  "interval": [
+   0.30064184258240184,
+   0.9544127391902995
+  ],
+  "total": 4
+ },
+ {
+  "confidence": 0.99,
+  "failures": 3,
+  "interval": [
+   0.21812572203931785,
+   0.969934404451047
+  ],
+  "total": 4
+ },
+ {
+  "confidence": 0.9,
+  "failures": 4,
+  "interval": [
+   0.5965213747972954,
+   0.9999999999999999
+  ],
+  "total": 4
+ },
+ {
+  "confidence": 0.95,
+  "failures": 4,
+  "interval": [
+   0.5101091635454027,
+   1.0
+  ],
+  "total": 4
+ },
+ {
+  "confidence": 0.99,
+  "failures": 4,
+  "interval": [
+   0.37612025298072954,
+   1.0
+  ],
+  "total": 4
+ },
+ {
+  "confidence": 0.9,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.3511165007651012
+  ],
+  "total": 5
+ },
+ {
+  "confidence": 0.95,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.43448246478317476
+  ],
+  "total": 5
+ },
+ {
+  "confidence": 0.99,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.5702583210270092
+  ],
+  "total": 5
+ },
+ {
+  "confidence": 0.9,
+  "failures": 1,
+  "interval": [
+   0.04596245388060399,
+   0.5647074465784567
+  ],
+  "total": 5
+ },
+ {
+  "confidence": 0.95,
+  "failures": 1,
+  "interval": [
+   0.03622410863243014,
+   0.6244653702374747
+  ],
+  "total": 5
+ },
+ {
+  "confidence": 0.99,
+  "failures": 1,
+  "interval": [
+   0.02393366285088816,
+   0.7182213297653174
+  ],
+  "total": 5
+ },
+ {
+  "confidence": 0.9,
+  "failures": 2,
+  "interval": [
+   0.14270647201921322,
+   0.7275168281338071
+  ],
+  "total": 5
+ },
+ {
+  "confidence": 0.95,
+  "failures": 2,
+  "interval": [
+   0.11762077423264783,
+   0.769275718723987
+  ],
+  "total": 5
+ },
+ {
+  "confidence": 0.99,
+  "failures": 2,
+  "interval": [
+   0.08270786222483412,
+   0.8313438019805679
+  ],
+  "total": 5
+ },
+ {
+  "confidence": 0.9,
+  "failures": 3,
+  "interval": [
+   0.2724831718661929,
+   0.857293527980787
+  ],
+  "total": 5
+ },
+ {
+  "confidence": 0.95,
+  "failures": 3,
+  "interval": [
+   0.2307242812760128,
+   0.882379225767352
+  ],
+  "total": 5
+ },
+ {
+  "confidence": 0.99,
+  "failures": 3,
+  "interval": [
+   0.16865619801943216,
+   0.9172921377751659
+  ],
+  "total": 5
+ },
+ {
+  "confidence": 0.9,
+  "failures": 4,
+  "interval": [
+   0.4352925534215433,
+   0.9540375461193962
+  ],
+  "total": 5
+ },
+ {
+  "confidence": 0.95,
+  "failures": 4,
+  "interval": [
+   0.37553462976252533,
+   0.9637758913675698
+  ],
+  "total": 5
+ },
+ {
+  "confidence": 0.99,
+  "failures": 4,
+  "interval": [
+   0.2817786702346827,
+   0.9760663371491118
+  ],
+  "total": 5
+ },
+ {
+  "confidence": 0.9,
+  "failures": 5,
+  "interval": [
+   0.6488834992348989,
+   1.0
+  ],
+  "total": 5
+ },
+ {
+  "confidence": 0.95,
+  "failures": 5,
+  "interval": [
+   0.5655175352168251,
+   1.0
+  ],
+  "total": 5
+ },
+ {
+  "confidence": 0.99,
+  "failures": 5,
+  "interval": [
+   0.4297416789729908,
+   1.0
+  ],
+  "total": 5
+ },
+ {
+  "confidence": 0.9,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.31078398130591417
+  ],
+  "total": 6
+ },
+ {
+  "confidence": 0.95,
+  "failures": 0,
+  "interval": [
+   2.7755575615628914e-17,
+   0.3903342879021653
+  ],
+  "total": 6
+ },
+ {
+  "confidence": 0.99,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.5251247248422238
+  ],
+  "total": 6
+ },
+ {
+  "confidence": 0.9,
+  "failures": 1,
+  "interval": [
+   0.03810557007934287,
+   0.5024170841245998
+  ],
+  "total": 6
+ },
+ {
+  "confidence": 0.95,
+  "failures": 1,
+  "interval": [
+   0.030053369748306635,
+   0.5635028221864702
+  ],
+  "total": 6
+ },
+ {
+  "confidence": 0.99,
+  "failures": 1,
+  "interval": [
+   0.019879805142887397,
+   0.6635366780852618
+  ],
+  "total": 6
+ },
+ {
+  "confidence": 0.9,
+  "failures": 2,
+  "interval": [
+   0.11727609410228956,
+   0.6529852329996817
+  ],
+  "total": 6
+ },
+ {
+  "confidence": 0.95,
+  "failures": 2,
+  "interval": [
+   0.09677141110578041,
+   0.700006684861608
+  ],
+  "total": 6
+ },
+ {
+  "confidence": 0.99,
+  "failures": 2,
+  "interval": [
+   0.06821511057378304,
+   0.7734931310402915
+  ],
+  "total": 6
+ },
+ {
+  "confidence": 0.9,
+  "failures": 3,
+  "interval": [
+   0.22125998614034886,
+   0.7787400138596512
+  ],
+  "total": 6
+ },
+ {
+  "confidence": 0.95,
+  "failures": 3,
+  "interval": [
+   0.1876163064826506,
+   0.8123836935173494
+  ],
+  "total": 6
+ },
+ {
+  "confidence": 0.99,
+  "failures": 3,
+  "interval": [
+   0.13767254974187237,
+   0.8623274502581276
+  ],
+  "total": 6
+ },
+ {
+  "confidence": 0.9,
+  "failures": 4,
+  "interval": [
+   0.34701476700031825,
+   0.8827239058977103
+  ],
+  "total": 6
+ },
+ {
+  "confidence": 0.95,
+  "failures": 4,
+  "interval": [
+   0.299993315138392,
+   0.9032285888942195
+  ],
+  "total": 6
+ },
+ {
+  "confidence": 0.99,
+  "failures": 4,
+  "interval": [
+   0.22650686895970856,
+   0.9317848894262171
+  ],
+  "total": 6
+ },
+ {
+  "confidence": 0.9,
+  "failures": 5,
+  "interval": [
+   0.49758291587540004,
+   0.961894429920657
+  ],
+  "total": 6
+ },
+ {
+  "confidence": 0.95,
+  "failures": 5,
+  "interval": [
+   0.43649717781352987,
+   0.9699466302516935
+  ],
+  "total": 6
+ },
+ {
+  "confidence": 0.99,
+  "failures": 5,
+  "interval": [
+   0.33646332191473816,
+   0.9801201948571125
+  ],
+  "total": 6
+ },
+ {
+  "confidence": 0.9,
+  "failures": 6,
+  "interval": [
+   0.6892160186940859,
+   1.0
+  ],
+  "total": 6
+ },
+ {
+  "confidence": 0.95,
+  "failures": 6,
+  "interval": [
+   0.6096657120978346,
+   1.0
+  ],
+  "total": 6
+ },
+ {
+  "confidence": 0.99,
+  "failures": 6,
+  "interval": [
+   0.4748752751577762,
+   1.0
+  ],
+  "total": 6
+ },
+ {
+  "confidence": 0.9,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.278762695452542
+  ],
+  "total": 7
+ },
+ {
+  "confidence": 0.95,
+  "failures": 0,
+  "interval": [
+   5.551115123125783e-17,
+   0.35433043506668743
+  ],
+  "total": 7
+ },
+ {
+  "confidence": 0.99,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.4866114349942543
+  ],
+  "total": 7
+ },
+ {
+  "confidence": 0.9,
+  "failures": 1,
+  "interval": [
+   0.03254380205478666,
+   0.4522866946970291
+  ],
+  "total": 7
+ },
+ {
+  "confidence": 0.95,
+  "failures": 1,
+  "interval": [
+   0.02567962434474355,
+   0.5131278292743189
+  ],
+  "total": 7
+ },
+ {
+  "confidence": 0.99,
+  "failures": 1,
+  "interval": [
+   0.01700053672683366,
+   0.6162933454119195
+  ],
+  "total": 7
+ },
+ {
+  "confidence": 0.9,
+  "failures": 2,
+  "interval": [
+   0.09956584356228707,
+   0.5913324544888023
+  ],
+  "total": 7
+ },
+ {
+  "confidence": 0.95,
+  "failures": 2,
+  "interval": [
+   0.08221892400405678,
+   0.6410655481673808
+  ],
+  "total": 7
+ },
+ {
+  "confidence": 0.99,
+  "failures": 2,
+  "interval": [
+   0.058052179927961634,
+   0.7219241493552903
+  ],
+  "total": 7
+ },
+ {
+  "confidence": 0.9,
+  "failures": 3,
+  "interval": [
+   0.18644319036395612,
+   0.7105229089864071
+  ],
+  "total": 7
+ },
+ {
+  "confidence": 0.95,
+  "failures": 3,
+  "interval": [
+   0.15821985525146975,
+   0.7495416354723428
+  ],
+  "total": 7
+ },
+ {
+  "confidence": 0.99,
+  "failures": 3,
+  "interval": [
+   0.11637368051613817,
+   0.8102850959116124
+  ],
+  "total": 7
+ },
+ {
+  "confidence": 0.9,
+  "failures": 4,
+  "interval": [
+   0.2894770910135929,
+   0.8135568096360439
+  ],
+  "total": 7
+ },
+ {
+  "confidence": 0.95,
+  "failures": 4,
+  "interval": [
+   0.2504583645276572,
+   0.8417801447485302
+  ],
+  "total": 7
+ },
+ {
+  "confidence": 0.99,
+  "failures": 4,
+  "interval": [
+   0.1897149040883876,
+   0.8836263194838618
+  ],
+  "total": 7
+ },
+ {
+  "confidence": 0.9,
+  "failures": 5,
+  "interval": [
+   0.40866754551119766,
+   0.900434156437713
+  ],
+  "total": 7
+ },
+ {
+  "confidence": 0.95,
+  "failures": 5,
+  "interval": [
+   0.35893445183261935,
+   0.9177810759959433
+  ],
+  "total": 7
+ },
+ {
+  "confidence": 0.99,
+  "failures": 5,
+  "interval": [
+   0.2780758506447098,
+   0.9419478200720384
+  ],
+  "total": 7
+ },
+ {
+  "confidence": 0.9,
+  "failures": 6,
+  "interval": [
+   0.5477133053029708,
+   0.9674561979452132
+  ],
+  "total": 7
+ },
+ {
+  "confidence": 0.95,
+  "failures": 6,
+  "interval": [
+   0.4868721707256811,
+   0.9743203756552565
+  ],
+  "total": 7
+ },
+ {
+  "confidence": 0.99,
+  "failures": 6,
+  "interval": [
+   0.38370665458808056,
+   0.9829994632731665
+  ],
+  "total": 7
+ },
+ {
+  "confidence": 0.9,
+  "failures": 7,
+  "interval": [
+   0.721237304547458,
+   1.0
+  ],
+  "total": 7
+ },
+ {
+  "confidence": 0.95,
+  "failures": 7,
+  "interval": [
+   0.6456695649333126,
+   1.0
+  ],
+  "total": 7
+ },
+ {
+  "confidence": 0.99,
+  "failures": 7,
+  "interval": [
+   0.5133885650057456,
+   0.9999999999999999
+  ],
+  "total": 7
+ },
+ {
+  "confidence": 0.9,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.25272359742376316
+  ],
+  "total": 8
+ },
+ {
+  "confidence": 0.95,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.32440756488388023
+  ],
+  "total": 8
+ },
+ {
+  "confidence": 0.99,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.45336135825915125
+  ],
+  "total": 8
+ },
+ {
+  "confidence": 0.9,
+  "failures": 1,
+  "interval": [
+   0.028399323737810206,
+   0.41114337433001225
+  ],
+  "total": 8
+ },
+ {
+  "confidence": 0.95,
+  "failures": 1,
+  "interval": [
+   0.02241749145005667,
+   0.4708881822128535
+  ],
+  "total": 8
+ },
+ {
+  "confidence": 0.99,
+  "failures": 1,
+  "interval": [
+   0.01484989140082793,
+   0.5751711272935356
+  ],
+  "total": 8
+ },
+ {
+  "confidence": 0.9,
+  "failures": 2,
+  "interval": [
+   0.08651484419906222,
+   0.5398469545128194
+  ],
+  "total": 8
+ },
+ {
+  "confidence": 0.95,
+  "failures": 2,
+  "interval": [
+   0.071479212752109,
+   0.5907245696898311
+  ],
+  "total": 8
+ },
+ {
+  "confidence": 0.99,
+  "failures": 2,
+  "interval": [
+   0.05052843562529219,
+   0.6761522435042835
+  ],
+  "total": 8
+ },
+ {
+  "confidence": 0.9,
+  "failures": 3,
+  "interval": [
+   0.16117233776067352,
+   0.6520085615952673
+  ],
+  "total": 8
+ },
+ {
+  "confidence": 0.95,
+  "failures": 3,
+  "interval": [
+   0.13684428582359742,
+   0.6942576053973727
+  ],
+  "total": 8
+ },
+ {
+  "confidence": 0.99,
+  "failures": 3,
+  "interval": [
+   0.1008105674052619,
+   0.7625297721595259
+  ],
+  "total": 8
+ },
+ {
+  "confidence": 0.9,
+  "failures": 4,
+  "interval": [
+   0.2486418902125082,
+   0.7513581097874917
+  ],
+  "total": 8
+ },
+ {
+  "confidence": 0.95,
+  "failures": 4,
+  "interval": [
+   0.21521606221387757,
+   0.7847839377861224
+  ],
+  "total": 8
+ },
+ {
+  "confidence": 0.99,
+  "failures": 4,
+  "interval": [
+   0.16333942974445637,
+   0.8366605702555436
+  ],
+  "total": 8
+ },
+ {
+  "confidence": 0.9,
+  "failures": 5,
+  "interval": [
+   0.3479914384047327,
+   0.8388276622393265
+  ],
+  "total": 8
+ },
+ {
+  "confidence": 0.95,
+  "failures": 5,
+  "interval": [
+   0.30574239460262737,
+   0.8631557141764026
+  ],
+  "total": 8
+ },
+ {
+  "confidence": 0.99,
+  "failures": 5,
+  "interval": [
+   0.23747022784047406,
+   0.899189432594738
+  ],
+  "total": 8
+ },
+ {
+  "confidence": 0.9,
+  "failures": 6,
+  "interval": [
+   0.4601530454871806,
+   0.9134851558009377
+  ],
+  "total": 8
+ },
+ {
+  "confidence": 0.95,
+  "failures": 6,
+  "interval": [
+   0.40927543031016883,
+   0.9285207872478909
+  ],
+  "total": 8
+ },
+ {
+  "confidence": 0.99,
+  "failures": 6,
+  "interval": [
+   0.3238477564957165,
+   0.9494715643747078
+  ],
+  "total": 8
+ },
+ {
+  "confidence": 0.9,
+  "failures": 7,
+  "interval": [
+   0.5888566256699879,
+   0.9716006762621898
+  ],
+  "total": 8
+ },
+ {
+  "confidence": 0.95,
+  "failures": 7,
+  "interval": [
+   0.5291118177871464,
+   0.9775825085499433
+  ],
+  "total": 8
+ },
+ {
+  "confidence": 0.99,
+  "failures": 7,
+  "interval": [
+   0.4248288727064644,
+   0.9851501085991721
+  ],
+  "total": 8
+ },
+ {
+  "confidence": 0.9,
+  "failures": 8,
+  "interval": [
+   0.7472764025762368,
+   1.0
+  ],
+  "total": 8
+ },
+ {
+  "confidence": 0.95,
+  "failures": 8,
+  "interval": [
+   0.6755924351161198,
+   1.0
+  ],
+  "total": 8
+ },
+ {
+  "confidence": 0.99,
+  "failures": 8,
+  "interval": [
+   0.5466386417408486,
+   1.0
+  ],
+  "total": 8
+ },
+ {
+  "confidence": 0.9,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.23113351931975656
+  ],
+  "total": 9
+ },
+ {
+  "confidence": 0.95,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.2991450484195441
+  ],
+  "total": 9
+ },
+ {
+  "confidence": 0.99,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.4243645973704646
+  ],
+  "total": 9
+ },
+ {
+  "confidence": 0.9,
+  "failures": 1,
+  "interval": [
+   0.02519147271315697,
+   0.3768012645355425
+  ],
+  "total": 9
+ },
+ {
+  "confidence": 0.95,
+  "failures": 1,
+  "interval": [
+   0.019890887638544907,
+   0.434999705576656
+  ],
+  "total": 9
+ },
+ {
+  "confidence": 0.99,
+  "failures": 1,
+  "interval": [
+   0.013182328829379641,
+   0.5391012469032039
+  ],
+  "total": 9
+ },
+ {
+  "confidence": 0.9,
+  "failures": 2,
+  "interval": [
+   0.07649473755439651,
+   0.496357217623246
+  ],
+  "total": 9
+ },
+ {
+  "confidence": 0.95,
+  "failures": 2,
+  "interval": [
+   0.06322510711784671,
+   0.5474110308930111
+  ],
+  "total": 9
+ },
+ {
+  "confidence": 0.99,
+  "failures": 2,
+  "interval": [
+   0.04473296626704304,
+   0.6354695878276594
+  ],
+  "total": 9
+ },
+ {
+  "confidence": 0.9,
+  "failures": 3,
+  "interval": [
+   0.141970901794995,
+   0.6017402713115905
+  ],
+  "total": 9
+ },
+ {
+  "confidence": 0.95,
+  "failures": 3,
+  "interval": [
+   0.1205838183869109,
+   0.6457978644196036
+  ],
+  "total": 9
+ },
+ {
+  "confidence": 0.99,
+  "failures": 3,
+  "interval": [
+   0.08893283407381591,
+   0.7191886983830056
+  ],
+  "total": 9
+ },
+ {
+  "confidence": 0.9,
+  "failures": 4,
+  "interval": [
+   0.2180470512797744,
+   0.6965233397557541
+  ],
+  "total": 9
+ },
+ {
+  "confidence": 0.95,
+  "failures": 4,
+  "interval": [
+   0.18877852109766452,
+   0.733348706504507
+  ],
+  "total": 9
+ },
+ {
+  "confidence": 0.99,
+  "failures": 4,
+  "interval": [
+   0.14346332522704447,
+   0.7925771855918959
+  ],
+  "total": 9
+ },
+ {
+  "confidence": 0.9,
+  "failures": 5,
+  "interval": [
+   0.3034766602442459,
+   0.7819529487202256
+  ],
+  "total": 9
+ },
+ {
+  "confidence": 0.95,
+  "failures": 5,
+  "interval": [
+   0.26665129349549305,
+   0.8112214789023355
+  ],
+  "total": 9
+ },
+ {
+  "confidence": 0.99,
+  "failures": 5,
+  "interval": [
+   0.207422814408104,
+   0.8565366747729555
+  ],
+  "total": 9
+ },
+ {
+  "confidence": 0.9,
+  "failures": 6,
+  "interval": [
+   0.39825972868840953,
+   0.858029098205005
+  ],
+  "total": 9
+ },
+ {
+  "confidence": 0.95,
+  "failures": 6,
+  "interval": [
+   0.3542021355803963,
+   0.879416181613089
+  ],
+  "total": 9
+ },
+ {
+  "confidence": 0.99,
+  "failures": 6,
+  "interval": [
+   0.28081130161699425,
+   0.911067165926184
+  ],
+  "total": 9
+ },
+ {
+  "confidence": 0.9,
+  "failures": 7,
+  "interval": [
+   0.503642782376754,
+   0.9235052624456035
+  ],
+  "total": 9
+ },
+ {
+  "confidence": 0.95,
+  "failures": 7,
+  "interval": [
+   0.45258896910698887,
+   0.9367748928821533
+  ],
+  "total": 9
+ },
+ {
+  "confidence": 0.99,
+  "failures": 7,
+  "interval": [
+   0.36453041217234045,
+   0.9552670337329567
+  ],
+  "total": 9
+ },
+ {
+  "confidence": 0.9,
+  "failures": 8,
+  "interval": [
+   0.6231987354644574,
+   0.9748085272868431
+  ],
+  "total": 9
+ },
+ {
+  "confidence": 0.95,
+  "failures": 8,
+  "interval": [
+   0.5650002944233439,
+   0.9801091123614551
+  ],
+  "total": 9
+ },
+ {
+  "confidence": 0.99,
+  "failures": 8,
+  "interval": [
+   0.460898753096796,
+   0.9868176711706202
+  ],
+  "total": 9
+ },
+ {
+  "confidence": 0.9,
+  "failures": 9,
+  "interval": [
+   0.7688664806802434,
+   1.0
+  ],
+  "total": 9
+ },
+ {
+  "confidence": 0.95,
+  "failures": 9,
+  "interval": [
+   0.7008549515804559,
+   1.0
+  ],
+  "total": 9
+ },
+ {
+  "confidence": 0.99,
+  "failures": 9,
+  "interval": [
+   0.5756354026295354,
+   1.0
+  ],
+  "total": 9
+ },
+ {
+  "confidence": 0.9,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.21294197008340696
+  ],
+  "total": 10
+ },
+ {
+  "confidence": 0.95,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.2775327998628892
+  ],
+  "total": 10
+ },
+ {
+  "confidence": 0.99,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.3988540933049081
+  ],
+  "total": 10
+ },
+ {
+  "confidence": 0.9,
+  "failures": 1,
+  "interval": [
+   0.02263490873086721,
+   0.3477186673358584
+  ],
+  "total": 10
+ },
+ {
+  "confidence": 0.95,
+  "failures": 1,
+  "interval": [
+   0.017876213095072896,
+   0.4041500267952385
+  ],
+  "total": 10
+ },
+ {
+  "confidence": 0.99,
+  "failures": 1,
+  "interval": [
+   0.011851503411032943,
+   0.5072317712328935
+  ],
+  "total": 10
+ },
+ {
+  "confidence": 0.9,
+  "failures": 2,
+  "interval": [
+   0.06855798773753216,
+   0.4592071943125121
+  ],
+  "total": 10
+ },
+ {
+  "confidence": 0.95,
+  "failures": 2,
+  "interval": [
+   0.05668215145437519,
+   0.5098375284633583
+  ],
+  "total": 10
+ },
+ {
+  "confidence": 0.99,
+  "failures": 2,
+  "interval": [
+   0.04013115250461652,
+   0.5991813034783284
+  ],
+  "total": 10
+ },
+ {
+  "confidence": 0.9,
+  "failures": 3,
+  "interval": [
+   0.1268765839031979,
+   0.5583002041301649
+  ],
+  "total": 10
+ },
+ {
+  "confidence": 0.95,
+  "failures": 3,
+  "interval": [
+   0.10779126740630099,
+   0.6032218525388546
+  ],
+  "total": 10
+ },
+ {
+  "confidence": 0.99,
+  "failures": 3,
+  "interval": [
+   0.07956631652306573,
+   0.6799753207988974
+  ],
+  "total": 10
+ },
+ {
+  "confidence": 0.9,
+  "failures": 4,
+  "interval": [
+   0.1942269918768033,
+   0.648361402139878
+  ],
+  "total": 10
+ },
+ {
+  "confidence": 0.95,
+  "failures": 4,
+  "interval": [
+   0.16818032970623614,
+   0.6873262302663417
+  ],
+  "total": 10
+ },
+ {
+  "confidence": 0.99,
+  "failures": 4,
+  "interval": [
+   0.12793055959957422,
+   0.7518402590614074
+  ],
+  "total": 10
+ },
+ {
+  "confidence": 0.9,
+  "failures": 5,
+  "interval": [
+   0.26927182113826725,
+   0.7307281788617328
+  ],
+  "total": 10
+ },
+ {
+  "confidence": 0.95,
+  "failures": 5,
+  "interval": [
+   0.236593090512564,
+   0.7634069094874361
+  ],
+  "total": 10
+ },
+ {
+  "confidence": 0.99,
+  "failures": 5,
+  "interval": [
+   0.1842255182472355,
+   0.8157744817527646
+  ],
+  "total": 10
+ },
+ {
+  "confidence": 0.9,
+  "failures": 6,
+  "interval": [
+   0.3516385978601219,
+   0.8057730081231966
+  ],
+  "total": 10
+ },
+ {
+  "confidence": 0.95,
+  "failures": 6,
+  "interval": [
+   0.31267376973365824,
+   0.8318196702937638
+  ],
+  "total": 10
+ },
+ {
+  "confidence": 0.99,
+  "failures": 6,
+  "interval": [
+   0.2481597409385926,
+   0.8720694404004258
+  ],
+  "total": 10
+ },
+ {
+  "confidence": 0.9,
+  "failures": 7,
+  "interval": [
+   0.4416997958698351,
+   0.8731234160968021
+  ],
+  "total": 10
+ },
+ {
+  "confidence": 0.95,
+  "failures": 7,
+  "interval": [
+   0.39677814746114537,
+   0.8922087325936989
+  ],
+  "total": 10
+ },
+ {
+  "confidence": 0.99,
+  "failures": 7,
+  "interval": [
+   0.32002467920110245,
+   0.9204336834769341
+  ],
+  "total": 10
+ },
+ {
+  "confidence": 0.9,
+  "failures": 8,
+  "interval": [
+   0.540792805687488,
+   0.931442012262468
+  ],
+  "total": 10
+ },
+ {
+  "confidence": 0.95,
+  "failures": 8,
+  "interval": [
+   0.49016247153664183,
+   0.9433178485456247
+  ],
+  "total": 10
+ },
+ {
+  "confidence": 0.99,
+  "failures": 8,
+  "interval": [
+   0.4008186965216716,
+   0.9598688474953836
+  ],
+  "total": 10
+ },
+ {
+  "confidence": 0.9,
+  "failures": 9,
+  "interval": [
+   0.6522813326641417,
+   0.977365091269133
+  ],
+  "total": 10
+ },
+ {
+  "confidence": 0.95,
+  "failures": 9,
+  "interval": [
+   0.5958499732047615,
+   0.9821237869049271
+  ],
+  "total": 10
+ },
+ {
+  "confidence": 0.99,
+  "failures": 9,
+  "interval": [
+   0.4927682287671065,
+   0.9881484965889671
+  ],
+  "total": 10
+ },
+ {
+  "confidence": 0.9,
+  "failures": 10,
+  "interval": [
+   0.787058029916593,
+   1.0
+  ],
+  "total": 10
+ },
+ {
+  "confidence": 0.95,
+  "failures": 10,
+  "interval": [
+   0.7224672001371107,
+   0.9999999999999999
+  ],
+  "total": 10
+ },
+ {
+  "confidence": 0.99,
+  "failures": 10,
+  "interval": [
+   0.6011459066950919,
+   1.0
+  ],
+  "total": 10
+ },
+ {
+  "confidence": 0.9,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.1974050473195178
+  ],
+  "total": 11
+ },
+ {
+  "confidence": 0.95,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.2588329669680317
+  ],
+  "total": 11
+ },
+ {
+  "confidence": 0.99,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.3762367736614342
+  ],
+  "total": 11
+ },
+ {
+  "confidence": 0.9,
+  "failures": 1,
+  "interval": [
+   0.02054953121924341,
+   0.3227818711330893
+  ],
+  "total": 11
+ },
+ {
+  "confidence": 0.95,
+  "failures": 1,
+  "interval": [
+   0.016232172885884855,
+   0.37735843645159567
+  ],
+  "total": 11
+ },
+ {
+  "confidence": 0.99,
+  "failures": 1,
+  "interval": [
+   0.010764764144371358,
+   0.4788835052149839
+  ],
+  "total": 11
+ },
+ {
+  "confidence": 0.9,
+  "failures": 2,
+  "interval": [
+   0.06211525251916966,
+   0.42714250486597793
+  ],
+  "total": 11
+ },
+ {
+  "confidence": 0.95,
+  "failures": 2,
+  "interval": [
+   0.05136768974608513,
+   0.4769805619608442
+  ],
+  "total": 11
+ },
+ {
+  "confidence": 0.99,
+  "failures": 2,
+  "interval": [
+   0.036388414416504145,
+   0.5666713506407721
+  ],
+  "total": 11
+ },
+ {
+  "confidence": 0.9,
+  "failures": 3,
+  "interval": [
+   0.11469412885053903,
+   0.5204899835674235
+  ],
+  "total": 11
+ },
+ {
+  "confidence": 0.95,
+  "failures": 3,
+  "interval": [
+   0.09746059290024889,
+   0.5656453011761291
+  ],
+  "total": 11
+ },
+ {
+  "confidence": 0.99,
+  "failures": 3,
+  "interval": [
+   0.07198896228238177,
+   0.6444822984728156
+  ],
+  "total": 11
+ },
+ {
+  "confidence": 0.9,
+  "failures": 4,
+  "interval": [
+   0.17513672852073037,
+   0.6059737389300472
+  ],
+  "total": 11
+ },
+ {
+  "confidence": 0.95,
+  "failures": 4,
+  "interval": [
+   0.15166471095367573,
+   0.6461988254921511
+  ],
+  "total": 11
+ },
+ {
+  "confidence": 0.99,
+  "failures": 4,
+  "interval": [
+   0.11544970958742962,
+   0.714433046865689
+  ],
+  "total": 11
+ },
+ {
+  "confidence": 0.9,
+  "failures": 5,
+  "interval": [
+   0.2421049651421107,
+   0.6849318573414818
+  ],
+  "total": 11
+ },
+ {
+  "confidence": 0.95,
+  "failures": 5,
+  "interval": [
+   0.21271271622459764,
+   0.719908462590678
+  ],
+  "total": 11
+ },
+ {
+  "confidence": 0.99,
+  "failures": 5,
+  "interval": [
+   0.1657479402665858,
+   0.7775463118844538
+  ],
+  "total": 11
+ },
+ {
+  "confidence": 0.9,
+  "failures": 6,
+  "interval": [
+   0.31506814265851824,
+   0.7578950348578892
+  ],
+  "total": 11
+ },
+ {
+  "confidence": 0.95,
+  "failures": 6,
+  "interval": [
+   0.280091537409322,
+   0.7872872837754024
+  ],
+  "total": 11
+ },
+ {
+  "confidence": 0.99,
+  "failures": 6,
+  "interval": [
+   0.22245368811554628,
+   0.8342520597334142
+  ],
+  "total": 11
+ },
+ {
+  "confidence": 0.9,
+  "failures": 7,
+  "interval": [
+   0.39402626106995275,
+   0.8248632714792696
+  ],
+  "total": 11
+ },
+ {
+  "confidence": 0.95,
+  "failures": 7,
+  "interval": [
+   0.35380117450784887,
+   0.8483352890463243
+  ],
+  "total": 11
+ },
+ {
+  "confidence": 0.99,
+  "failures": 7,
+  "interval": [
+   0.28556695313431113,
+   0.8845502904125705
+  ],
+  "total": 11
+ },
+ {
+  "confidence": 0.9,
+  "failures": 8,
+  "interval": [
+   0.4795100164325764,
+   0.8853058711494609
+  ],
+  "total": 11
+ },
+ {
+  "confidence": 0.95,
+  "failures": 8,
+  "interval": [
+   0.43435469882387084,
+   0.902539407099751
+  ],
+  "total": 11
+ },
+ {
+  "confidence": 0.99,
+  "failures": 8,
+  "interval": [
+   0.3555177015271845,
+   0.9280110377176183
+  ],
+  "total": 11
+ },
+ {
+  "confidence": 0.9,
+  "failures": 9,
+  "interval": [
+   0.5728574951340222,
+   0.9378847474808303
+  ],
+  "total": 11
+ },
+ {
+  "confidence": 0.95,
+  "failures": 9,
+  "interval": [
+   0.523019438039156,
+   0.9486323102539149
+  ],
+  "total": 11
+ },
+ {
+  "confidence": 0.99,
+  "failures": 9,
+  "interval": [
+   0.43332864935922805,
+   0.9636115855834959
+  ],
+  "total": 11
+ },
+ {
+  "confidence": 0.9,
+  "failures": 10,
+  "interval": [
+   0.6772181288669106,
+   0.9794504687807566
+  ],
+  "total": 11
+ },
+ {
+  "confidence": 0.95,
+  "failures": 10,
+  "interval": [
+   0.6226415635484043,
+   0.9837678271141151
+  ],
+  "total": 11
+ },
+ {
+  "confidence": 0.99,
+  "failures": 10,
+  "interval": [
+   0.5211164947850162,
+   0.9892352358556287
+  ],
+  "total": 11
+ },
+ {
+  "confidence": 0.9,
+  "failures": 11,
+  "interval": [
+   0.8025949526804821,
+   1.0
+  ],
+  "total": 11
+ },
+ {
+  "confidence": 0.95,
+  "failures": 11,
+  "interval": [
+   0.7411670330319684,
+   1.0
+  ],
+  "total": 11
+ },
+ {
+  "confidence": 0.99,
+  "failures": 11,
+  "interval": [
+   0.6237632263385658,
+   1.0
+  ],
+  "total": 11
+ },
+ {
+  "confidence": 0.9,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.1839811947474769
+  ],
+  "total": 12
+ },
+ {
+  "confidence": 0.95,
+  "failures": 0,
+  "interval": [
+   2.7755575615628914e-17,
+   0.24249400665524085
+  ],
+  "total": 12
+ },
+ {
+  "confidence": 0.99,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.35604686964872206
+  ],
+  "total": 12
+ },
+ {
+  "confidence": 0.9,
+  "failures": 1,
+  "interval": [
+   0.01881604951636187,
+   0.3011682794398689
+  ],
+  "total": 12
+ },
+ {
+  "confidence": 0.95,
+  "failures": 1,
+  "interval": [
+   0.014865094404917095,
+   0.35387991114111694
+  ],
+  "total": 12
+ },
+ {
+  "confidence": 0.99,
+  "failures": 1,
+  "interval": [
+   0.009860596322626175,
+   0.4535117950513088
+  ],
+  "total": 12
+ },
+ {
+  "confidence": 0.9,
+  "failures": 2,
+  "interval": [
+   0.05678055274944438,
+   0.3992069104155402
+  ],
+  "total": 12
+ },
+ {
+  "confidence": 0.95,
+  "failures": 2,
+  "interval": [
+   0.04696514218385378,
+   0.4480308622529734
+  ],
+  "total": 12
+ },
+ {
+  "confidence": 0.99,
+  "failures": 2,
+  "interval": [
+   0.033284599589434694,
+   0.5374133135097132
+  ],
+  "total": 12
+ },
+ {
+  "confidence": 0.9,
+  "failures": 3,
+  "interval": [
+   0.10465256557048921,
+   0.4873380318032493
+  ],
+  "total": 12
+ },
+ {
+  "confidence": 0.95,
+  "failures": 3,
+  "interval": [
+   0.08894166839405471,
+   0.5323053349335657
+  ],
+  "total": 12
+ },
+ {
+  "confidence": 0.99,
+  "failures": 3,
+  "interval": [
+   0.0657318720232436,
+   0.6122915628011174
+  ],
+  "total": 12
+ },
+ {
+  "confidence": 0.9,
+  "failures": 4,
+  "interval": [
+   0.1594853449258405,
+   0.5685083866566518
+  ],
+  "total": 12
+ },
+ {
+  "confidence": 0.95,
+  "failures": 4,
+  "interval": [
+   0.13812009109121315,
+   0.6093779111272004
+  ],
+  "total": 12
+ },
+ {
+  "confidence": 0.99,
+  "failures": 4,
+  "interval": [
+   0.10519769995770711,
+   0.6801512565918669
+  ],
+  "total": 12
+ },
+ {
+  "confidence": 0.9,
+  "failures": 5,
+  "interval": [
+   0.21997788069178076,
+   0.6440189850994653
+  ],
+  "total": 12
+ },
+ {
+  "confidence": 0.95,
+  "failures": 5,
+  "interval": [
+   0.19326031365875665,
+   0.6804886874504503
+  ],
+  "total": 12
+ },
+ {
+  "confidence": 0.99,
+  "failures": 5,
+  "interval": [
+   0.15066932985904913,
+   0.7420051484157378
+  ],
+  "total": 12
+ },
+ {
+  "confidence": 0.9,
+  "failures": 6,
+  "interval": [
+   0.28553485437752546,
+   0.7144651456224745
+  ],
+  "total": 12
+ },
+ {
+  "confidence": 0.95,
+  "failures": 6,
+  "interval": [
+   0.2537815976337061,
+   0.7462184023662939
+  ],
+  "total": 12
+ },
+ {
+  "confidence": 0.99,
+  "failures": 6,
+  "interval": [
+   0.20165168441537917,
+   0.7983483155846208
+  ],
+  "total": 12
+ },
+ {
+  "confidence": 0.9,
+  "failures": 7,
+  "interval": [
+   0.3559810149005347,
+   0.7800221193082193
+  ],
+  "total": 12
+ },
+ {
+  "confidence": 0.95,
+  "failures": 7,
+  "interval": [
+   0.31951131254954973,
+   0.8067396863412435
+  ],
+  "total": 12
+ },
+ {
+  "confidence": 0.99,
+  "failures": 7,
+  "interval": [
+   0.2579948515842622,
+   0.8493306701409509
+  ],
+  "total": 12
+ },
+ {
+  "confidence": 0.9,
+  "failures": 8,
+  "interval": [
+   0.4314916133433481,
+   0.8405146550741593
+  ],
+  "total": 12
+ },
+ {
+  "confidence": 0.95,
+  "failures": 8,
+  "interval": [
+   0.39062208887279953,
+   0.8618799089087867
+  ],
+  "total": 12
+ },
+ {
+  "confidence": 0.99,
+  "failures": 8,
+  "interval": [
+   0.319848743408133,
+   0.8948023000422929
+  ],
+  "total": 12
+ },
+ {
+  "confidence": 0.9,
+  "failures": 9,
+  "interval": [
+   0.5126619681967507,
+   0.8953474344295108
+  ],
+  "total": 12
+ },
+ {
+  "confidence": 0.95,
+  "failures": 9,
+  "interval": [
+   0.46769466506643426,
+   0.9110583316059453
+  ],
+  "total": 12
+ },
+ {
+  "confidence": 0.99,
+  "failures": 9,
+  "interval": [
+   0.3877084371988825,
+   0.9342681279767563
+  ],
+  "total": 12
+ },
+ {
+  "confidence": 0.9,
+  "failures": 10,
+  "interval": [
+   0.6007930895844599,
+   0.9432194472505556
+  ],
+  "total": 12
+ },
+ {
+  "confidence": 0.95,
+  "failures": 10,
+  "interval": [
+   0.5519691377470266,
+   0.9530348578161463
+  ],
+  "total": 12
+ },
+ {
+  "confidence": 0.99,
+  "failures": 10,
+  "interval": [
+   0.4625866864902867,
+   0.9667154004105651
+  ],
+  "total": 12
+ },
+ {
+  "confidence": 0.9,
+  "failures": 11,
+  "interval": [
+   0.698831720560131,
+   0.981183950483638
+  ],
+  "total": 12
+ },
+ {
+  "confidence": 0.95,
+  "failures": 11,
+  "interval": [
+   0.646120088858883,
+   0.9851349055950829
+  ],
+  "total": 12
+ },
+ {
+  "confidence": 0.99,
+  "failures": 11,
+  "interval": [
+   0.5464882049486911,
+   0.9901394036773737
+  ],
+  "total": 12
+ },
+ {
+  "confidence": 0.9,
+  "failures": 12,
+  "interval": [
+   0.816018805252523,
+   1.0
+  ],
+  "total": 12
+ },
+ {
+  "confidence": 0.95,
+  "failures": 12,
+  "interval": [
+   0.7575059933447592,
+   1.0
+  ],
+  "total": 12
+ },
+ {
+  "confidence": 0.99,
+  "failures": 12,
+  "interval": [
+   0.6439531303512779,
+   0.9999999999999999
+  ],
+  "total": 12
+ },
+ {
+  "confidence": 0.9,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.172266783508845
+  ],
+  "total": 13
+ },
+ {
+  "confidence": 0.95,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.22809537235419838
+  ],
+  "total": 13
+ },
+ {
+  "confidence": 0.99,
+  "failures": 0,
+  "interval": [
+   2.7755575615628914e-17,
+   0.3379134983922518
+  ],
+  "total": 13
+ },
+ {
+  "confidence": 0.9,
+  "failures": 1,
+  "interval": [
+   0.017352312196041664,
+   0.28225804308067337
+  ],
+  "total": 13
+ },
+ {
+  "confidence": 0.95,
+  "failures": 1,
+  "interval": [
+   0.013710421242556586,
+   0.3331395092109959
+  ],
+  "total": 13
+ },
+ {
+  "confidence": 0.99,
+  "failures": 1,
+  "interval": [
+   0.009096555000573908,
+   0.4306764051774854
+  ],
+  "total": 13
+ },
+ {
+  "confidence": 0.9,
+  "failures": 2,
+  "interval": [
+   0.052290440446758235,
+   0.3746634865978268
+  ],
+  "total": 13
+ },
+ {
+  "confidence": 0.95,
+  "failures": 2,
+  "interval": [
+   0.043258178358081184,
+   0.4223463101948254
+  ],
+  "total": 13
+ },
+ {
+  "confidence": 0.99,
+  "failures": 2,
+  "interval": [
+   0.03066889431563108,
+   0.5109635276482356
+  ],
+  "total": 13
+ },
+ {
+  "confidence": 0.9,
+  "failures": 3,
+  "interval": [
+   0.0962317459294417,
+   0.4580657528830133
+  ],
+  "total": 13
+ },
+ {
+  "confidence": 0.95,
+  "failures": 3,
+  "interval": [
+   0.08179528718498569,
+   0.5025637594672749
+  ],
+  "total": 13
+ },
+ {
+  "confidence": 0.99,
+  "failures": 3,
+  "interval": [
+   0.06047710207833923,
+   0.5830147816713349
+  ],
+  "total": 13
+ },
+ {
+  "confidence": 0.9,
+  "failures": 4,
+  "interval": [
+   0.14641538530333978,
+   0.5352256852769853
+  ],
+  "total": 13
+ },
+ {
+  "confidence": 0.95,
+  "failures": 4,
+  "interval": [
+   0.12680703655710515,
+   0.5763065681945096
+  ],
+  "total": 13
+ },
+ {
+  "confidence": 0.99,
+  "failures": 4,
+  "interval": [
+   0.09662420771358615,
+   0.6487271378218954
+  ],
+  "total": 13
+ },
+ {
+  "confidence": 0.9,
+  "failures": 5,
+  "interval": [
+   0.20159260258306824,
+   0.6073920397651268
+  ],
+  "total": 13
+ },
+ {
+  "confidence": 0.95,
+  "failures": 5,
+  "interval": [
+   0.17709707797762575,
+   0.6447710848733431
+  ],
+  "total": 13
+ },
+ {
+  "confidence": 0.99,
+  "failures": 5,
+  "interval": [
+   0.13812379684185733,
+   0.7090870104794316
+  ],
+  "total": 13
+ },
+ {
+  "confidence": 0.9,
+  "failures": 6,
+  "interval": [
+   0.2611477730749896,
+   0.6751804410410754
+  ],
+  "total": 13
+ },
+ {
+  "confidence": 0.95,
+  "failures": 6,
+  "interval": [
+   0.23206067809538303,
+   0.7085620428549398
+  ],
+  "total": 13
+ },
+ {
+  "confidence": 0.99,
+  "failures": 6,
+  "interval": [
+   0.1844533942311311,
+   0.7646168748759652
+  ],
+  "total": 13
+ },
+ {
+  "confidence": 0.9,
+  "failures": 7,
+  "interval": [
+   0.32481955895892456,
+   0.7388522269250103
+  ],
+  "total": 13
+ },
+ {
+  "confidence": 0.95,
+  "failures": 7,
+  "interval": [
+   0.29143795714506004,
+   0.7679393219046169
+  ],
+  "total": 13
+ },
+ {
+  "confidence": 0.99,
+  "failures": 7,
+  "interval": [
+   0.2353831251240348,
+   0.815546605768869
+  ],
+  "total": 13
+ },
+ {
+  "confidence": 0.9,
+  "failures": 8,
+  "interval": [
+   0.39260796023487327,
+   0.7984073974169317
+  ],
+  "total": 13
+ },
+ {
+  "confidence": 0.95,
+  "failures": 8,
+  "interval": [
+   0.355228915126657,
+   0.8229029220223743
+  ],
+  "total": 13
+ },
+ {
+  "confidence": 0.99,
+  "failures": 8,
+  "interval": [
+   0.2909129895205685,
+   0.8618762031581426
+  ],
+  "total": 13
+ },
+ {
+  "confidence": 0.9,
+  "failures": 9,
+  "interval": [
+   0.46477431472301467,
+   0.8535846146966602
+  ],
+  "total": 13
+ },
+ {
+  "confidence": 0.95,
+  "failures": 9,
+  "interval": [
+   0.42369343180549035,
+   0.8731929634428948
+  ],
+  "total": 13
+ },
+ {
+  "confidence": 0.99,
+  "failures": 9,
+  "interval": [
+   0.35127286217810466,
+   0.9033757922864138
+  ],
+  "total": 13
+ },
+ {
+  "confidence": 0.9,
+  "failures": 10,
+  "interval": [
+   0.5419342471169867,
+   0.9037682540705584
+  ],
+  "total": 13
+ },
+ {
+  "confidence": 0.95,
+  "failures": 10,
+  "interval": [
+   0.49743624053272495,
+   0.9182047128150143
+  ],
+  "total": 13
+ },
+ {
+  "confidence": 0.99,
+  "failures": 10,
+  "interval": [
+   0.4169852183286651,
+   0.9395228979216608
+  ],
+  "total": 13
+ },
+ {
+  "confidence": 0.9,
+  "failures": 11,
+  "interval": [
+   0.6253365134021732,
+   0.9477095595532418
+  ],
+  "total": 13
+ },
+ {
+  "confidence": 0.95,
+  "failures": 11,
+  "interval": [
+   0.5776536898051745,
+   0.9567418216419186
+  ],
+  "total": 13
+ },
+ {
+  "confidence": 0.99,
+  "failures": 11,
+  "interval": [
+   0.4890364723517644,
+   0.969331105684369
+  ],
+  "total": 13
+ },
+ {
+  "confidence": 0.9,
+  "failures": 12,
+  "interval": [
+   0.7177419569193267,
+   0.9826476878039584
+  ],
+  "total": 13
+ },
+ {
+  "confidence": 0.95,
+  "failures": 12,
+  "interval": [
+   0.6668604907890041,
+   0.9862895787574435
+  ],
+  "total": 13
+ },
+ {
+  "confidence": 0.99,
+  "failures": 12,
+  "interval": [
+   0.5693235948225147,
+   0.9909034449994262
+  ],
+  "total": 13
+ },
+ {
+  "confidence": 0.9,
+  "failures": 13,
+  "interval": [
+   0.827733216491155,
+   1.0
+  ],
+  "total": 13
+ },
+ {
+  "confidence": 0.95,
+  "failures": 13,
+  "interval": [
+   0.7719046276458016,
+   0.9999999999999999
+  ],
+  "total": 13
+ },
+ {
+  "confidence": 0.99,
+  "failures": 13,
+  "interval": [
+   0.6620865016077481,
+   0.9999999999999999
+  ],
+  "total": 13
+ },
+ {
+  "confidence": 0.9,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.16195483023523788
+  ],
+  "total": 14
+ },
+ {
+  "confidence": 0.95,
+  "failures": 0,
+  "interval": [
+   1.3877787807814457e-17,
+   0.2153108027376358
+  ],
+  "total": 14
+ },
+ {
+  "confidence": 0.99,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.32153767131999367
+  ],
+  "total": 14
+ },
+ {
+  "confidence": 0.9,
+  "failures": 1,
+  "interval": [
+   0.016099895800737354,
+   0.2655756729723237
+  ],
+  "total": 14
+ },
+ {
+  "confidence": 0.95,
+  "failures": 1,
+  "interval": [
+   0.012722215247890939,
+   0.31468704424151117
+  ],
+  "total": 14
+ },
+ {
+  "confidence": 0.99,
+  "failures": 1,
+  "interval": [
+   0.008442406566650046,
+   0.41001845456477315
+  ],
+  "total": 14
+ },
+ {
+  "confidence": 0.9,
+  "failures": 2,
+  "interval": [
+   0.0484589135350218,
+   0.3529373937758624
+  ],
+  "total": 14
+ },
+ {
+  "confidence": 0.95,
+  "failures": 2,
+  "interval": [
+   0.040093921271464966,
+   0.39941379496970353
+  ],
+  "total": 14
+ },
+ {
+  "confidence": 0.99,
+  "failures": 2,
+  "interval": [
+   0.028434506470402326,
+   0.4869495444724503
+  ],
+  "total": 14
+ },
+ {
+  "confidence": 0.9,
+  "failures": 3,
+  "interval": [
+   0.08906777124970822,
+   0.4320492745989992
+  ],
+  "total": 14
+ },
+ {
+  "confidence": 0.95,
+  "failures": 3,
+  "interval": [
+   0.07571386712693184,
+   0.47589230586600295
+  ],
+  "total": 14
+ },
+ {
+  "confidence": 0.99,
+  "failures": 3,
+  "interval": [
+   0.05600135308651155,
+   0.5563058876677706
+  ],
+  "total": 14
+ },
+ {
+  "confidence": 0.9,
+  "failures": 4,
+  "interval": [
+   0.135334003881665,
+   0.5055037805048654
+  ],
+  "total": 14
+ },
+ {
+  "confidence": 0.95,
+  "failures": 4,
+  "interval": [
+   0.11721378644576919,
+   0.5464908432989318
+  ],
+  "total": 14
+ },
+ {
+  "confidence": 0.99,
+  "failures": 4,
+  "interval": [
+   0.08934691522070981,
+   0.6198835153450019
+  ],
+  "total": 14
+ },
+ {
+  "confidence": 0.9,
+  "failures": 5,
+  "interval": [
+   0.1860659762662592,
+   0.5744925466580945
+  ],
+  "total": 14
+ },
+ {
+  "confidence": 0.95,
+  "failures": 5,
+  "interval": [
+   0.1634473175355414,
+   0.612355768960926
+  ],
+  "total": 14
+ },
+ {
+  "confidence": 0.99,
+  "failures": 5,
+  "interval": [
+   0.12751855395196376,
+   0.6786350664251773
+  ],
+  "total": 14
+ },
+ {
+  "confidence": 0.9,
+  "failures": 6,
+  "interval": [
+   0.24064970440458233,
+   0.6396295570575944
+  ],
+  "total": 14
+ },
+ {
+  "confidence": 0.95,
+  "failures": 6,
+  "interval": [
+   0.21380798904474121,
+   0.6740935542034926
+  ],
+  "total": 14
+ },
+ {
+  "confidence": 0.99,
+  "failures": 6,
+  "interval": [
+   0.16998663096110977,
+   0.7330901792274608
+  ],
+  "total": 14
+ },
+ {
+  "confidence": 0.9,
+  "failures": 7,
+  "interval": [
+   0.29878194027670013,
+   0.7012180597232999
+  ],
+  "total": 14
+ },
+ {
+  "confidence": 0.95,
+  "failures": 7,
+  "interval": [
+   0.26799202452413634,
+   0.7320079754758637
+  ],
+  "total": 14
+ },
+ {
+  "confidence": 0.99,
+  "failures": 7,
+  "interval": [
+   0.216478540794531,
+   0.783521459205469
+  ],
+  "total": 14
+ },
+ {
+  "confidence": 0.9,
+  "failures": 8,
+  "interval": [
+   0.3603704429424055,
+   0.7593502955954177
+  ],
+  "total": 14
+ },
+ {
+  "confidence": 0.95,
+  "failures": 8,
+  "interval": [
+   0.3259064457965074,
+   0.7861920109552588
+  ],
+  "total": 14
+ },
+ {
+  "confidence": 0.99,
+  "failures": 8,
+  "interval": [
+   0.26690982077253916,
+   0.8300133690388902
+  ],
+  "total": 14
+ },
+ {
+  "confidence": 0.9,
+  "failures": 9,
+  "interval": [
+   0.42550745334190554,
+   0.8139340237337408
+  ],
+  "total": 14
+ },
+ {
+  "confidence": 0.95,
+  "failures": 9,
+  "interval": [
+   0.38764423103907397,
+   0.8365526824644587
+  ],
+  "total": 14
+ },
+ {
+  "confidence": 0.99,
+  "failures": 9,
+  "interval": [
+   0.32136493357482276,
+   0.8724814460480363
+  ],
+  "total": 14
+ },
+ {
+  "confidence": 0.9,
+  "failures": 10,
+  "interval": [
+   0.4944962194951345,
+   0.864665996118335
+  ],
+  "total": 14
+ },
+ {
+  "confidence": 0.95,
+  "failures": 10,
+  "interval": [
+   0.4535091567010681,
+   0.8827862135542308
+  ],
+  "total": 14
+ },
+ {
+  "confidence": 0.99,
+  "failures": 10,
+  "interval": [
+   0.3801164846549983,
+   0.9106530847792904
+  ],
+  "total": 14
+ },
+ {
+  "confidence": 0.9,
+  "failures": 11,
+  "interval": [
+   0.5679507254010008,
+   0.9109322287502919
+  ],
+  "total": 14
+ },
+ {
+  "confidence": 0.95,
+  "failures": 11,
+  "interval": [
+   0.524107694133997,
+   0.9242861328730683
+  ],
+  "total": 14
+ },
+ {
+  "confidence": 0.99,
+  "failures": 11,
+  "interval": [
+   0.4436941123322295,
+   0.9439986469134884
+  ],
+  "total": 14
+ },
+ {
+  "confidence": 0.9,
+  "failures": 12,
+  "interval": [
+   0.6470626062241375,
+   0.9515410864649781
+  ],
+  "total": 14
+ },
+ {
+  "confidence": 0.95,
+  "failures": 12,
+  "interval": [
+   0.6005862050302965,
+   0.9599060787285351
+  ],
+  "total": 14
+ },
+ {
+  "confidence": 0.99,
+  "failures": 12,
+  "interval": [
+   0.5130504555275498,
+   0.9715654935295978
+  ],
+  "total": 14
+ },
+ {
+  "confidence": 0.9,
+  "failures": 13,
+  "interval": [
+   0.7344243270276765,
+   0.9839001041992628
+  ],
+  "total": 14
+ },
+ {
+  "confidence": 0.95,
+  "failures": 13,
+  "interval": [
+   0.6853129557584889,
+   0.9872777847521093
+  ],
+  "total": 14
+ },
+ {
+  "confidence": 0.99,
+  "failures": 13,
+  "interval": [
+   0.5899815454352269,
+   0.99155759343335
+  ],
+  "total": 14
+ },
+ {
+  "confidence": 0.9,
+  "failures": 14,
+  "interval": [
+   0.8380451697647621,
+   0.9999999999999999
+  ],
+  "total": 14
+ },
+ {
+  "confidence": 0.95,
+  "failures": 14,
+  "interval": [
+   0.7846891972623643,
+   1.0
+  ],
+  "total": 14
+ },
+ {
+  "confidence": 0.99,
+  "failures": 14,
+  "interval": [
+   0.6784623286800064,
+   1.0
+  ],
+  "total": 14
+ },
+ {
+  "confidence": 0.9,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.15280770461014012
+  ],
+  "total": 15
+ },
+ {
+  "confidence": 0.95,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.20388330103584862
+  ],
+  "total": 15
+ },
+ {
+  "confidence": 0.99,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.30667567880625013
+  ],
+  "total": 15
+ },
+ {
+  "confidence": 0.9,
+  "failures": 1,
+  "interval": [
+   0.015016114195611177,
+   0.2507505631331769
+  ],
+  "total": 15
+ },
+ {
+  "confidence": 0.95,
+  "failures": 1,
+  "interval": [
+   0.011866895493268553,
+   0.2981652987378003
+  ],
+  "total": 15
+ },
+ {
+  "confidence": 0.99,
+  "failures": 1,
+  "interval": [
+   0.007876031762663438,
+   0.39124288986942
+  ],
+  "total": 15
+ },
+ {
+  "confidence": 0.9,
+  "failures": 2,
+  "interval": [
+   0.045150886757578446,
+   0.33357476328985763
+  ],
+  "total": 15
+ },
+ {
+  "confidence": 0.95,
+  "failures": 2,
+  "interval": [
+   0.03736125910306537,
+   0.37881982832322364
+  ],
+  "total": 15
+ },
+ {
+  "confidence": 0.99,
+  "failures": 2,
+  "interval": [
+   0.026503690162364146,
+   0.4650584742955526
+  ],
+  "total": 15
+ },
+ {
+  "confidence": 0.9,
+  "failures": 3,
+  "interval": [
+   0.08289830182588706,
+   0.40878632094019696
+  ],
+  "total": 15
+ },
+ {
+  "confidence": 0.95,
+  "failures": 3,
+  "interval": [
+   0.07047549346981563,
+   0.45185448715169363
+  ],
+  "total": 15
+ },
+ {
+  "confidence": 0.99,
+  "failures": 3,
+  "interval": [
+   0.05214314872188716,
+   0.531862258561863
+  ],
+  "total": 15
+ },
+ {
+  "confidence": 0.9,
+  "failures": 4,
+  "interval": [
+   0.1258177356354828,
+   0.4788258598492492
+  ],
+  "total": 15
+ },
+ {
+  "confidence": 0.95,
+  "failures": 4,
+  "interval": [
+   0.10897453325692374,
+   0.5195043405598057
+  ],
+  "total": 15
+ },
+ {
+  "confidence": 0.99,
+  "failures": 4,
+  "interval": [
+   0.08309174928618285,
+   0.5933569008234005
+  ],
+  "total": 15
+ },
+ {
+  "confidence": 0.9,
+  "failures": 5,
+  "interval": [
+   0.17277471554901877,
+   0.5448278526543612
+  ],
+  "total": 15
+ },
+ {
+  "confidence": 0.95,
+  "failures": 5,
+  "interval": [
+   0.1517632443971473,
+   0.5828645226148023
+  ],
+  "total": 15
+ },
+ {
+  "confidence": 0.99,
+  "failures": 5,
+  "interval": [
+   0.11843344663497934,
+   0.6504584463004374
+  ],
+  "total": 15
+ },
+ {
+  "confidence": 0.9,
+  "failures": 6,
+  "interval": [
+   0.2231679102659822,
+   0.6073936306560457
+  ],
+  "total": 15
+ },
+ {
+  "confidence": 0.95,
+  "failures": 6,
+  "interval": [
+   0.1982449614134158,
+   0.6425316987937539
+  ],
+  "total": 15
+ },
+ {
+  "confidence": 0.99,
+  "failures": 6,
+  "interval": [
+   0.1576425458895761,
+   0.7036925898716739
+  ],
+  "total": 15
+ },
+ {
+  "confidence": 0.9,
+  "failures": 7,
+  "interval": [
+   0.27667544327829685,
+   0.6668450703623789
+  ],
+  "total": 15
+ },
+ {
+  "confidence": 0.95,
+  "failures": 7,
+  "interval": [
+   0.24809535365737387,
+   0.698830199745016
+  ],
+  "total": 15
+ },
+ {
+  "confidence": 0.99,
+  "failures": 7,
+  "interval": [
+   0.20042460039255727,
+   0.7533537781945261
+  ],
+  "total": 15
+ },
+ {
+  "confidence": 0.9,
+  "failures": 8,
+  "interval": [
+   0.33315492963762094,
+   0.7233245567217029
+  ],
+  "total": 15
+ },
+ {
+  "confidence": 0.95,
+  "failures": 8,
+  "interval": [
+   0.30116980025498397,
+   0.7519046463426261
+  ],
+  "total": 15
+ },
+ {
+  "confidence": 0.99,
+  "failures": 8,
+  "interval": [
+   0.24664622180547396,
+   0.7995753996074428
+  ],
+  "total": 15
+ },
+ {
+  "confidence": 0.9,
+  "failures": 9,
+  "interval": [
+   0.39260636934395415,
+   0.7768320897340177
+  ],
+  "total": 15
+ },
+ {
+  "confidence": 0.95,
+  "failures": 9,
+  "interval": [
+   0.357468301206246,
+   0.8017550385865841
+  ],
+  "total": 15
+ },
+ {
+  "confidence": 0.99,
+  "failures": 9,
+  "interval": [
+   0.29630741012832607,
+   0.842357454110424
+  ],
+  "total": 15
+ },
+ {
+  "confidence": 0.9,
+  "failures": 10,
+  "interval": [
+   0.4551721473456386,
+   0.827225284450981
+  ],
+  "total": 15
+ },
+ {
+  "confidence": 0.95,
+  "failures": 10,
+  "interval": [
+   0.41713547738519774,
+   0.8482367556028526
+  ],
+  "total": 15
+ },
+ {
+  "confidence": 0.99,
+  "failures": 10,
+  "interval": [
+   0.34954155369956263,
+   0.8815665533650207
+  ],
+  "total": 15
+ },
+ {
+  "confidence": 0.9,
+  "failures": 11,
+  "interval": [
+   0.5211741401507506,
+   0.874182264364517
+  ],
+  "total": 15
+ },
+ {
+  "confidence": 0.95,
+  "failures": 11,
+  "interval": [
+   0.4804956594401943,
+   0.8910254667430761
+  ],
+  "total": 15
+ },
+ {
+  "confidence": 0.99,
+  "failures": 11,
+  "interval": [
+   0.4066430991765994,
+   0.9169082507138171
+  ],
+  "total": 15
+ },
+ {
+  "confidence": 0.9,
+  "failures": 12,
+  "interval": [
+   0.591213679059803,
+   0.9171016981741129
+  ],
+  "total": 15
+ },
+ {
+  "confidence": 0.95,
+  "failures": 12,
+  "interval": [
+   0.5481455128483065,
+   0.9295245065301844
+  ],
+  "total": 15
+ },
+ {
+  "confidence": 0.99,
+  "failures": 12,
+  "interval": [
+   0.46813774143813724,
+   0.947856851278113
+  ],
+  "total": 15
+ },
+ {
+  "confidence": 0.9,
+  "failures": 13,
+  "interval": [
+   0.6664252367101424,
+   0.9548491132424215
+  ],
+  "total": 15
+ },
+ {
+  "confidence": 0.95,
+  "failures": 13,
+  "interval": [
+   0.6211801716767764,
+   0.9626387408969346
+  ],
+  "total": 15
+ },
+ {
+  "confidence": 0.99,
+  "failures": 13,
+  "interval": [
+   0.5349415257044475,
+   0.973496309837636
+  ],
+  "total": 15
+ },
+ {
+  "confidence": 0.9,
+  "failures": 14,
+  "interval": [
+   0.7492494368668231,
+   0.9849838858043888
+  ],
+  "total": 15
+ },
+ {
+  "confidence": 0.95,
+  "failures": 14,
+  "interval": [
+   0.7018347012621998,
+   0.9881331045067315
+  ],
+  "total": 15
+ },
+ {
+  "confidence": 0.99,
+  "failures": 14,
+  "interval": [
+   0.6087571101305801,
+   0.9921239682373367
+  ],
+  "total": 15
+ },
+ {
+  "confidence": 0.9,
+  "failures": 15,
+  "interval": [
+   0.8471922953898599,
+   1.0
+  ],
+  "total": 15
+ },
+ {
+  "confidence": 0.95,
+  "failures": 15,
+  "interval": [
+   0.7961166989641515,
+   1.0
+  ],
+  "total": 15
+ },
+ {
+  "confidence": 0.99,
+  "failures": 15,
+  "interval": [
+   0.69332432119375,
+   1.0
+  ],
+  "total": 15
+ },
+ {
+  "confidence": 0.9,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.14463859126760936
+  ],
+  "total": 16
+ },
+ {
+  "confidence": 0.95,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.1936076805344365
+  ],
+  "total": 16
+ },
+ {
+  "confidence": 0.99,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.2931268791712469
+  ],
+  "total": 16
+ },
+ {
+  "confidence": 0.9,
+  "failures": 1,
+  "interval": [
+   0.014069053557634395,
+   0.23748971380152384
+  ],
+  "total": 16
+ },
+ {
+  "confidence": 0.95,
+  "failures": 1,
+  "interval": [
+   0.01111934476464252,
+   0.28328737570298945
+  ],
+  "total": 16
+ },
+ {
+  "confidence": 0.99,
+  "failures": 1,
+  "interval": [
+   0.007380874513224889,
+   0.3741051447616162
+  ],
+  "total": 16
+ },
+ {
+  "confidence": 0.9,
+  "failures": 2,
+  "interval": [
+   0.04226587495232503,
+   0.316213068498382
+  ],
+  "total": 16
+ },
+ {
+  "confidence": 0.95,
+  "failures": 2,
+  "interval": [
+   0.03497748774324047,
+   0.36022827265758695
+  ],
+  "total": 16
+ },
+ {
+  "confidence": 0.99,
+  "failures": 2,
+  "interval": [
+   0.024818496114224903,
+   0.44502666326421036
+  ],
+  "total": 16
+ },
+ {
+  "confidence": 0.9,
+  "failures": 3,
+  "interval": [
+   0.07752937709440158,
+   0.3878697424478543
+  ],
+  "total": 16
+ },
+ {
+  "confidence": 0.95,
+  "failures": 3,
+  "interval": [
+   0.06591599071428142,
+   0.4300888096197414
+  ],
+  "total": 16
+ },
+ {
+  "confidence": 0.99,
+  "failures": 3,
+  "interval": [
+   0.04878280223429754,
+   0.5094214972477318
+  ],
+  "total": 16
+ },
+ {
+  "confidence": 0.9,
+  "failures": 4,
+  "interval": [
+   0.11755580446533706,
+   0.4547634911684676
+  ],
+  "total": 16
+ },
+ {
+  "confidence": 0.95,
+  "failures": 4,
+  "interval": [
+   0.10182067491213048,
+   0.49498316535508774
+  ],
+  "total": 16
+ },
+ {
+  "confidence": 0.99,
+  "failures": 4,
+  "interval": [
+   0.07765700544101659,
+   0.5689064341446068
+  ],
+  "total": 16
+ },
+ {
+  "confidence": 0.9,
+  "failures": 5,
+  "interval": [
+   0.16126565708702384,
+   0.5179738146383297
+  ],
+  "total": 16
+ },
+ {
+  "confidence": 0.95,
+  "failures": 5,
+  "interval": [
+   0.14164643854782039,
+   0.5559564416525933
+  ],
+  "total": 16
+ },
+ {
+  "confidence": 0.99,
+  "failures": 5,
+  "interval": [
+   0.11056204631062971,
+   0.6243605333785879
+  ],
+  "total": 16
+ },
+ {
+  "confidence": 0.9,
+  "failures": 6,
+  "interval": [
+   0.20807563514261124,
+   0.5780840126742912
+  ],
+  "total": 16
+ },
+ {
+  "confidence": 0.95,
+  "failures": 6,
+  "interval": [
+   0.18481232558863633,
+   0.6135895945449727
+  ],
+  "total": 16
+ },
+ {
+  "confidence": 0.99,
+  "failures": 6,
+  "interval": [
+   0.14698227809768727,
+   0.6762994416951245
+  ],
+  "total": 16
+ },
+ {
+  "confidence": 0.9,
+  "failures": 7,
+  "interval": [
+   0.257658008829804,
+   0.6354218150786473
+  ],
+  "total": 16
+ },
+ {
+  "confidence": 0.95,
+  "failures": 7,
+  "interval": [
+   0.23098652405492354,
+   0.6682144360118811
+  ],
+  "total": 16
+ },
+ {
+  "confidence": 0.99,
+  "failures": 7,
+  "interval": [
+   0.18661357439928478,
+   0.7250272854971211
+  ],
+  "total": 16
+ },
+ {
+  "confidence": 0.9,
+  "failures": 8,
+  "interval": [
+   0.30984309684657163,
+   0.6901569031534284
+  ],
+  "total": 16
+ },
+ {
+  "confidence": 0.95,
+  "failures": 8,
+  "interval": [
+   0.27999563610326017,
+   0.7200043638967398
+  ],
+  "total": 16
+ },
+ {
+  "confidence": 0.99,
+  "failures": 8,
+  "interval": [
+   0.2292940344343854,
+   0.7707059655656145
+  ],
+  "total": 16
+ },
+ {
+  "confidence": 0.9,
+  "failures": 9,
+  "interval": [
+   0.3645781849213528,
+   0.7423419911701961
+  ],
+  "total": 16
+ },
+ {
+  "confidence": 0.95,
+  "failures": 9,
+  "interval": [
+   0.331785563988119,
+   0.7690134759450765
+  ],
+  "total": 16
+ },
+ {
+  "confidence": 0.99,
+  "failures": 9,
+  "interval": [
+   0.2749727145028789,
+   0.8133864256007153
+  ],
+  "total": 16
+ },
+ {
+  "confidence": 0.9,
+  "failures": 10,
+  "interval": [
+   0.42191598732570884,
+   0.7919243648573888
+  ],
+  "total": 16
+ },
+ {
+  "confidence": 0.95,
+  "failures": 10,
+  "interval": [
+   0.38641040545502714,
+   0.8151876744113636
+  ],
+  "total": 16
+ },
+ {
+  "confidence": 0.99,
+  "failures": 10,
+  "interval": [
+   0.32370055830487554,
+   0.8530177219023127
+  ],
+  "total": 16
+ },
+ {
+  "confidence": 0.9,
+  "failures": 11,
+  "interval": [
+   0.4820261853616703,
+   0.8387343429129761
+  ],
+  "total": 16
+ },
+ {
+  "confidence": 0.95,
+  "failures": 11,
+  "interval": [
+   0.44404355834740666,
+   0.8583535614521796
+  ],
+  "total": 16
+ },
+ {
+  "confidence": 0.99,
+  "failures": 11,
+  "interval": [
+   0.3756394666214121,
+   0.8894379536893703
+  ],
+  "total": 16
+ },
+ {
+  "confidence": 0.9,
+  "failures": 12,
+  "interval": [
+   0.5452365088315323,
+   0.8824441955346629
+  ],
+  "total": 16
+ },
+ {
+  "confidence": 0.95,
+  "failures": 12,
+  "interval": [
+   0.5050168346449122,
+   0.8981793250878696
+  ],
+  "total": 16
+ },
+ {
+  "confidence": 0.99,
+  "failures": 12,
+  "interval": [
+   0.43109356585539316,
+   0.9223429945589834
+  ],
+  "total": 16
+ },
+ {
+  "confidence": 0.9,
+  "failures": 13,
+  "interval": [
+   0.6121302575521458,
+   0.9224706229055984
+  ],
+  "total": 16
+ },
+ {
+  "confidence": 0.95,
+  "failures": 13,
+  "interval": [
+   0.5699111903802586,
+   0.9340840092857187
+  ],
+  "total": 16
+ },
+ {
+  "confidence": 0.99,
+  "failures": 13,
+  "interval": [
+   0.4905785027522681,
+   0.9512171977657023
+  ],
+  "total": 16
+ },
+ {
+  "confidence": 0.9,
+  "failures": 14,
+  "interval": [
+   0.6837869315016181,
+   0.957734125047675
+  ],
+  "total": 16
+ },
+ {
+  "confidence": 0.95,
+  "failures": 14,
+  "interval": [
+   0.639771727342413,
+   0.9650225122567595
+  ],
+  "total": 16
+ },
+ {
+  "confidence": 0.99,
+  "failures": 14,
+  "interval": [
+   0.5549733367357896,
+   0.975181503885775
+  ],
+  "total": 16
+ },
+ {
+  "confidence": 0.9,
+  "failures": 15,
+  "interval": [
+   0.7625102861984762,
+   0.9859309464423657
+  ],
+  "total": 16
+ },
+ {
+  "confidence": 0.95,
+  "failures": 15,
+  "interval": [
+   0.7167126242970107,
+   0.9888806552353576
+  ],
+  "total": 16
+ },
+ {
+  "confidence": 0.99,
+  "failures": 15,
+  "interval": [
+   0.6258948552383837,
+   0.992619125486775
+  ],
+  "total": 16
+ },
+ {
+  "confidence": 0.9,
+  "failures": 16,
+  "interval": [
+   0.8553614087323906,
+   1.0
+  ],
+  "total": 16
+ },
+ {
+  "confidence": 0.95,
+  "failures": 16,
+  "interval": [
+   0.8063923194655637,
+   1.0
+  ],
+  "total": 16
+ },
+ {
+  "confidence": 0.99,
+  "failures": 16,
+  "interval": [
+   0.706873120828753,
+   0.9999999999999999
+  ],
+  "total": 16
+ },
+ {
+  "confidence": 0.9,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.13729859622486673
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.95,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.1843181350088518
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.99,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.28072458758861396
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.9,
+  "failures": 1,
+  "interval": [
+   0.013234375649735203,
+   0.22555850337220604
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.95,
+  "failures": 1,
+  "interval": [
+   0.010460400984997592,
+   0.26982030637575405
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.99,
+  "failures": 1,
+  "interval": [
+   0.006944296353929874,
+   0.3584009279889647
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.9,
+  "failures": 2,
+  "interval": [
+   0.03972757626962137,
+   0.3005595855493944
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.95,
+  "failures": 2,
+  "interval": [
+   0.03287977376379267,
+   0.3433635059488588
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.99,
+  "failures": 2,
+  "interval": [
+   0.023334845984624514,
+   0.42663101511255086
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.9,
+  "failures": 3,
+  "interval": [
+   0.0728144665470645,
+   0.3689669780690258
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.95,
+  "failures": 3,
+  "interval": [
+   0.06191126637620997,
+   0.41029458568834126
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.99,
+  "failures": 3,
+  "interval": [
+   0.045829706544681464,
+   0.48875679130677463
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.9,
+  "failures": 4,
+  "interval": [
+   0.11031485367652366,
+   0.432960873736641
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.95,
+  "failures": 4,
+  "interval": [
+   0.09555044322080117,
+   0.4726179811956498
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.99,
+  "failures": 4,
+  "interval": [
+   0.07289088752630835,
+   0.5463162470794284
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.9,
+  "failures": 5,
+  "interval": [
+   0.1512010619295634,
+   0.49356894828067577
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.95,
+  "failures": 5,
+  "interval": [
+   0.1327998961029523,
+   0.5313311006653985
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.99,
+  "failures": 5,
+  "interval": [
+   0.1036754388241054,
+   0.6001523325359122
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.9,
+  "failures": 6,
+  "interval": [
+   0.19491019491488012,
+   0.5513540980924335
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.95,
+  "failures": 6,
+  "interval": [
+   0.17309720397243744,
+   0.5869963651478132
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.99,
+  "failures": 6,
+  "interval": [
+   0.13768102680377847,
+   0.6507673813105197
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.9,
+  "failures": 7,
+  "interval": [
+   0.24111583847616935,
+   0.6066427373282188
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.95,
+  "failures": 7,
+  "interval": [
+   0.2161105679021481,
+   0.6399455735700021
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.99,
+  "failures": 7,
+  "interval": [
+   0.17460109833482523,
+   0.6984679465337538
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.9,
+  "failures": 8,
+  "interval": [
+   0.28963403579469416,
+   0.6596188228067685
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.95,
+  "failures": 8,
+  "interval": [
+   0.26165106442409436,
+   0.6903676493999558
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.99,
+  "failures": 8,
+  "interval": [
+   0.21425746943275364,
+   0.743432212190106
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.9,
+  "failures": 9,
+  "interval": [
+   0.34038117719323147,
+   0.7103659642053057
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.95,
+  "failures": 9,
+  "interval": [
+   0.30963235060004424,
+   0.7383489355759056
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.99,
+  "failures": 9,
+  "interval": [
+   0.256567787809894,
+   0.7857425305672463
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.9,
+  "failures": 10,
+  "interval": [
+   0.39335726267178117,
+   0.7588841615238306
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.95,
+  "failures": 10,
+  "interval": [
+   0.3600544264299978,
+   0.7838894320978518
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.99,
+  "failures": 10,
+  "interval": [
+   0.3015320534662463,
+   0.8253989016651748
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.9,
+  "failures": 11,
+  "interval": [
+   0.44864590190756637,
+   0.8050898050851198
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.95,
+  "failures": 11,
+  "interval": [
+   0.41300363485218694,
+   0.8269027960275627
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.99,
+  "failures": 11,
+  "interval": [
+   0.3492326186894803,
+   0.8623189731962215
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.9,
+  "failures": 12,
+  "interval": [
+   0.5064310517193242,
+   0.8487989380704366
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.95,
+  "failures": 12,
+  "interval": [
+   0.4686688993346016,
+   0.8672001038970478
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.99,
+  "failures": 12,
+  "interval": [
+   0.39984766746408795,
+   0.8963245611758947
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.9,
+  "failures": 13,
+  "interval": [
+   0.567039126263359,
+   0.8896851463234763
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.95,
+  "failures": 13,
+  "interval": [
+   0.5273820188043501,
+   0.9044495567791988
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.99,
+  "failures": 13,
+  "interval": [
+   0.45368375292057156,
+   0.9271091124736917
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.9,
+  "failures": 14,
+  "interval": [
+   0.6310330219309741,
+   0.9271855334529355
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.95,
+  "failures": 14,
+  "interval": [
+   0.5897054143116588,
+   0.9380887336237901
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.99,
+  "failures": 14,
+  "interval": [
+   0.5112432086932253,
+   0.9541702934553185
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.9,
+  "failures": 15,
+  "interval": [
+   0.6994404144506057,
+   0.9602724237303786
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.95,
+  "failures": 15,
+  "interval": [
+   0.6566364940511412,
+   0.9671202262362074
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.99,
+  "failures": 15,
+  "interval": [
+   0.573368984887449,
+   0.9766651540153755
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.9,
+  "failures": 16,
+  "interval": [
+   0.7744414966277938,
+   0.9867656243502646
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.95,
+  "failures": 16,
+  "interval": [
+   0.7301796936242461,
+   0.9895395990150025
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.99,
+  "failures": 16,
+  "interval": [
+   0.641599072011035,
+   0.99305570364607
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.9,
+  "failures": 17,
+  "interval": [
+   0.8627014037751332,
+   0.9999999999999999
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.95,
+  "failures": 17,
+  "interval": [
+   0.8156818649911483,
+   1.0
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.99,
+  "failures": 17,
+  "interval": [
+   0.7192754124113859,
+   0.9999999999999999
+  ],
+  "total": 17
+ },
+ {
+  "confidence": 0.9,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.13066758958023267
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.95,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.17587922364665765
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.99,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.26932918406266704
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.9,
+  "failures": 1,
+  "interval": [
+   0.012493195762984868,
+   0.21476688386388854
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.95,
+  "failures": 1,
+  "interval": [
+   0.009875190978303097,
+   0.25757300781872594
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.99,
+  "failures": 1,
+  "interval": [
+   0.00655648235589254,
+   0.3439583479220337
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.9,
+  "failures": 2,
+  "interval": [
+   0.037477006707217944,
+   0.28637556296629635
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.95,
+  "failures": 2,
+  "interval": [
+   0.03101952264561239,
+   0.32799765130178804
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.99,
+  "failures": 2,
+  "interval": [
+   0.022018615455419138,
+   0.40968186103776627
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.9,
+  "failures": 3,
+  "interval": [
+   0.06864078827907069,
+   0.3518042714410844
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.95,
+  "failures": 3,
+  "interval": [
+   0.05836576805861446,
+   0.39222038103915724
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.99,
+  "failures": 3,
+  "interval": [
+   0.043214001039004885,
+   0.46967212166943983
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.9,
+  "failures": 4,
+  "interval": [
+   0.10391618308452746,
+   0.4131213666822685
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.95,
+  "failures": 4,
+  "interval": [
+   0.09000928108601694,
+   0.45214584316212625
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.99,
+  "failures": 4,
+  "interval": [
+   0.06867694062774118,
+   0.5253948282959627
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.9,
+  "failures": 5,
+  "interval": [
+   0.14232387013745273,
+   0.47130616967598404
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.95,
+  "failures": 5,
+  "interval": [
+   0.12499753379553993,
+   0.5087265656029746
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.99,
+  "failures": 5,
+  "interval": [
+   0.09759907774803725,
+   0.577658337390926
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.9,
+  "failures": 6,
+  "interval": [
+   0.18332209055175794,
+   0.5269004393083195
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.95,
+  "failures": 6,
+  "interval": [
+   0.1627877475083369,
+   0.5625053270405489
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.99,
+  "failures": 6,
+  "interval": [
+   0.12949300386026663,
+   0.6269500574939556
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.9,
+  "failures": 7,
+  "interval": [
+   0.22658978563139712,
+   0.5802252342753212
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.95,
+  "failures": 7,
+  "interval": [
+   0.2030524657216362,
+   0.613809583977621
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.99,
+  "failures": 7,
+  "interval": [
+   0.16405411785730062,
+   0.6735745897121809
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.9,
+  "failures": 8,
+  "interval": [
+   0.27193640545265463,
+   0.6314711045007045
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.95,
+  "failures": 8,
+  "interval": [
+   0.24559518127005633,
+   0.6628358435795723
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.99,
+  "failures": 8,
+  "interval": [
+   0.20109551152628335,
+   0.7177188422584574
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.9,
+  "failures": 9,
+  "interval": [
+   0.31926013888724447,
+   0.6807398611127555
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.95,
+  "failures": 9,
+  "interval": [
+   0.29031021505169974,
+   0.7096897849483003
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.99,
+  "failures": 9,
+  "interval": [
+   0.24051532604859538,
+   0.7594846739514046
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.9,
+  "failures": 10,
+  "interval": [
+   0.36852889549929546,
+   0.7280635945473454
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.95,
+  "failures": 10,
+  "interval": [
+   0.33716415642042774,
+   0.7544048187299437
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.99,
+  "failures": 10,
+  "interval": [
+   0.28228115774154255,
+   0.7989044884737166
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.9,
+  "failures": 11,
+  "interval": [
+   0.41977476572467876,
+   0.7734102143686029
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.95,
+  "failures": 11,
+  "interval": [
+   0.3861904160223791,
+   0.7969475342783638
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.99,
+  "failures": 11,
+  "interval": [
+   0.32642541028781913,
+   0.8359458821426994
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.9,
+  "failures": 12,
+  "interval": [
+   0.47309956069168035,
+   0.8166779094482419
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.95,
+  "failures": 12,
+  "interval": [
+   0.43749467295945105,
+   0.837212252491663
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.99,
+  "failures": 12,
+  "interval": [
+   0.37304994250604434,
+   0.8705069961397334
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.9,
+  "failures": 13,
+  "interval": [
+   0.5286938303240161,
+   0.8576761298625473
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.95,
+  "failures": 13,
+  "interval": [
+   0.4912734343970254,
+   0.8750024662044601
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.99,
+  "failures": 13,
+  "interval": [
+   0.422341662609074,
+   0.9024009222519628
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.9,
+  "failures": 14,
+  "interval": [
+   0.5868786333177316,
+   0.8960838169154726
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.95,
+  "failures": 14,
+  "interval": [
+   0.5478541568378739,
+   0.9099907189139831
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.99,
+  "failures": 14,
+  "interval": [
+   0.47460517170403727,
+   0.9313230593722589
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.9,
+  "failures": 15,
+  "interval": [
+   0.6481957285589157,
+   0.9313592117209293
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.95,
+  "failures": 15,
+  "interval": [
+   0.6077796189608428,
+   0.9416342319413856
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.99,
+  "failures": 15,
+  "interval": [
+   0.5303278783305603,
+   0.956785998960995
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.9,
+  "failures": 16,
+  "interval": [
+   0.7136244370337036,
+   0.962522993292782
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.95,
+  "failures": 16,
+  "interval": [
+   0.672002348698212,
+   0.9689804773543876
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.99,
+  "failures": 16,
+  "interval": [
+   0.5903181389622335,
+   0.9779813845445807
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.9,
+  "failures": 17,
+  "interval": [
+   0.7852331161361114,
+   0.9875068042370151
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.95,
+  "failures": 17,
+  "interval": [
+   0.7424269921812741,
+   0.990124809021697
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.99,
+  "failures": 17,
+  "interval": [
+   0.6560416520779662,
+   0.9934435176441074
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.9,
+  "failures": 18,
+  "interval": [
+   0.8693324104197673,
+   1.0
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.95,
+  "failures": 18,
+  "interval": [
+   0.8241207763533425,
+   1.0
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.99,
+  "failures": 18,
+  "interval": [
+   0.7306708159373329,
+   0.9999999999999999
+  ],
+  "total": 18
+ },
+ {
+  "confidence": 0.9,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.12464757953733377
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.95,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.16817922405261626
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.99,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.25882283452459487
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.9,
+  "failures": 1,
+  "interval": [
+   0.011830636171440964,
+   0.2049593034145945
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.95,
+  "failures": 1,
+  "interval": [
+   0.009351994062300362,
+   0.24638731166898786
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.99,
+  "failures": 1,
+  "interval": [
+   0.006209694315740116,
+   0.3306317892062658
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.9,
+  "failures": 2,
+  "interval": [
+   0.03546784880091888,
+   0.2734644508338183
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.95,
+  "failures": 2,
+  "interval": [
+   0.02935856029887013,
+   0.31394082711109006
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.99,
+  "failures": 2,
+  "interval": [
+   0.020842973939905918,
+   0.3940171585795111
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.9,
+  "failures": 3,
+  "interval": [
+   0.06492011072041398,
+   0.3361545489630249
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.95,
+  "failures": 3,
+  "interval": [
+   0.05520471638534141,
+   0.37565475270329074
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.99,
+  "failures": 3,
+  "interval": [
+   0.04088095079779336,
+   0.45199783071903465
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.9,
+  "failures": 4,
+  "interval": [
+   0.09822059270310524,
+   0.3949964270290353
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.95,
+  "failures": 4,
+  "interval": [
+   0.08507676632916253,
+   0.43334278443814167
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.99,
+  "failures": 4,
+  "interval": [
+   0.06492431395570805,
+   0.505973116558531
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.9,
+  "failures": 5,
+  "interval": [
+   0.1344348569317998,
+   0.4509245228490425
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.95,
+  "failures": 5,
+  "interval": [
+   0.11806412346782508,
+   0.487915508978151
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.99,
+  "failures": 5,
+  "interval": [
+   0.09219749422287352,
+   0.5567185852887766
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.9,
+  "failures": 6,
+  "interval": [
+   0.17304212024652674,
+   0.5044596195830172
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.95,
+  "failures": 6,
+  "interval": [
+   0.1536437908779228,
+   0.5398959232467253
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.99,
+  "failures": 6,
+  "interval": [
+   0.12222864314036361,
+   0.6047060853686976
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.9,
+  "failures": 7,
+  "interval": [
+   0.21372891262643992,
+   0.5559151872518058
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.95,
+  "failures": 7,
+  "interval": [
+   0.19149512745135072,
+   0.5896046683519693
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.99,
+  "failures": 7,
+  "interval": [
+   0.15471775303153548,
+   0.6502356244749368
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.9,
+  "failures": 8,
+  "interval": [
+   0.25630272932053444,
+   0.6054837306064129
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.95,
+  "failures": 8,
+  "interval": [
+   0.23141891282454238,
+   0.6372409646574496
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.99,
+  "failures": 8,
+  "interval": [
+   0.18947396987560405,
+   0.6934980566282793
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.9,
+  "failures": 9,
+  "interval": [
+   0.3006512410117666,
+   0.6532775789638825
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.95,
+  "failures": 9,
+  "interval": [
+   0.2732980516117956,
+   0.6829219075488682
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.99,
+  "failures": 9,
+  "interval": [
+   0.2263834334740062,
+   0.7346072420272882
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.9,
+  "failures": 10,
+  "interval": [
+   0.3467224210361174,
+   0.6993487589882333
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.95,
+  "failures": 10,
+  "interval": [
+   0.3170780924511316,
+   0.7267019483882042
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.99,
+  "failures": 10,
+  "interval": [
+   0.2653927579727118,
+   0.7736165665259938
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.9,
+  "failures": 11,
+  "interval": [
+   0.3945162693935871,
+   0.7436972706794656
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.95,
+  "failures": 11,
+  "interval": [
+   0.3627590353425504,
+   0.7685810871754576
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.99,
+  "failures": 11,
+  "interval": [
+   0.30650194337172065,
+   0.810526030124396
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.9,
+  "failures": 12,
+  "interval": [
+   0.4440848127481941,
+   0.78627108737356
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.95,
+  "failures": 12,
+  "interval": [
+   0.41039533164803066,
+   0.8085048725486492
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.99,
+  "failures": 12,
+  "interval": [
+   0.34976437552506323,
+   0.8452822469684644
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.9,
+  "failures": 13,
+  "interval": [
+   0.4955403804169828,
+   0.8269578797534732
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.95,
+  "failures": 13,
+  "interval": [
+   0.46010407675327475,
+   0.8463562091220773
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.99,
+  "failures": 13,
+  "interval": [
+   0.39529391463130237,
+   0.8777713568596364
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.9,
+  "failures": 14,
+  "interval": [
+   0.5490754771509575,
+   0.8655651430682002
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.95,
+  "failures": 14,
+  "interval": [
+   0.5120844910218489,
+   0.8819358765321748
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.99,
+  "failures": 14,
+  "interval": [
+   0.4432814147112234,
+   0.9078025057771264
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.9,
+  "failures": 15,
+  "interval": [
+   0.6050035729709646,
+   0.9017794072968948
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.95,
+  "failures": 15,
+  "interval": [
+   0.5666572155618583,
+   0.9149232336708375
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.99,
+  "failures": 15,
+  "interval": [
+   0.49402688344146894,
+   0.9350756860442919
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.9,
+  "failures": 16,
+  "interval": [
+   0.6638454510369751,
+   0.935079889279586
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.95,
+  "failures": 16,
+  "interval": [
+   0.6243452472967093,
+   0.9447952836146585
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.99,
+  "failures": 16,
+  "interval": [
+   0.5480021692809652,
+   0.9591190492022065
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.9,
+  "failures": 17,
+  "interval": [
+   0.7265355491661817,
+   0.9645321511990811
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.95,
+  "failures": 17,
+  "interval": [
+   0.6860591728889099,
+   0.9706414397011299
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.99,
+  "failures": 17,
+  "interval": [
+   0.6059828414204889,
+   0.9791570260600941
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.9,
+  "failures": 18,
+  "interval": [
+   0.7950406965854055,
+   0.9881693638285591
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.95,
+  "failures": 18,
+  "interval": [
+   0.753612688331012,
+   0.9906480059376995
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.99,
+  "failures": 18,
+  "interval": [
+   0.669368210793734,
+   0.9937903056842599
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.9,
+  "failures": 19,
+  "interval": [
+   0.8753524204626663,
+   1.0
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.95,
+  "failures": 19,
+  "interval": [
+   0.8318207759473837,
+   1.0
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.99,
+  "failures": 19,
+  "interval": [
+   0.741177165475405,
+   0.9999999999999999
+  ],
+  "total": 19
+ },
+ {
+  "confidence": 0.9,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.11915783736096446
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.95,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.16112515805281938
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.99,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.24910540109875343
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.9,
+  "failures": 1,
+  "interval": [
+   0.011234816850851662,
+   0.19600723677401638
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.95,
+  "failures": 1,
+  "interval": [
+   0.008881448800795402,
+   0.23613119344674205
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.99,
+  "failures": 1,
+  "interval": [
+   0.0058977490746411065,
+   0.31829711191423693
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.9,
+  "failures": 2,
+  "interval": [
+   0.033663223561904765,
+   0.2616630463268668
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.95,
+  "failures": 2,
+  "interval": [
+   0.027866481213768224,
+   0.3010336452284873
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.99,
+  "failures": 2,
+  "interval": [
+   0.01978653435029859,
+   0.3794977865287042
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.9,
+  "failures": 3,
+  "interval": [
+   0.06158241047736834,
+   0.3218280756753068
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.95,
+  "failures": 3,
+  "interval": [
+   0.052368745896216595,
+   0.36041886474075696
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.99,
+  "failures": 3,
+  "interval": [
+   0.03878706050807165,
+   0.4355867202610557
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.9,
+  "failures": 4,
+  "interval": [
+   0.09311801658121094,
+   0.37837668583536777
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.95,
+  "failures": 4,
+  "interval": [
+   0.08065766257979806,
+   0.41601743225189364
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.99,
+  "failures": 4,
+  "interval": [
+   0.06156108002705063,
+   0.4879021606322014
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.9,
+  "failures": 5,
+  "interval": [
+   0.12737716852035771,
+   0.4322017501601245
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.95,
+  "failures": 5,
+  "interval": [
+   0.11186170140766569,
+   0.468700877618744
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.99,
+  "failures": 5,
+  "interval": [
+   0.087363908401074,
+   0.5371887921483026
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.9,
+  "failures": 6,
+  "interval": [
+   0.16385941535194348,
+   0.4838037195924423
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.95,
+  "failures": 6,
+  "interval": [
+   0.1454772448676043,
+   0.5189728183535235
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.99,
+  "failures": 6,
+  "interval": [
+   0.11573931188868003,
+   0.5839028485508213
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.9,
+  "failures": 7,
+  "interval": [
+   0.20226004005676101,
+   0.5334873111515283
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.95,
+  "failures": 7,
+  "interval": [
+   0.18119182410108206,
+   0.5671457233147638
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.99,
+  "failures": 7,
+  "interval": [
+   0.1463934413769388,
+   0.6283381789526871
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.9,
+  "failures": 8,
+  "interval": [
+   0.2423874177654516,
+   0.5814441497067413
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.95,
+  "failures": 8,
+  "interval": [
+   0.21880653237281705,
+   0.6134184992377469
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.99,
+  "failures": 8,
+  "interval": [
+   0.17913456229213465,
+   0.6706865179276159
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.9,
+  "failures": 9,
+  "interval": [
+   0.28412349128903136,
+   0.6277922924470652
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.95,
+  "failures": 9,
+  "interval": [
+   0.2581978582556243,
+   0.6579146575496577
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.99,
+  "failures": 9,
+  "interval": [
+   0.2138416732343235,
+   0.7110688668755518
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.9,
+  "failures": 10,
+  "interval": [
+   0.327403767885156,
+   0.672596232114844
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.95,
+  "failures": 10,
+  "interval": [
+   0.2992980081982123,
+   0.7007019918017877
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.99,
+  "failures": 10,
+  "interval": [
+   0.25044770032177954,
+   0.7495522996782205
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.9,
+  "failures": 11,
+  "interval": [
+   0.3722077075529349,
+   0.7158765087109689
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.95,
+  "failures": 11,
+  "interval": [
+   0.34208534245034233,
+   0.7418021417443759
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.99,
+  "failures": 11,
+  "interval": [
+   0.2889311331244482,
+   0.7861583267656764
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.9,
+  "failures": 12,
+  "interval": [
+   0.4185558502932587,
+   0.7576125822345483
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.95,
+  "failures": 12,
+  "interval": [
+   0.3865815007622531,
+   0.781193467627183
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.99,
+  "failures": 12,
+  "interval": [
+   0.32931348207238387,
+   0.8208654377078651
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.9,
+  "failures": 13,
+  "interval": [
+   0.46651268884847175,
+   0.797739959943239
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.95,
+  "failures": 13,
+  "interval": [
+   0.43285427668523624,
+   0.818808175898918
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.99,
+  "failures": 13,
+  "interval": [
+   0.3716618210473128,
+   0.853606558623061
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.9,
+  "failures": 14,
+  "interval": [
+   0.5161962804075577,
+   0.8361405846480565
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.95,
+  "failures": 14,
+  "interval": [
+   0.4810271816464765,
+   0.8545227551323956
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.99,
+  "failures": 14,
+  "interval": [
+   0.4160971514491786,
+   0.8842606881113199
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.9,
+  "failures": 15,
+  "interval": [
+   0.5677982498398755,
+   0.8726228314796423
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.95,
+  "failures": 15,
+  "interval": [
+   0.531299122381256,
+   0.8881382985923343
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.99,
+  "failures": 15,
+  "interval": [
+   0.4628112078516973,
+   0.912636091598926
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.9,
+  "failures": 16,
+  "interval": [
+   0.6216233141646323,
+   0.9068819834187891
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.95,
+  "failures": 16,
+  "interval": [
+   0.5839825677481064,
+   0.919342337420202
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.99,
+  "failures": 16,
+  "interval": [
+   0.5120978393677986,
+   0.9384389199729493
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.9,
+  "failures": 17,
+  "interval": [
+   0.6781719243246933,
+   0.9384175895226317
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.95,
+  "failures": 17,
+  "interval": [
+   0.6395811352592431,
+   0.9476312541037835
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.99,
+  "failures": 17,
+  "interval": [
+   0.5644132797389441,
+   0.9612129394919282
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.9,
+  "failures": 18,
+  "interval": [
+   0.7383369536731332,
+   0.9663367764380952
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.95,
+  "failures": 18,
+  "interval": [
+   0.6989663547715128,
+   0.9721335187862319
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.99,
+  "failures": 18,
+  "interval": [
+   0.6205022134712957,
+   0.9802134656497014
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.9,
+  "failures": 19,
+  "interval": [
+   0.8039927632259837,
+   0.9887651831491485
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.95,
+  "failures": 19,
+  "interval": [
+   0.763868806553258,
+   0.9911185511992047
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.99,
+  "failures": 19,
+  "interval": [
+   0.6817028880857628,
+   0.9941022509253589
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.9,
+  "failures": 20,
+  "interval": [
+   0.8808421626390356,
+   1.0
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.95,
+  "failures": 20,
+  "interval": [
+   0.8388748419471806,
+   1.0
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.99,
+  "failures": 20,
+  "interval": [
+   0.7508945989012465,
+   1.0
+  ],
+  "total": 20
+ },
+ {
+  "confidence": 0.9,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.1141312562327272
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.95,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.154639018924847
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.99,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.24009124031880869
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.9,
+  "failures": 1,
+  "interval": [
+   0.01069613664362716,
+   0.18780357137645937
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.95,
+  "failures": 1,
+  "interval": [
+   0.008455987809826399,
+   0.22669360074122563
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.99,
+  "failures": 1,
+  "interval": [
+   0.005615646575420324,
+   0.30684785657016844
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.9,
+  "failures": 2,
+  "interval": [
+   0.032033402063969554,
+   0.2508347577434763
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.95,
+  "failures": 2,
+  "interval": [
+   0.02651876743807452,
+   0.2891413907391826
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.99,
+  "failures": 2,
+  "interval": [
+   0.01883203899770819,
+   0.36600372697466077
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.9,
+  "failures": 3,
+  "interval": [
+   0.05857140151955051,
+   0.3086652100752547
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.95,
+  "failures": 3,
+  "interval": [
+   0.04981012499725268,
+   0.34636060280620945
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.99,
+  "failures": 3,
+  "interval": [
+   0.03689732863903342,
+   0.4203107001601156
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.9,
+  "failures": 4,
+  "interval": [
+   0.08852026505608857,
+   0.36308479832607593
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.95,
+  "failures": 4,
+  "interval": [
+   0.07667565052761793,
+   0.40000564690204926
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.99,
+  "failures": 4,
+  "interval": [
+   0.05852954491963436,
+   0.4710507467062949
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.9,
+  "failures": 5,
+  "interval": [
+   0.12102558686031817,
+   0.4149479283092057
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.95,
+  "failures": 5,
+  "interval": [
+   0.10628013022636468,
+   0.4509117368295075
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.99,
+  "failures": 5,
+  "interval": [
+   0.08301299687860414,
+   0.5189395575741051
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.9,
+  "failures": 6,
+  "interval": [
+   0.15560635888973723,
+   0.4647356080671459
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.95,
+  "failures": 6,
+  "interval": [
+   0.1381386295212213,
+   0.49956380716085597
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.99,
+  "failures": 6,
+  "interval": [
+   0.10990677798889795,
+   0.5644180392905915
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.9,
+  "failures": 7,
+  "interval": [
+   0.19196713888966452,
+   0.5127432798545779
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.95,
+  "failures": 7,
+  "interval": [
+   0.17194752605083477,
+   0.5462654802574476
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.99,
+  "failures": 7,
+  "interval": [
+   0.13892408371684778,
+   0.6077729963894216
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.9,
+  "failures": 8,
+  "interval": [
+   0.2299189151681706,
+   0.5591599553634312
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.95,
+  "failures": 8,
+  "interval": [
+   0.20751011368564493,
+   0.5912134622488425
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.99,
+  "failures": 8,
+  "interval": [
+   0.1698742788729615,
+   0.6491950640600882
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.9,
+  "failures": 9,
+  "interval": [
+   0.26934095408783143,
+   0.6041063682311296
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.95,
+  "failures": 9,
+  "interval": [
+   0.2446996892537596,
+   0.6345344563069328
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.99,
+  "failures": 9,
+  "interval": [
+   0.20263243250583526,
+   0.6888091732539944
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.9,
+  "failures": 10,
+  "interval": [
+   0.310161040797169,
+   0.6476547333091512
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.95,
+  "failures": 10,
+  "interval": [
+   0.2834400610153417,
+   0.6763046541715557
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.99,
+  "failures": 10,
+  "interval": [
+   0.23712257648497168,
+   0.7266912921016382
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.9,
+  "failures": 11,
+  "interval": [
+   0.35234526669084876,
+   0.689838959202831
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.95,
+  "failures": 11,
+  "interval": [
+   0.3236953458284443,
+   0.7165599389846583
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.99,
+  "failures": 11,
+  "interval": [
+   0.2733087078983617,
+   0.7628774235150283
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.9,
+  "failures": 12,
+  "interval": [
+   0.39589363176887027,
+   0.7306590459121686
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.95,
+  "failures": 12,
+  "interval": [
+   0.3654655436930671,
+   0.7553003107462404
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.99,
+  "failures": 12,
+  "interval": [
+   0.3111908267460055,
+   0.7973675674941647
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.9,
+  "failures": 13,
+  "interval": [
+   0.4408400446365689,
+   0.7700810848318295
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.95,
+  "failures": 13,
+  "interval": [
+   0.4087865377511576,
+   0.7924898863143551
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.99,
+  "failures": 13,
+  "interval": [
+   0.3508049359399119,
+   0.8301257211270385
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.9,
+  "failures": 14,
+  "interval": [
+   0.4872567201454221,
+   0.8080328611103356
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.95,
+  "failures": 14,
+  "interval": [
+   0.4537345197425524,
+   0.8280524739491653
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.99,
+  "failures": 14,
+  "interval": [
+   0.3922270036105783,
+   0.8610759162831522
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.9,
+  "failures": 15,
+  "interval": [
+   0.5352643919328541,
+   0.8443936411102628
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.95,
+  "failures": 15,
+  "interval": [
+   0.5004361928391441,
+   0.8618613704787788
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.99,
+  "failures": 15,
+  "interval": [
+   0.4355819607094086,
+   0.8900932220111021
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.9,
+  "failures": 16,
+  "interval": [
+   0.5850520716907943,
+   0.8789744131396819
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.95,
+  "failures": 16,
+  "interval": [
+   0.5490882631704924,
+   0.8937198697736354
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.99,
+  "failures": 16,
+  "interval": [
+   0.4810604424258948,
+   0.9169870031213958
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.9,
+  "failures": 17,
+  "interval": [
+   0.6369152016739241,
+   0.9114797349439114
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.95,
+  "failures": 17,
+  "interval": [
+   0.5999943530979508,
+   0.9233243494723822
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.99,
+  "failures": 17,
+  "interval": [
+   0.5289492532937052,
+   0.9414704550803656
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.9,
+  "failures": 18,
+  "interval": [
+   0.6913347899247453,
+   0.9414285984804496
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.95,
+  "failures": 18,
+  "interval": [
+   0.6536393971937906,
+   0.9501898750027473
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.99,
+  "failures": 18,
+  "interval": [
+   0.5796892998398843,
+   0.9631026713609664
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.9,
+  "failures": 19,
+  "interval": [
+   0.7491652422565237,
+   0.9679665979360305
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.95,
+  "failures": 19,
+  "interval": [
+   0.7108586092608176,
+   0.9734812325619255
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.99,
+  "failures": 19,
+  "interval": [
+   0.6339962730253391,
+   0.9811679610022918
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.9,
+  "failures": 20,
+  "interval": [
+   0.8121964286235407,
+   0.989303863356373
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.95,
+  "failures": 20,
+  "interval": [
+   0.7733063992587743,
+   0.9915440121901737
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.99,
+  "failures": 20,
+  "interval": [
+   0.6931521434298314,
+   0.9943843534245796
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.9,
+  "failures": 21,
+  "interval": [
+   0.8858687437672729,
+   1.0
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.95,
+  "failures": 21,
+  "interval": [
+   0.8453609810751531,
+   1.0
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.99,
+  "failures": 21,
+  "interval": [
+   0.7599087596811913,
+   1.0
+  ],
+  "total": 21
+ },
+ {
+  "confidence": 0.9,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.10951159439671898
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.95,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.14865487460862087
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.99,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.23170667222819974
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.9,
+  "failures": 1,
+  "interval": [
+   0.010206751814807832,
+   0.18025833400039126
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.95,
+  "failures": 1,
+  "interval": [
+   0.00806942762126385,
+   0.21798045838657332
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.99,
+  "failures": 1,
+  "interval": [
+   0.005359299803535306,
+   0.296192220403919
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.9,
+  "failures": 2,
+  "interval": [
+   0.030554152241492938,
+   0.2408644249921862
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.95,
+  "failures": 2,
+  "interval": [
+   0.025295428990995267,
+   0.27814946841605814
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.99,
+  "failures": 2,
+  "interval": [
+   0.017965408700196195,
+   0.3534309594865127
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.9,
+  "failures": 3,
+  "interval": [
+   0.05584132113802161,
+   0.29653074751413766
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.95,
+  "failures": 3,
+  "interval": [
+   0.04749003714055253,
+   0.33334987166571717
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.99,
+  "failures": 3,
+  "interval": [
+   0.03518326951997863,
+   0.40605794664598477
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.9,
+  "failures": 4,
+  "interval": [
+   0.08435583762657967,
+   0.3489697224440597
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.95,
+  "failures": 4,
+  "interval": [
+   0.07306884583422052,
+   0.38516607437126543
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.99,
+  "failures": 4,
+  "interval": [
+   0.05578288914376617,
+   0.4553031750014519
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.9,
+  "failures": 5,
+  "interval": [
+   0.11527891190893988,
+   0.39900013958017955
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.95,
+  "failures": 5,
+  "interval": [
+   0.10123039985248516,
+   0.4343995317522171
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.99,
+  "failures": 5,
+  "interval": [
+   0.07907574853143579,
+   0.5018551635930368
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.9,
+  "failures": 6,
+  "interval": [
+   0.14814797970894983,
+   0.4470845631986497
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.95,
+  "failures": 6,
+  "interval": [
+   0.13150760287989469,
+   0.4815173401240238
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.99,
+  "failures": 6,
+  "interval": [
+   0.10463578431017695,
+   0.5461399757935501
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.9,
+  "failures": 7,
+  "interval": [
+   0.1826770062521179,
+   0.4935090280739618
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.95,
+  "failures": 7,
+  "interval": [
+   0.1636059318135624,
+   0.5268140225895723
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.99,
+  "failures": 7,
+  "interval": [
+   0.13218368859270133,
+   0.5884369194902804
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.9,
+  "failures": 8,
+  "interval": [
+   0.21868063757340434,
+   0.5384588881711554
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.95,
+  "failures": 8,
+  "interval": [
+   0.19733204670366125,
+   0.5704829190986899
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.99,
+  "failures": 8,
+  "interval": [
+   0.16153120224389358,
+   0.6289342538183427
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.9,
+  "failures": 9,
+  "interval": [
+   0.2560374350265465,
+   0.5820555821364934
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.95,
+  "failures": 9,
+  "interval": [
+   0.2325581619647187,
+   0.6126518152368488
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.99,
+  "failures": 9,
+  "interval": [
+   0.19255161835212045,
+   0.6677586856893706
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.9,
+  "failures": 10,
+  "interval": [
+   0.29467055196320485,
+   0.6243759566183151
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.95,
+  "failures": 10,
+  "interval": [
+   0.2692029418081331,
+   0.6534020467926505
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.99,
+  "failures": 10,
+  "interval": [
+   0.22516329789057885,
+   0.7049918541301666
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.9,
+  "failures": 11,
+  "interval": [
+   0.3345373196180488,
+   0.6654626803819512
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.95,
+  "failures": 11,
+  "interval": [
+   0.3072210627372502,
+   0.6927789372627497
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.99,
+  "failures": 11,
+  "interval": [
+   0.2593204037375625,
+   0.7406795962624375
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.9,
+  "failures": 12,
+  "interval": [
+   0.37562404338168487,
+   0.7053294480367951
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.95,
+  "failures": 12,
+  "interval": [
+   0.3465979532073494,
+   0.7307970581918668
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.99,
+  "failures": 12,
+  "interval": [
+   0.29500814586983337,
+   0.7748367021094212
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.9,
+  "failures": 13,
+  "interval": [
+   0.41794441786350656,
+   0.7439625649734536
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.95,
+  "failures": 13,
+  "interval": [
+   0.3873481847631513,
+   0.7674418380352814
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.99,
+  "failures": 13,
+  "interval": [
+   0.33224131431062953,
+   0.8074483816478797
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.9,
+  "failures": 14,
+  "interval": [
+   0.4615411118288446,
+   0.7813193624265957
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.95,
+  "failures": 14,
+  "interval": [
+   0.42951708090131013,
+   0.8026679532963387
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.99,
+  "failures": 14,
+  "interval": [
+   0.3710657461816572,
+   0.8384687977561064
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.9,
+  "failures": 15,
+  "interval": [
+   0.5064909719260382,
+   0.8173229937478821
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.95,
+  "failures": 15,
+  "interval": [
+   0.47318597741042745,
+   0.8363940681864375
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.99,
+  "failures": 15,
+  "interval": [
+   0.41156308050971957,
+   0.8678163114072986
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.9,
+  "failures": 16,
+  "interval": [
+   0.5529154368013502,
+   0.8518520202910502
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.95,
+  "failures": 16,
+  "interval": [
+   0.5184826598759762,
+   0.8684923971201053
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.99,
+  "failures": 16,
+  "interval": [
+   0.45386002420644983,
+   0.8953642156898229
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.9,
+  "failures": 17,
+  "interval": [
+   0.6009998604198205,
+   0.8847210880910602
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.95,
+  "failures": 17,
+  "interval": [
+   0.5656004682477829,
+   0.8987696001475147
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.99,
+  "failures": 17,
+  "interval": [
+   0.4981448364069632,
+   0.9209242514685643
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.9,
+  "failures": 18,
+  "interval": [
+   0.6510302775559405,
+   0.9156441623734204
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.95,
+  "failures": 18,
+  "interval": [
+   0.6148339256287345,
+   0.9269311541657794
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.99,
+  "failures": 18,
+  "interval": [
+   0.5446968249985482,
+   0.9442171108562338
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.9,
+  "failures": 19,
+  "interval": [
+   0.7034692524858623,
+   0.9441586788619785
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.95,
+  "failures": 19,
+  "interval": [
+   0.6666501283342828,
+   0.9525099628594474
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.99,
+  "failures": 19,
+  "interval": [
+   0.5939420533540153,
+   0.9648167304800214
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.9,
+  "failures": 20,
+  "interval": [
+   0.7591355750078137,
+   0.9694458477585071
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.95,
+  "failures": 20,
+  "interval": [
+   0.7218505315839417,
+   0.9747045710090046
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.99,
+  "failures": 20,
+  "interval": [
+   0.6465690405134874,
+   0.9820345912998039
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.9,
+  "failures": 21,
+  "interval": [
+   0.8197416659996088,
+   0.9897932481851923
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.95,
+  "failures": 21,
+  "interval": [
+   0.7820195416134267,
+   0.991930572378736
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.99,
+  "failures": 21,
+  "interval": [
+   0.7038077795960811,
+   0.9946407001964648
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.9,
+  "failures": 22,
+  "interval": [
+   0.8904884056032811,
+   1.0
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.95,
+  "failures": 22,
+  "interval": [
+   0.8513451253913791,
+   1.0
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.99,
+  "failures": 22,
+  "interval": [
+   0.7682933277718003,
+   1.0
+  ],
+  "total": 22
+ },
+ {
+  "confidence": 0.9,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.10525136178999416
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.95,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.14311661845042686
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.99,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.2238879618966707
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.9,
+  "failures": 1,
+  "interval": [
+   0.009760191526756001,
+   0.17329539967280386
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.95,
+  "failures": 1,
+  "interval": [
+   0.007716666143453149,
+   0.20991155070258877
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.99,
+  "failures": 1,
+  "interval": [
+   0.00512533547318475,
+   0.2862506297368189
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.9,
+  "failures": 2,
+  "interval": [
+   0.029205524230815197,
+   0.23165429637831042
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.95,
+  "failures": 2,
+  "interval": [
+   0.024180004484220363,
+   0.26795981075743663
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.99,
+  "failures": 2,
+  "interval": [
+   0.017175043119437877,
+   0.34168892540389884
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.9,
+  "failures": 3,
+  "interval": [
+   0.05335457862361519,
+   0.2853094713950761
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.95,
+  "failures": 3,
+  "interval": [
+   0.04537659093631238,
+   0.32127482270095964
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.99,
+  "failures": 3,
+  "interval": [
+   0.033621463806108975,
+   0.3927305080305607
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.9,
+  "failures": 4,
+  "interval": [
+   0.08056614733433731,
+   0.3359021320939197
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.95,
+  "failures": 4,
+  "interval": [
+   0.06978653563062565,
+   0.3713764764022614
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.99,
+  "failures": 4,
+  "interval": [
+   0.05328271803462223,
+   0.4405572571153804
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.9,
+  "failures": 5,
+  "interval": [
+   0.11005445051919086,
+   0.384218058318632
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.95,
+  "failures": 5,
+  "interval": [
+   0.09663978026586204,
+   0.4190348301626401
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.99,
+  "failures": 5,
+  "interval": [
+   0.07549573588543473,
+   0.48583224257790086
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.9,
+  "failures": 6,
+  "interval": [
+   0.14137433725502271,
+   0.4307024009923659
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.95,
+  "failures": 6,
+  "interval": [
+   0.12548616044986347,
+   0.4647000483742537
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.99,
+  "failures": 6,
+  "interval": [
+   0.09984870656527878,
+   0.5289672752113899
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.9,
+  "failures": 7,
+  "interval": [
+   0.1742490781459294,
+   0.475631889511025
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.95,
+  "failures": 7,
+  "interval": [
+   0.15604024453214022,
+   0.508657562687592
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.99,
+  "failures": 7,
+  "interval": [
+   0.1260699917451013,
+   0.5702339933449003
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.9,
+  "failures": 8,
+  "interval": [
+   0.20849758300122595,
+   0.519187614065294
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.95,
+  "failures": 8,
+  "interval": [
+   0.1881127593879773,
+   0.55109664622737
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.99,
+  "failures": 8,
+  "interval": [
+   0.1539745209892068,
+   0.6098174674141277
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.9,
+  "failures": 9,
+  "interval": [
+   0.24399899068559994,
+   0.5614904357904859
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.95,
+  "failures": 9,
+  "interval": [
+   0.22157622792477952,
+   0.592144776086183
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.99,
+  "failures": 9,
+  "interval": [
+   0.18343526915067776,
+   0.6478447225659897
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.9,
+  "failures": 10,
+  "interval": [
+   0.28067387530565113,
+   0.6026197805800003
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.95,
+  "failures": 10,
+  "interval": [
+   0.25634635325674215,
+   0.6318862491498354
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.99,
+  "failures": 10,
+  "interval": [
+   0.21436713313841316,
+   0.6844008618915872
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.9,
+  "failures": 11,
+  "interval": [
+   0.3184738520051953,
+   0.6426240332900218
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.95,
+  "failures": 11,
+  "interval": [
+   0.29237157416646653,
+   0.6703726266357259
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.99,
+  "failures": 11,
+  "interval": [
+   0.2467176096803924,
+   0.7195383886629412
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.9,
+  "failures": 12,
+  "interval": [
+   0.35737596670997807,
+   0.6815261479948047
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.95,
+  "failures": 12,
+  "interval": [
+   0.32962737336427406,
+   0.7076284258335335
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.99,
+  "failures": 12,
+  "interval": [
+   0.28046161133705894,
+   0.7532823903196076
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.9,
+  "failures": 13,
+  "interval": [
+   0.3973802194199997,
+   0.7193261246943489
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.95,
+  "failures": 13,
+  "interval": [
+   0.3681137508501646,
+   0.743653646743258
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.99,
+  "failures": 13,
+  "interval": [
+   0.3155991381084127,
+   0.7856328668615868
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.9,
+  "failures": 14,
+  "interval": [
+   0.4385095642095142,
+   0.7560010093144001
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.95,
+  "failures": 14,
+  "interval": [
+   0.4078552239138171,
+   0.7784237720752205
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.99,
+  "failures": 14,
+  "interval": [
+   0.35215527743401026,
+   0.8165647308493222
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.9,
+  "failures": 15,
+  "interval": [
+   0.480812385934706,
+   0.7915024169987741
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.95,
+  "failures": 15,
+  "interval": [
+   0.44890335377263,
+   0.8118872406120227
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.99,
+  "failures": 15,
+  "interval": [
+   0.3901825325858722,
+   0.8460254790107932
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.9,
+  "failures": 16,
+  "interval": [
+   0.5243681104889751,
+   0.8257509218540707
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.95,
+  "failures": 16,
+  "interval": [
+   0.49134243731240795,
+   0.8439597554678597
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.99,
+  "failures": 16,
+  "interval": [
+   0.4297660066550997,
+   0.8739300082548986
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.9,
+  "failures": 17,
+  "interval": [
+   0.5692975990076341,
+   0.8586256627449773
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.95,
+  "failures": 17,
+  "interval": [
+   0.5352999516257462,
+   0.8745138395501366
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.99,
+  "failures": 17,
+  "interval": [
+   0.4710327247886101,
+   0.9001512934347211
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.9,
+  "failures": 18,
+  "interval": [
+   0.6157819416813681,
+   0.8899455494808093
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.95,
+  "failures": 18,
+  "interval": [
+   0.5809651698373599,
+   0.9033602197341379
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.99,
+  "failures": 18,
+  "interval": [
+   0.5141677574220991,
+   0.9245042641145653
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.9,
+  "failures": 19,
+  "interval": [
+   0.6640978679060803,
+   0.9194338526656627
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.95,
+  "failures": 19,
+  "interval": [
+   0.6286235235977385,
+   0.9302134643693744
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.99,
+  "failures": 19,
+  "interval": [
+   0.5594427428846196,
+   0.9467172819653777
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.9,
+  "failures": 20,
+  "interval": [
+   0.7146905286049239,
+   0.9466454213763849
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.95,
+  "failures": 20,
+  "interval": [
+   0.6787251772990404,
+   0.9546234090636876
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.99,
+  "failures": 20,
+  "interval": [
+   0.6072694919694394,
+   0.9663785361938911
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.9,
+  "failures": 21,
+  "interval": [
+   0.7683457036216895,
+   0.9707944757691848
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.95,
+  "failures": 21,
+  "interval": [
+   0.7320401892425634,
+   0.9758199955157796
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.99,
+  "failures": 21,
+  "interval": [
+   0.6583110745961009,
+   0.982824956880562
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.9,
+  "failures": 22,
+  "interval": [
+   0.8267046003271963,
+   0.9902398084732442
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.95,
+  "failures": 22,
+  "interval": [
+   0.7900884492974114,
+   0.9922833338565469
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.99,
+  "failures": 22,
+  "interval": [
+   0.7137493702631811,
+   0.9948746645268153
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.9,
+  "failures": 23,
+  "interval": [
+   0.8947486382100059,
+   1.0
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.95,
+  "failures": 23,
+  "interval": [
+   0.8568833815495731,
+   1.0
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.99,
+  "failures": 23,
+  "interval": [
+   0.7761120381033293,
+   1.0
+  ],
+  "total": 23
+ },
+ {
+  "confidence": 0.9,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.1013101814889487
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.95,
+  "failures": 0,
+  "interval": [
+   1.3877787807814457e-17,
+   0.13797620467498017
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.99,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.21657969626703555
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.9,
+  "failures": 1,
+  "interval": [
+   0.009351070046073287,
+   0.1668499296521297
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.95,
+  "failures": 1,
+  "interval": [
+   0.0073934561655057685,
+   0.20241806478655938
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.99,
+  "failures": 1,
+  "interval": [
+   0.004910944741450374,
+   0.27695377683666556
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.9,
+  "failures": 2,
+  "interval": [
+   0.02797094424668882,
+   0.22312087366076838
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.95,
+  "failures": 2,
+  "interval": [
+   0.023158815297043306,
+   0.25848802193210685
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.99,
+  "failures": 2,
+  "interval": [
+   0.016451298143547594,
+   0.3306984487456487
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.9,
+  "failures": 3,
+  "interval": [
+   0.0510800078695955,
+   0.27490262824711603
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.95,
+  "failures": 3,
+  "interval": [
+   0.04344334080123444,
+   0.31003881270500067
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.99,
+  "failures": 3,
+  "interval": [
+   0.0321924795949316,
+   0.3802422926053451
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.9,
+  "failures": 4,
+  "interval": [
+   0.0771027272843743,
+   0.3237707270415915
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.95,
+  "failures": 4,
+  "interval": [
+   0.06678676328632951,
+   0.3585307064969906
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.99,
+  "failures": 4,
+  "interval": [
+   0.05099724645384518,
+   0.4267225510575119
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.9,
+  "failures": 5,
+  "interval": [
+   0.10528396029503043,
+   0.3704803122401896
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.95,
+  "failures": 5,
+  "interval": [
+   0.09244825352851857,
+   0.40470453253188665
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.99,
+  "failures": 5,
+  "interval": [
+   0.07222636655738884,
+   0.4707784562650486
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.9,
+  "failures": 6,
+  "interval": [
+   0.13519495250476538,
+   0.415460138239709
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.95,
+  "failures": 6,
+  "interval": [
+   0.11999366228595004,
+   0.44899444005154004
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.99,
+  "failures": 6,
+  "interval": [
+   0.09548164063561895,
+   0.5128082074978989
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.9,
+  "failures": 7,
+  "interval": [
+   0.1665680384734245,
+   0.45897787048030414
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.95,
+  "failures": 7,
+  "interval": [
+   0.14914648196960875,
+   0.49167693664496637
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.99,
+  "failures": 7,
+  "interval": [
+   0.12049909323399324,
+   0.553075780210605
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.9,
+  "failures": 8,
+  "interval": [
+   0.19922671510154394,
+   0.5012100120614389
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.95,
+  "failures": 8,
+  "interval": [
+   0.1797219032729775,
+   0.5329368316186824
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.99,
+  "failures": 8,
+  "interval": [
+   0.1470973447456373,
+   0.5917625540100413
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.9,
+  "failures": 9,
+  "interval": [
+   0.23305153214508628,
+   0.5422760132271509
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.95,
+  "failures": 9,
+  "interval": [
+   0.21159367559548778,
+   0.5729003755732572
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.99,
+  "failures": 9,
+  "interval": [
+   0.17515004244215607,
+   0.6289948816246028
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.9,
+  "failures": 10,
+  "interval": [
+   0.2679618671243764,
+   0.5822564964571151
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.95,
+  "failures": 10,
+  "interval": [
+   0.24467602609811764,
+   0.6116533413477124
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.99,
+  "failures": 10,
+  "interval": [
+   0.2045701511088445,
+   0.6648597982689949
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.9,
+  "failures": 11,
+  "interval": [
+   0.30390567455526474,
+   0.6212035072354809
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.95,
+  "failures": 11,
+  "interval": [
+   0.2789133373121099,
+   0.6492513464108051
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.99,
+  "failures": 11,
+  "interval": [
+   0.23530069902477904,
+   0.6994142756641407
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.9,
+  "failures": 12,
+  "interval": [
+   0.3408536982137594,
+   0.6591463017862407
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.95,
+  "failures": 12,
+  "interval": [
+   0.3142742581957335,
+   0.6857257418042665
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.99,
+  "failures": 12,
+  "interval": [
+   0.2673093812231381,
+   0.7326906187768619
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.9,
+  "failures": 13,
+  "interval": [
+   0.3787964927645191,
+   0.6960943254447352
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.95,
+  "failures": 13,
+  "interval": [
+   0.3507486535891948,
+   0.72108666268789
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.99,
+  "failures": 13,
+  "interval": [
+   0.3005857243358595,
+   0.7646993009752211
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.9,
+  "failures": 14,
+  "interval": [
+   0.41774350354288503,
+   0.7320381328756237
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.95,
+  "failures": 14,
+  "interval": [
+   0.3883466586522876,
+   0.7553239739018824
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.99,
+  "failures": 14,
+  "interval": [
+   0.33514020173100534,
+   0.7954298488911556
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.9,
+  "failures": 15,
+  "interval": [
+   0.4577239867728491,
+   0.7669484678549137
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.95,
+  "failures": 15,
+  "interval": [
+   0.42709962442674276,
+   0.7884063244045122
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.99,
+  "failures": 15,
+  "interval": [
+   0.3710051183753972,
+   0.824849957557844
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.9,
+  "failures": 16,
+  "interval": [
+   0.498789987938561,
+   0.800773284898456
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.95,
+  "failures": 16,
+  "interval": [
+   0.4670631683813174,
+   0.8202780967270225
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.99,
+  "failures": 16,
+  "interval": [
+   0.40823744598995876,
+   0.8529026552543628
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.9,
+  "failures": 17,
+  "interval": [
+   0.541022129519696,
+   0.8334319615265755
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.95,
+  "failures": 17,
+  "interval": [
+   0.5083230633550337,
+   0.8508535180303913
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.99,
+  "failures": 17,
+  "interval": [
+   0.4469242197893952,
+   0.8795009067660069
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.9,
+  "failures": 18,
+  "interval": [
+   0.584539861760291,
+   0.8648050474952347
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.95,
+  "failures": 18,
+  "interval": [
+   0.55100555994846,
+   0.8800063377140499
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.99,
+  "failures": 18,
+  "interval": [
+   0.4871917925021012,
+   0.9045183593643811
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.9,
+  "failures": 19,
+  "interval": [
+   0.6295196877598103,
+   0.8947160397049695
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.95,
+  "failures": 19,
+  "interval": [
+   0.5952954674681133,
+   0.9075517464714814
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.99,
+  "failures": 19,
+  "interval": [
+   0.5292215437349514,
+   0.9277736334426112
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.9,
+  "failures": 20,
+  "interval": [
+   0.6762292729584085,
+   0.9228972727156257
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.95,
+  "failures": 20,
+  "interval": [
+   0.6414692935030095,
+   0.9332132367136705
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.99,
+  "failures": 20,
+  "interval": [
+   0.5732774489424883,
+   0.9490027535461549
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.9,
+  "failures": 21,
+  "interval": [
+   0.725097371752884,
+   0.9489199921304045
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.95,
+  "failures": 21,
+  "interval": [
+   0.6899611872949993,
+   0.9565566591987655
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.99,
+  "failures": 21,
+  "interval": [
+   0.619757707394655,
+   0.9678075204050685
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.9,
+  "failures": 22,
+  "interval": [
+   0.7768791263392316,
+   0.9720290557533111
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.95,
+  "failures": 22,
+  "interval": [
+   0.741511978067893,
+   0.9768411847029567
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.99,
+  "failures": 22,
+  "interval": [
+   0.6693015512543514,
+   0.9835487018564524
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.9,
+  "failures": 23,
+  "interval": [
+   0.8331500703478703,
+   0.9906489299539267
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.95,
+  "failures": 23,
+  "interval": [
+   0.7975819352134406,
+   0.9926065438344942
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.99,
+  "failures": 23,
+  "interval": [
+   0.7230462231633347,
+   0.9950890552585497
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.9,
+  "failures": 24,
+  "interval": [
+   0.8986898185110512,
+   1.0
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.95,
+  "failures": 24,
+  "interval": [
+   0.8620237953250198,
+   1.0
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.99,
+  "failures": 24,
+  "interval": [
+   0.7834203037329646,
+   1.0
+  ],
+  "total": 24
+ },
+ {
+  "confidence": 0.9,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.09765350600605097
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.95,
+  "failures": 0,
+  "interval": [
+   1.3877787807814457e-17,
+   0.13319225093904846
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.99,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.20973346885562544
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.9,
+  "failures": 1,
+  "interval": [
+   0.008974868434241251,
+   0.16086635709132566
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.95,
+  "failures": 1,
+  "interval": [
+   0.007096233501987265,
+   0.19544063736193734
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.99,
+  "failures": 1,
+  "interval": [
+   0.00471376988857064,
+   0.2682410214586048
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.9,
+  "failures": 2,
+  "interval": [
+   0.026836529253707733,
+   0.21519241579137505
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.95,
+  "failures": 2,
+  "interval": [
+   0.022220401284847563,
+   0.24966108950395313
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.99,
+  "failures": 2,
+  "interval": [
+   0.015786090157265648,
+   0.32039002368145975
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.9,
+  "failures": 3,
+  "interval": [
+   0.04899155024078407,
+   0.2652251143238147
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.95,
+  "failures": 3,
+  "interval": [
+   0.04166817150440358,
+   0.2995579392092732
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.99,
+  "failures": 3,
+  "interval": [
+   0.03088005809368674,
+   0.3685173782365886
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.9,
+  "failures": 4,
+  "interval": [
+   0.07392513321006355,
+   0.3124792508740511
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.95,
+  "failures": 4,
+  "interval": [
+   0.0640345145667644,
+   0.3465362160717886
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.99,
+  "failures": 4,
+  "interval": [
+   0.0488999339148925,
+   0.4137188249069328
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.9,
+  "failures": 5,
+  "interval": [
+   0.10091061800131443,
+   0.3576814856023163
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.95,
+  "failures": 5,
+  "interval": [
+   0.08860584686802572,
+   0.3913095036954033
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.99,
+  "failures": 5,
+  "interval": [
+   0.06922882626341867,
+   0.4566112550499567
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.9,
+  "failures": 6,
+  "interval": [
+   0.12953466836276176,
+   0.4012451547603847
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.95,
+  "failures": 6,
+  "interval": [
+   0.11496313693401444,
+   0.4342968335542908
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.99,
+  "failures": 6,
+  "interval": [
+   0.09148149070172609,
+   0.49757991310319916
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.9,
+  "failures": 7,
+  "interval": [
+   0.15953836195207005,
+   0.44342918069059234
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.95,
+  "failures": 7,
+  "interval": [
+   0.14283853850956563,
+   0.47576605190361576
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.99,
+  "failures": 7,
+  "interval": [
+   0.11540149336923347,
+   0.5368812329272418
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.9,
+  "failures": 8,
+  "interval": [
+   0.19074992245175876,
+   0.4844053397104197
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.95,
+  "failures": 8,
+  "interval": [
+   0.17205190306907978,
+   0.5158973072689775
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.99,
+  "failures": 8,
+  "interval": [
+   0.14081143766845258,
+   0.5746926111195726
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.9,
+  "failures": 9,
+  "interval": [
+   0.22305184588838578,
+   0.5242911357933084
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.95,
+  "failures": 9,
+  "interval": [
+   0.20247880774458224,
+   0.5548150225183514
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.99,
+  "failures": 9,
+  "interval": [
+   0.16758631509432773,
+   0.6111390561852473
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.9,
+  "failures": 10,
+  "interval": [
+   0.2563632531123211,
+   0.5631674480888891
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.95,
+  "failures": 10,
+  "interval": [
+   0.23403302377747973,
+   0.5926054264103301
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.99,
+  "failures": 10,
+  "interval": [
+   0.19563823243392575,
+   0.6463084613371993
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.9,
+  "failures": 11,
+  "interval": [
+   0.29062985029617305,
+   0.6010885704245531
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.95,
+  "failures": 11,
+  "interval": [
+   0.26665638881067344,
+   0.6293266813020123
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.99,
+  "failures": 11,
+  "interval": [
+   0.22490729876765303,
+   0.6802607174950221
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.9,
+  "failures": 12,
+  "interval": [
+   0.32581809779808024,
+   0.6380880424421618
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.95,
+  "failures": 12,
+  "interval": [
+   0.30031285954112974,
+   0.6650148304964322
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.99,
+  "failures": 12,
+  "interval": [
+   0.2553561475379182,
+   0.7130331912163068
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.9,
+  "failures": 13,
+  "interval": [
+   0.3619119575578382,
+   0.6741819022019198
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.95,
+  "failures": 13,
+  "interval": [
+   0.3349851695035678,
+   0.6996871404588704
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.99,
+  "failures": 13,
+  "interval": [
+   0.2869668087836932,
+   0.7446438524620818
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.9,
+  "failures": 14,
+  "interval": [
+   0.398911429575447,
+   0.709370149703827
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.95,
+  "failures": 14,
+  "interval": [
+   0.3706733186979878,
+   0.7333436111893266
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.99,
+  "failures": 14,
+  "interval": [
+   0.319739282504978,
+   0.775092701232347
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.9,
+  "failures": 15,
+  "interval": [
+   0.4368325519111109,
+   0.7436367468876788
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.95,
+  "failures": 15,
+  "interval": [
+   0.40739457358967,
+   0.7659669762225203
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.99,
+  "failures": 15,
+  "interval": [
+   0.3536915386628007,
+   0.8043617675660742
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.9,
+  "failures": 16,
+  "interval": [
+   0.4757088642066915,
+   0.7769481541116141
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.95,
+  "failures": 16,
+  "interval": [
+   0.44518497748164865,
+   0.7975211922554178
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.99,
+  "failures": 16,
+  "interval": [
+   0.38886094381475256,
+   0.8324136849056722
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.9,
+  "failures": 17,
+  "interval": [
+   0.5155946602895805,
+   0.8092500775482414
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.95,
+  "failures": 17,
+  "interval": [
+   0.48410269273102247,
+   0.8279480969309202
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.99,
+  "failures": 17,
+  "interval": [
+   0.4253073888804274,
+   0.8591885623315475
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.9,
+  "failures": 18,
+  "interval": [
+   0.5565708193094077,
+   0.84046163804793
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.95,
+  "failures": 18,
+  "interval": [
+   0.5242339480963842,
+   0.8571614614904344
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.99,
+  "failures": 18,
+  "interval": [
+   0.46311876707275823,
+   0.8845985066307666
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.9,
+  "failures": 19,
+  "interval": [
+   0.5987548452396153,
+   0.8704653316372383
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.95,
+  "failures": 19,
+  "interval": [
+   0.5657031664457093,
+   0.8850368630659855
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.99,
+  "failures": 19,
+  "interval": [
+   0.502420086896801,
+   0.9085185092982739
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.9,
+  "failures": 20,
+  "interval": [
+   0.642318514397684,
+   0.8990893819986856
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.95,
+  "failures": 20,
+  "interval": [
+   0.6086904963045967,
+   0.9113941531319742
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.99,
+  "failures": 20,
+  "interval": [
+   0.5433887449500434,
+   0.9307711737365814
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.9,
+  "failures": 21,
+  "interval": [
+   0.6875207491259488,
+   0.9260748667899364
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.95,
+  "failures": 21,
+  "interval": [
+   0.6534637839282114,
+   0.9359654854332355
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.99,
+  "failures": 21,
+  "interval": [
+   0.5862811750930672,
+   0.9511000660851074
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.9,
+  "failures": 22,
+  "interval": [
+   0.7347748856761853,
+   0.951008449759216
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.95,
+  "failures": 22,
+  "interval": [
+   0.7004420607907267,
+   0.9583318284955964
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.99,
+  "failures": 22,
+  "interval": [
+   0.6314826217634115,
+   0.9691199419063135
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.9,
+  "failures": 23,
+  "interval": [
+   0.784807584208625,
+   0.9731634707462923
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.95,
+  "failures": 23,
+  "interval": [
+   0.7503389104960468,
+   0.9777795987151524
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.99,
+  "failures": 23,
+  "interval": [
+   0.6796099763185404,
+   0.9842139098427345
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.9,
+  "failures": 24,
+  "interval": [
+   0.8391336429086744,
+   0.9910251315657588
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.95,
+  "failures": 24,
+  "interval": [
+   0.8045593626380625,
+   0.9929037664980127
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.99,
+  "failures": 24,
+  "interval": [
+   0.7317589785413952,
+   0.9952862301114294
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.9,
+  "failures": 25,
+  "interval": [
+   0.9023464939939492,
+   1.0
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.95,
+  "failures": 25,
+  "interval": [
+   0.8668077490609515,
+   0.9999999999999999
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.99,
+  "failures": 25,
+  "interval": [
+   0.7902665311443746,
+   1.0
+  ],
+  "total": 25
+ },
+ {
+  "confidence": 0.9,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.09425160190476774
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.95,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.1287289218592153
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.99,
+  "failures": 0,
+  "interval": [
+   1.3877787807814457e-17,
+   0.2033068062735518
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.9,
+  "failures": 1,
+  "interval": [
+   0.008627766906569842,
+   0.15529678869783115
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.95,
+  "failures": 1,
+  "interval": [
+   0.006821984993543487,
+   0.18892778903034757
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.99,
+  "failures": 1,
+  "interval": [
+   0.004531817245291586,
+   0.2600590808533716
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.9,
+  "failures": 2,
+  "interval": [
+   0.025790562101196596,
+   0.20780694720283766
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.95,
+  "failures": 2,
+  "interval": [
+   0.0213550884722762,
+   0.2414155377162906
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.99,
+  "failures": 2,
+  "interval": [
+   0.015172592651389066,
+   0.3107023972723856
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.9,
+  "failures": 3,
+  "interval": [
+   0.047067248903902445,
+   0.25620321409976504
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.95,
+  "failures": 3,
+  "interval": [
+   0.04003244623610615,
+   0.2897590321171364
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.99,
+  "failures": 3,
+  "interval": [
+   0.02967049109833622,
+   0.35748859065054983
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.9,
+  "failures": 4,
+  "interval": [
+   0.07099934755477619,
+   0.30194406914852456
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.95,
+  "failures": 4,
+  "interval": [
+   0.06150033723578355,
+   0.3353119932821348
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.99,
+  "failures": 4,
+  "interval": [
+   0.046968444804172976,
+   0.4014747287698245
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.9,
+  "failures": 5,
+  "interval": [
+   0.09688672209491972,
+   0.3457296483080143
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.95,
+  "failures": 5,
+  "interval": [
+   0.0850706114894241,
+   0.3787625711931699
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.99,
+  "failures": 5,
+  "interval": [
+   0.06647051820843602,
+   0.44325674719067293
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.9,
+  "failures": 6,
+  "interval": [
+   0.12433052735658365,
+   0.38795879674598355
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.95,
+  "failures": 6,
+  "interval": [
+   0.11033849405783291,
+   0.42051554078943687
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.99,
+  "failures": 6,
+  "interval": [
+   0.08780377084906926,
+   0.483207586375151
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.9,
+  "failures": 7,
+  "interval": [
+   0.15308022164809826,
+   0.4288820561541022
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.95,
+  "failures": 7,
+  "interval": [
+   0.13704448322018375,
+   0.4608304037917617
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.99,
+  "failures": 7,
+  "interval": [
+   0.11071911751183877,
+   0.5215763315374928
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.9,
+  "failures": 8,
+  "interval": [
+   0.18296877570209372,
+   0.4686664557997401
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.95,
+  "failures": 8,
+  "interval": [
+   0.16501315595463767,
+   0.4998825832219837
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.99,
+  "failures": 8,
+  "interval": [
+   0.13504329390002498,
+   0.5585362469744181
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.9,
+  "failures": 9,
+  "interval": [
+   0.21388096673111992,
+   0.5074272184703471
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.95,
+  "failures": 9,
+  "interval": [
+   0.1941223032294052,
+   0.5377942881118918
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.99,
+  "failures": 9,
+  "interval": [
+   0.1606530868276978,
+   0.5942105458718567
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.9,
+  "failures": 10,
+  "interval": [
+   0.24573630038970243,
+   0.5452448385113979
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.95,
+  "failures": 10,
+  "interval": [
+   0.22428594435712798,
+   0.5746514991488447
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.99,
+  "failures": 10,
+  "interval": [
+   0.18746050291821117,
+   0.6286872216064547
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.9,
+  "failures": 11,
+  "interval": [
+   0.2784792179440537,
+   0.5821748746566797
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.95,
+  "failures": 11,
+  "interval": [
+   0.2554444331365656,
+   0.6105138625340828
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.99,
+  "failures": 11,
+  "interval": [
+   0.21540383826017787,
+   0.6620279780895995
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.9,
+  "failures": 12,
+  "interval": [
+   0.3120733010545968,
+   0.6182537452457699
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.95,
+  "failures": 12,
+  "interval": [
+   0.2875585353039122,
+   0.6454206125314121
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.99,
+  "failures": 12,
+  "interval": [
+   0.24444220026239744,
+   0.6942737079124914
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.9,
+  "failures": 13,
+  "interval": [
+   0.34649788119966574,
+   0.6535021188003343
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.95,
+  "failures": 13,
+  "interval": [
+   0.3206059352575905,
+   0.6793940647424095
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.99,
+  "failures": 13,
+  "interval": [
+   0.2745522198636945,
+   0.7254477801363055
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.9,
+  "failures": 14,
+  "interval": [
+   0.38174625475423,
+   0.6879266989454031
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.95,
+  "failures": 14,
+  "interval": [
+   0.35457938746858797,
+   0.7124414646960878
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.99,
+  "failures": 14,
+  "interval": [
+   0.30572629208750884,
+   0.7555577997376028
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.9,
+  "failures": 15,
+  "interval": [
+   0.41782512534332017,
+   0.7215207820559463
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.95,
+  "failures": 15,
+  "interval": [
+   0.3894861374659171,
+   0.7445555668634343
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.99,
+  "failures": 15,
+  "interval": [
+   0.33797202191040066,
+   0.7845961617398222
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.9,
+  "failures": 16,
+  "interval": [
+   0.4547551614886022,
+   0.7542636996102977
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.95,
+  "failures": 16,
+  "interval": [
+   0.4253485008511553,
+   0.7757140556428721
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.99,
+  "failures": 16,
+  "interval": [
+   0.3713127783935454,
+   0.8125394970817889
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.9,
+  "failures": 17,
+  "interval": [
+   0.492572781529653,
+   0.7861190332688801
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.95,
+  "failures": 17,
+  "interval": [
+   0.46220571188810816,
+   0.8058776967705947
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.99,
+  "failures": 17,
+  "interval": [
+   0.4057894541281435,
+   0.8393469131723024
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.9,
+  "failures": 18,
+  "interval": [
+   0.5313335442002599,
+   0.8170312242979062
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.95,
+  "failures": 18,
+  "interval": [
+   0.5001174167780164,
+   0.8349868440453624
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.99,
+  "failures": 18,
+  "interval": [
+   0.44146375302558194,
+   0.8649567060999751
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.9,
+  "failures": 19,
+  "interval": [
+   0.5711179438458978,
+   0.8469197783519016
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.95,
+  "failures": 19,
+  "interval": [
+   0.5391695962082381,
+   0.8629555167798162
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.99,
+  "failures": 19,
+  "interval": [
+   0.47842366846250717,
+   0.8892808824881613
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.9,
+  "failures": 20,
+  "interval": [
+   0.6120412032540165,
+   0.8756694726434163
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.95,
+  "failures": 20,
+  "interval": [
+   0.5794844592105632,
+   0.8896615059421671
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.99,
+  "failures": 20,
+  "interval": [
+   0.5167924136248492,
+   0.9121962291509309
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.9,
+  "failures": 21,
+  "interval": [
+   0.6542703516919857,
+   0.9031132779050803
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.95,
+  "failures": 21,
+  "interval": [
+   0.6212374288068301,
+   0.9149293885105758
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.99,
+  "failures": 21,
+  "interval": [
+   0.5567432528093272,
+   0.933529481791564
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.9,
+  "failures": 22,
+  "interval": [
+   0.6980559308514754,
+   0.9290006524452238
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.95,
+  "failures": 22,
+  "interval": [
+   0.6646880067178652,
+   0.9384996627642165
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.99,
+  "failures": 22,
+  "interval": [
+   0.5985252712301757,
+   0.9530315551958272
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.9,
+  "failures": 23,
+  "interval": [
+   0.7437967859002349,
+   0.9529327510960975
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.95,
+  "failures": 23,
+  "interval": [
+   0.7102409678828635,
+   0.9599675537638938
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.99,
+  "failures": 23,
+  "interval": [
+   0.6425114093494503,
+   0.9703295089016638
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.9,
+  "failures": 24,
+  "interval": [
+   0.7921930527971625,
+   0.9742094378988034
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.95,
+  "failures": 24,
+  "interval": [
+   0.7585844622837095,
+   0.9786449115277238
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.99,
+  "failures": 24,
+  "interval": [
+   0.6892976027276145,
+   0.984827407348611
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.9,
+  "failures": 25,
+  "interval": [
+   0.8447032113021689,
+   0.99137223309343
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.95,
+  "failures": 25,
+  "interval": [
+   0.8110722109696524,
+   0.9931780150064564
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.99,
+  "failures": 25,
+  "interval": [
+   0.7399409191466286,
+   0.9954681827547085
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.9,
+  "failures": 26,
+  "interval": [
+   0.9057483980952323,
+   1.0
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.95,
+  "failures": 26,
+  "interval": [
+   0.8712710781407846,
+   1.0
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.99,
+  "failures": 26,
+  "interval": [
+   0.7966931937264483,
+   1.0
+  ],
+  "total": 26
+ },
+ {
+  "confidence": 0.9,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.09107873950450843
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.95,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.12455502974186705
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.99,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.19726228624171738
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.9,
+  "failures": 1,
+  "interval": [
+   0.00830651465021065,
+   0.15009972563174157
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.95,
+  "failures": 1,
+  "interval": [
+   0.006568145980785103,
+   0.18283465933575843
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.99,
+  "failures": 1,
+  "interval": [
+   0.0043633895382679255,
+   0.25236094957443334
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.9,
+  "failures": 2,
+  "interval": [
+   0.024823084926414427,
+   0.2009106561329816
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.95,
+  "failures": 2,
+  "interval": [
+   0.020554654060988622,
+   0.23369592683023144
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.99,
+  "failures": 2,
+  "interval": [
+   0.014605000972344934,
+   0.3015813910113402
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.9,
+  "failures": 3,
+  "interval": [
+   0.04528847190347793,
+   0.24777276993336192
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.95,
+  "failures": 3,
+  "interval": [
+   0.038520348283098374,
+   0.2805780081827982
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.99,
+  "failures": 3,
+  "interval": [
+   0.02855213954628205,
+   0.347096305308387
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.9,
+  "failures": 4,
+  "interval": [
+   0.06829655036529554,
+   0.29209219224898814
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.95,
+  "failures": 4,
+  "interval": [
+   0.05915927776244326,
+   0.3247868542781298
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.99,
+  "failures": 4,
+  "interval": [
+   0.04518384673382109,
+   0.3899266509918319
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.9,
+  "failures": 5,
+  "interval": [
+   0.09317192958398089,
+   0.3345443138077466
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.95,
+  "failures": 5,
+  "interval": [
+   0.08180707142976529,
+   0.3669868361854843
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.99,
+  "failures": 5,
+  "interval": [
+   0.06392386429239641,
+   0.43064868630424047
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.9,
+  "failures": 6,
+  "interval": [
+   0.11952938542242991,
+   0.3755143587467414
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.95,
+  "failures": 6,
+  "interval": [
+   0.10607239452360037,
+   0.4075692886663257
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.99,
+  "failures": 6,
+  "interval": [
+   0.08441092364828331,
+   0.4696236798193375
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.9,
+  "failures": 7,
+  "interval": [
+   0.14712637677193507,
+   0.41524486817468
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.95,
+  "failures": 7,
+  "interval": [
+   0.1317037456190719,
+   0.44678571314553067
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.99,
+  "failures": 7,
+  "interval": [
+   0.1064030522083246,
+   0.50709360413028
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.9,
+  "failures": 8,
+  "interval": [
+   0.17580056447215933,
+   0.4538981812518996
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.95,
+  "failures": 8,
+  "interval": [
+   0.1585304046977976,
+   0.4848068296414814
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.99,
+  "failures": 8,
+  "interval": [
+   0.1297311697714793,
+   0.5432275394381092
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.9,
+  "failures": 9,
+  "interval": [
+   0.20543920560037138,
+   0.4915870409011313
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.95,
+  "failures": 9,
+  "interval": [
+   0.18643261498715644,
+   0.5217523949267991
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.99,
+  "failures": 9,
+  "interval": [
+   0.15427415507786188,
+   0.5781466070027105
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.9,
+  "failures": 10,
+  "interval": [
+   0.23596262758398243,
+   0.5283911196949641
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.95,
+  "failures": 10,
+  "interval": [
+   0.21532512960965597,
+   0.5577076558789761
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.99,
+  "failures": 10,
+  "interval": [
+   0.17994445048365768,
+   0.6119383644678986
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.9,
+  "failures": 11,
+  "interval": [
+   0.2673146982512906,
+   0.5643665498050997
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.95,
+  "failures": 11,
+  "interval": [
+   0.24514757074395552,
+   0.592732990319353
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.99,
+  "failures": 11,
+  "interval": [
+   0.20667933676925726,
+   0.644665531053283
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.9,
+  "failures": 12,
+  "interval": [
+   0.29945711337306957,
+   0.5995516354607645
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.95,
+  "failures": 12,
+  "interval": [
+   0.27585858177023004,
+   0.6268697548677552
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.99,
+  "failures": 12,
+  "interval": [
+   0.2344355048120711,
+   0.676371415881453
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.9,
+  "failures": 13,
+  "interval": [
+   0.33236595139226444,
+   0.6339702982190135
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.95,
+  "failures": 13,
+  "interval": [
+   0.3074322697621846,
+   0.6601438424504771
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.99,
+  "failures": 13,
+  "interval": [
+   0.26318569142204895,
+   0.7070832821424592
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.9,
+  "failures": 14,
+  "interval": [
+   0.36602970178098637,
+   0.6676340486077355
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.95,
+  "failures": 14,
+  "interval": [
+   0.3398561575495229,
+   0.6925677302378153
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.99,
+  "failures": 14,
+  "interval": [
+   0.2929167178575408,
+   0.7368143085779512
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.9,
+  "failures": 15,
+  "interval": [
+   0.4004483645392354,
+   0.7005428866269303
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.95,
+  "failures": 15,
+  "interval": [
+   0.3731302451322448,
+   0.72414141822977
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.99,
+  "failures": 15,
+  "interval": [
+   0.323628584118547,
+   0.7655644951879289
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.9,
+  "failures": 16,
+  "interval": [
+   0.4356334501949003,
+   0.7326853017487093
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.95,
+  "failures": 16,
+  "interval": [
+   0.4072670096806468,
+   0.7548524292560443
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.99,
+  "failures": 16,
+  "interval": [
+   0.35533446894671694,
+   0.7933206632307427
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.9,
+  "failures": 17,
+  "interval": [
+   0.4716088803050359,
+   0.7640373724160175
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.95,
+  "failures": 17,
+  "interval": [
+   0.4422923441210239,
+   0.784674870390344
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.99,
+  "failures": 17,
+  "interval": [
+   0.3880616355321014,
+   0.8200555495163424
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.9,
+  "failures": 18,
+  "interval": [
+   0.5084129590988686,
+   0.7945607943996285
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.95,
+  "failures": 18,
+  "interval": [
+   0.47824760507320074,
+   0.8135673850128435
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.99,
+  "failures": 18,
+  "interval": [
+   0.4218533929972894,
+   0.8457258449221381
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.9,
+  "failures": 19,
+  "interval": [
+   0.5461018187481004,
+   0.8241994355278406
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.95,
+  "failures": 19,
+  "interval": [
+   0.5151931703585185,
+   0.8414695953022023
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.99,
+  "failures": 19,
+  "interval": [
+   0.45677246056189075,
+   0.8702688302285206
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.9,
+  "failures": 20,
+  "interval": [
+   0.5847551318253198,
+   0.8528736232280648
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.95,
+  "failures": 20,
+  "interval": [
+   0.5532142868544692,
+   0.8682962543809281
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.99,
+  "failures": 20,
+  "interval": [
+   0.49290639586971996,
+   0.8935969477916754
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.9,
+  "failures": 21,
+  "interval": [
+   0.6244856412532587,
+   0.88047061457757
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.95,
+  "failures": 21,
+  "interval": [
+   0.5924307113336742,
+   0.8939276054763996
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.99,
+  "failures": 21,
+  "interval": [
+   0.5303763201806626,
+   0.9155890763517167
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.9,
+  "failures": 22,
+  "interval": [
+   0.6654556861922534,
+   0.906828070416019
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.95,
+  "failures": 22,
+  "interval": [
+   0.6330131638145156,
+   0.9181929285702346
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.99,
+  "failures": 22,
+  "interval": [
+   0.5693513136957595,
+   0.9360761357076035
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.9,
+  "failures": 23,
+  "interval": [
+   0.7079078077510118,
+   0.9317034496347044
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.95,
+  "failures": 23,
+  "interval": [
+   0.6752131457218702,
+   0.9408407222375568
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.99,
+  "failures": 23,
+  "interval": [
+   0.6100733490081681,
+   0.9548161532661789
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.9,
+  "failures": 24,
+  "interval": [
+   0.7522272300666379,
+   0.9547115280965219
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.95,
+  "failures": 24,
+  "interval": [
+   0.7194219918172017,
+   0.9614796517169016
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.99,
+  "failures": 24,
+  "interval": [
+   0.652903694691613,
+   0.9714478604537181
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.9,
+  "failures": 25,
+  "interval": [
+   0.7990893438670184,
+   0.9751769150735856
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.95,
+  "failures": 25,
+  "interval": [
+   0.7663040731697686,
+   0.9794453459390113
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.99,
+  "failures": 25,
+  "interval": [
+   0.6984186089886598,
+   0.985394999027655
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.9,
+  "failures": 26,
+  "interval": [
+   0.8499002743682583,
+   0.9916934853497893
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.95,
+  "failures": 26,
+  "interval": [
+   0.8171653406642414,
+   0.9934318540192149
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.99,
+  "failures": 26,
+  "interval": [
+   0.7476390504255666,
+   0.995636610461732
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.9,
+  "failures": 27,
+  "interval": [
+   0.9089212604954914,
+   0.9999999999999999
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.95,
+  "failures": 27,
+  "interval": [
+   0.8754449702581328,
+   0.9999999999999998
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.99,
+  "failures": 27,
+  "interval": [
+   0.8027377137582827,
+   1.0
+  ],
+  "total": 27
+ },
+ {
+  "confidence": 0.9,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.08811254092083347
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.95,
+  "failures": 0,
+  "interval": [
+   1.3877787807814457e-17,
+   0.12064330476584563
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.99,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.19156680839710036
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.9,
+  "failures": 1,
+  "interval": [
+   0.008008327686396158,
+   0.14523903174009206
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.95,
+  "failures": 1,
+  "interval": [
+   0.0063325198490377516,
+   0.1771219774335332
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.99,
+  "failures": 1,
+  "interval": [
+   0.004207032782357664,
+   0.24510500358637843
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.9,
+  "failures": 2,
+  "interval": [
+   0.02392558085477045,
+   0.19445659707737253
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.95,
+  "failures": 2,
+  "interval": [
+   0.019812064115305755,
+   0.22645362568399052
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.99,
+  "failures": 2,
+  "interval": [
+   0.014078347999743557,
+   0.29297891634062817
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.9,
+  "failures": 3,
+  "interval": [
+   0.0436393054683895,
+   0.23987769096940825
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.95,
+  "failures": 3,
+  "interval": [
+   0.03711836682929999,
+   0.27195851548672156
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.99,
+  "failures": 3,
+  "interval": [
+   0.02751505719006317,
+   0.33728743512194426
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.9,
+  "failures": 4,
+  "interval": [
+   0.06579216216010404,
+   0.28285965278334846
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.95,
+  "failures": 4,
+  "interval": [
+   0.05699005319749392,
+   0.31489802163525293
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.99,
+  "failures": 4,
+  "interval": [
+   0.043529985690616974,
+   0.37901773459302623
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.9,
+  "failures": 5,
+  "interval": [
+   0.08973188736511072,
+   0.32405474608399654
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.95,
+  "failures": 5,
+  "interval": [
+   0.07878501945604277,
+   0.35591424789342946
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.99,
+  "failures": 5,
+  "interval": [
+   0.06156537376776794,
+   0.4187275744875109
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.9,
+  "failures": 6,
+  "interval": [
+   0.11508606633744234,
+   0.3638353856173196
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.95,
+  "failures": 6,
+  "interval": [
+   0.1021246033289788,
+   0.3953858565372187
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.99,
+  "failures": 6,
+  "interval": [
+   0.08127101887727048,
+   0.456767157349644
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.9,
+  "failures": 7,
+  "interval": [
+   0.14161977597215847,
+   0.40243649448825836
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.95,
+  "failures": 7,
+  "interval": [
+   0.12676494919293316,
+   0.4335567031899896
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.99,
+  "failures": 7,
+  "interval": [
+   0.10241180107509809,
+   0.4933716031234521
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.9,
+  "failures": 8,
+  "interval": [
+   0.16917526113882672,
+   0.4400158278272448
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.95,
+  "failures": 8,
+  "interval": [
+   0.1525399605666909,
+   0.47059288433295715
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.99,
+  "failures": 8,
+  "interval": [
+   0.12482280966984258,
+   0.5287058225003433
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.9,
+  "failures": 9,
+  "interval": [
+   0.1976423642499443,
+   0.4766835432217821
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.95,
+  "failures": 9,
+  "interval": [
+   0.1793324692249496,
+   0.5066115681914238
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.99,
+  "failures": 9,
+  "interval": [
+   0.1483852028683814,
+   0.5628886572734403
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.9,
+  "failures": 10,
+  "interval": [
+   0.22694252942856566,
+   0.5125181965488155
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.95,
+  "failures": 10,
+  "interval": [
+   0.2070582950773768,
+   0.5416969348557219
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.99,
+  "failures": 10,
+  "interval": [
+   0.17301223686362205,
+   0.5960068512498353
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.9,
+  "failures": 11,
+  "interval": [
+   0.25701954019035084,
+   0.5475760042926849
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.95,
+  "failures": 11,
+  "interval": [
+   0.2356568654157959,
+   0.5759095570340281
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.99,
+  "failures": 11,
+  "interval": [
+   0.19864075640380457,
+   0.6281235596812884
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.9,
+  "failures": 12,
+  "interval": [
+   0.287833916874011,
+   0.5818964461146796
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.95,
+  "failures": 12,
+  "interval": [
+   0.26508547124123694,
+   0.6092921437253123
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.99,
+  "failures": 12,
+  "interval": [
+   0.22522584697011283,
+   0.6592836970866158
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.9,
+  "failures": 13,
+  "interval": [
+   0.31935946821435124,
+   0.6155057132799943
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.95,
+  "failures": 13,
+  "interval": [
+   0.2953156998279538,
+   0.6418731076553209
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.99,
+  "failures": 13,
+  "interval": [
+   0.2527374477101446,
+   0.6895173243182198
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.9,
+  "failures": 14,
+  "interval": [
+   0.35158121672036124,
+   0.6484187832796388
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.95,
+  "failures": 14,
+  "interval": [
+   0.32633127457293465,
+   0.6736687254270654
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.99,
+  "failures": 14,
+  "interval": [
+   0.281158271576751,
+   0.718841728423249
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.9,
+  "failures": 15,
+  "interval": [
+   0.3844942867200059,
+   0.680640531785649
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.95,
+  "failures": 15,
+  "interval": [
+   0.358126892344679,
+   0.7046843001720462
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.99,
+  "failures": 15,
+  "interval": [
+   0.31048267568178023,
+   0.7472625522898555
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.9,
+  "failures": 16,
+  "interval": [
+   0.41810355388532044,
+   0.7121660831259891
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.95,
+  "failures": 16,
+  "interval": [
+   0.3907078562746876,
+   0.734914528758763
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.99,
+  "failures": 16,
+  "interval": [
+   0.3407163029133841,
+   0.7747741530298871
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.9,
+  "failures": 17,
+  "interval": [
+   0.4524239957073152,
+   0.7429804598096493
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.95,
+  "failures": 17,
+  "interval": [
+   0.42409044296597176,
+   0.764343134584204
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.99,
+  "failures": 17,
+  "interval": [
+   0.3718764403187116,
+   0.8013592435961954
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.9,
+  "failures": 18,
+  "interval": [
+   0.48748180345118475,
+   0.7730574705714346
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.95,
+  "failures": 18,
+  "interval": [
+   0.4583030651442781,
+   0.7929417049226233
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.99,
+  "failures": 18,
+  "interval": [
+   0.40399314875016484,
+   0.826987763136378
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.9,
+  "failures": 19,
+  "interval": [
+   0.5233164567782181,
+   0.8023576357500558
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.95,
+  "failures": 19,
+  "interval": [
+   0.49338843180857617,
+   0.8206675307750504
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.99,
+  "failures": 19,
+  "interval": [
+   0.4371113427265597,
+   0.8516147971316187
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.9,
+  "failures": 20,
+  "interval": [
+   0.5599841721727553,
+   0.8308247388611735
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.95,
+  "failures": 20,
+  "interval": [
+   0.5294071156670428,
+   0.8474600394333092
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.99,
+  "failures": 20,
+  "interval": [
+   0.47129417749965674,
+   0.8751771903301574
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.9,
+  "failures": 21,
+  "interval": [
+   0.5975635055117418,
+   0.8583802240278416
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.95,
+  "failures": 21,
+  "interval": [
+   0.5664432968100104,
+   0.8732350508070668
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.99,
+  "failures": 21,
+  "interval": [
+   0.5066283968765479,
+   0.8975881989249019
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.9,
+  "failures": 22,
+  "interval": [
+   0.6361646143826805,
+   0.8849139336625578
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.95,
+  "failures": 22,
+  "interval": [
+   0.6046141434627812,
+   0.8978753966710211
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.99,
+  "failures": 22,
+  "interval": [
+   0.543232842650356,
+   0.9187289811227296
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.9,
+  "failures": 23,
+  "interval": [
+   0.6759452539160035,
+   0.9102681126348894
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.95,
+  "failures": 23,
+  "interval": [
+   0.6440857521065705,
+   0.9212149805439572
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.99,
+  "failures": 23,
+  "interval": [
+   0.581272425512489,
+   0.9384346262322321
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.9,
+  "failures": 24,
+  "interval": [
+   0.7171403472166517,
+   0.934207837839896
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.95,
+  "failures": 24,
+  "interval": [
+   0.685101978364747,
+   0.9430099468025059
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.99,
+  "failures": 24,
+  "interval": [
+   0.6209822654069738,
+   0.956470014309383
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.9,
+  "failures": 25,
+  "interval": [
+   0.760122309030592,
+   0.9563606945316108
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.95,
+  "failures": 25,
+  "interval": [
+   0.7280414845132785,
+   0.9628816331707
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.99,
+  "failures": 25,
+  "interval": [
+   0.6627125648780559,
+   0.9724849428099369
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.9,
+  "failures": 26,
+  "interval": [
+   0.8055434029226275,
+   0.9760744191452296
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.95,
+  "failures": 26,
+  "interval": [
+   0.7735463743160095,
+   0.9801879358846942
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.99,
+  "failures": 26,
+  "interval": [
+   0.707021083659372,
+   0.9859216520002565
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.9,
+  "failures": 27,
+  "interval": [
+   0.8547609682599081,
+   0.9919916723136041
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.95,
+  "failures": 27,
+  "interval": [
+   0.8228780225664668,
+   0.9936674801509623
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.99,
+  "failures": 27,
+  "interval": [
+   0.7548949964136216,
+   0.9957929672176424
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.9,
+  "failures": 28,
+  "interval": [
+   0.9118874590791666,
+   1.0
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.95,
+  "failures": 28,
+  "interval": [
+   0.8793566952341543,
+   0.9999999999999998
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.99,
+  "failures": 28,
+  "interval": [
+   0.8084331916028998,
+   1.0
+  ],
+  "total": 28
+ },
+ {
+  "confidence": 0.9,
+  "failures": 0,
+  "interval": [
+   6.938893903907228e-18,
+   0.08533345148341673
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.95,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.11696979849974075
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.99,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.18619098787650395
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.9,
+  "failures": 1,
+  "interval": [
+   0.007730807972738021,
+   0.14068309513251204
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.95,
+  "failures": 1,
+  "interval": [
+   0.006113214292762653,
+   0.17175521879320288
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.99,
+  "failures": 1,
+  "interval": [
+   0.0040614941968838,
+   0.23825425313641296
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.9,
+  "failures": 2,
+  "interval": [
+   0.023090722404253708,
+   0.1884036323228297
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.95,
+  "failures": 2,
+  "interval": [
+   0.019121266169433354,
+   0.21964580150275695
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.99,
+  "failures": 2,
+  "interval": [
+   0.013588358336044493,
+   0.2848521484540451
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.9,
+  "failures": 3,
+  "interval": [
+   0.04210607554625541,
+   0.23246873080266134
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.95,
+  "failures": 3,
+  "interval": [
+   0.03581489135067707,
+   0.26385081090773804
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.99,
+  "failures": 3,
+  "interval": [
+   0.026550693546214227,
+   0.32801457270066825
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.9,
+  "failures": 4,
+  "interval": [
+   0.06346509098848883,
+   0.2741901669822612
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.95,
+  "failures": 4,
+  "interval": [
+   0.05497439964111964,
+   0.30558993720352023
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.99,
+  "failures": 4,
+  "interval": [
+   0.04199299407282617,
+   0.3686970316308491
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.9,
+  "failures": 5,
+  "interval": [
+   0.08653715859060773,
+   0.31419855100197563
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.95,
+  "failures": 5,
+  "interval": [
+   0.07597857252891227,
+   0.34548439890195237
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.99,
+  "failures": 5,
+  "interval": [
+   0.059374912138528024,
+   0.4074398730219401
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.9,
+  "failures": 6,
+  "interval": [
+   0.11096191867701893,
+   0.3528542425373977
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.95,
+  "failures": 6,
+  "interval": [
+   0.09846070197841039,
+   0.38390090403867905
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.99,
+  "failures": 6,
+  "interval": [
+   0.07835673553282999,
+   0.44458280908443093
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.9,
+  "failures": 7,
+  "interval": [
+   0.1365116904475394,
+   0.3903849223887106
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.95,
+  "failures": 7,
+  "interval": [
+   0.12218422442520088,
+   0.42107601617811335
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.99,
+  "failures": 7,
+  "interval": [
+   0.0987099258555176,
+   0.4803543782185361
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.9,
+  "failures": 8,
+  "interval": [
+   0.16303316642707166,
+   0.42694389803101174
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.95,
+  "failures": 8,
+  "interval": [
+   0.14698755102087954,
+   0.45717132416865935
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.99,
+  "failures": 8,
+  "interval": [
+   0.12027368250836412,
+   0.5149153810224825
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.9,
+  "failures": 9,
+  "interval": [
+   0.190418815878311,
+   0.4626387002016056
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.95,
+  "failures": 9,
+  "interval": [
+   0.17275616744483216,
+   0.4923013423309317
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.99,
+  "failures": 9,
+  "interval": [
+   0.14293155324469572,
+   0.5483822697429436
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.9,
+  "failures": 10,
+  "interval": [
+   0.2185913947979749,
+   0.4975465729037752
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.95,
+  "failures": 10,
+  "interval": [
+   0.19940718526674994,
+   0.5265489590952386
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.99,
+  "failures": 10,
+  "interval": [
+   0.16659787276919188,
+   0.5808407096752404
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.9,
+  "failures": 11,
+  "interval": [
+   0.24749494914505166,
+   0.5317234701785317
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.95,
+  "failures": 11,
+  "interval": [
+   0.2268802210080984,
+   0.5599745579401147
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.99,
+  "failures": 11,
+  "interval": [
+   0.19120947224955298,
+   0.612353869651672
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.9,
+  "failures": 12,
+  "interval": [
+   0.2770893371183149,
+   0.5652095338271017
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.95,
+  "failures": 12,
+  "interval": [
+   0.255131773413224,
+   0.5926216401212141
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.99,
+  "failures": 12,
+  "interval": [
+   0.21672043038165012,
+   0.6429676709763678
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.9,
+  "failures": 13,
+  "interval": [
+   0.3073468096018771,
+   0.598032512965373
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.95,
+  "failures": 13,
+  "interval": [
+   0.28413168023037194,
+   0.6245203678902909
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.99,
+  "failures": 13,
+  "interval": [
+   0.2430986978404523,
+   0.6727141629743585
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.9,
+  "failures": 14,
+  "interval": [
+   0.33824988560962893,
+   0.6302098885794543
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.95,
+  "failures": 14,
+  "interval": [
+   0.3138609015268349,
+   0.6556897811800528
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.99,
+  "failures": 14,
+  "interval": [
+   0.27032395350456406,
+   0.7016136667670395
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.9,
+  "failures": 15,
+  "interval": [
+   0.3697901114205457,
+   0.661750114390371
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.95,
+  "failures": 15,
+  "interval": [
+   0.34431021881994717,
+   0.6861390984731652
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.99,
+  "failures": 15,
+  "interval": [
+   0.2983863332329606,
+   0.7296760464954359
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.9,
+  "failures": 16,
+  "interval": [
+   0.40196748703462715,
+   0.6926531903981229
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.95,
+  "failures": 16,
+  "interval": [
+   0.37547963210970914,
+   0.7158683197696281
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.99,
+  "failures": 16,
+  "interval": [
+   0.3272858370256415,
+   0.7569013021595477
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.9,
+  "failures": 17,
+  "interval": [
+   0.4347904661728982,
+   0.7229106628816849
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.95,
+  "failures": 17,
+  "interval": [
+   0.4073783598787858,
+   0.744868226586776
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.99,
+  "failures": 17,
+  "interval": [
+   0.3570323290236322,
+   0.7832795696183499
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.9,
+  "failures": 18,
+  "interval": [
+   0.4682765298214683,
+   0.7525050508549483
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.95,
+  "failures": 18,
+  "interval": [
+   0.4400254420598852,
+   0.7731197789919015
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.99,
+  "failures": 18,
+  "interval": [
+   0.3876461303483279,
+   0.808790527750447
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.9,
+  "failures": 19,
+  "interval": [
+   0.5024534270962249,
+   0.781408605202025
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.95,
+  "failures": 19,
+  "interval": [
+   0.47345104090476137,
+   0.80059281473325
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.99,
+  "failures": 19,
+  "interval": [
+   0.4191592903247596,
+   0.8334021272308081
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.9,
+  "failures": 20,
+  "interval": [
+   0.5373612997983944,
+   0.809581184121689
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.95,
+  "failures": 20,
+  "interval": [
+   0.5076986576690685,
+   0.8272438325551679
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.99,
+  "failures": 20,
+  "interval": [
+   0.45161773025705637,
+   0.8570684467553042
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.9,
+  "failures": 21,
+  "interval": [
+   0.5730561019689884,
+   0.8369668335729283
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.95,
+  "failures": 21,
+  "interval": [
+   0.5428286758313405,
+   0.8530124489791204
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.99,
+  "failures": 21,
+  "interval": [
+   0.48508461897751753,
+   0.8797263174916359
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.9,
+  "failures": 22,
+  "interval": [
+   0.6096150776112893,
+   0.8634883095524605
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.95,
+  "failures": 22,
+  "interval": [
+   0.5789239838218867,
+   0.8778157755747991
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.99,
+  "failures": 22,
+  "interval": [
+   0.5196456217814638,
+   0.9012900741444823
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.9,
+  "failures": 23,
+  "interval": [
+   0.6471457574626023,
+   0.889038081322981
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.95,
+  "failures": 23,
+  "interval": [
+   0.6160990959613211,
+   0.9015392980215897
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.99,
+  "failures": 23,
+  "interval": [
+   0.5554171909155691,
+   0.92164326446717
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.9,
+  "failures": 24,
+  "interval": [
+   0.6858014489980243,
+   0.9134628414093923
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.95,
+  "failures": 24,
+  "interval": [
+   0.6545156010980476,
+   0.9240214274710877
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.99,
+  "failures": 24,
+  "interval": [
+   0.5925601269780598,
+   0.9406250878614719
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.9,
+  "failures": 25,
+  "interval": [
+   0.7258098330177387,
+   0.9365349090115112
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.95,
+  "failures": 25,
+  "interval": [
+   0.6944100627964798,
+   0.9450256003588804
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.99,
+  "failures": 25,
+  "interval": [
+   0.6313029683691508,
+   0.9580070059271738
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.9,
+  "failures": 26,
+  "interval": [
+   0.7675312691973386,
+   0.9578939244537445
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.95,
+  "failures": 26,
+  "interval": [
+   0.736149189092262,
+   0.9641851086493229
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.99,
+  "failures": 26,
+  "interval": [
+   0.6719854272993318,
+   0.9734493064537857
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.9,
+  "failures": 27,
+  "interval": [
+   0.8115963676771702,
+   0.9769092775957462
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.95,
+  "failures": 27,
+  "interval": [
+   0.7803541984972431,
+   0.9808787338305667
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.99,
+  "failures": 27,
+  "interval": [
+   0.7151478515459547,
+   0.9864116416639553
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.9,
+  "failures": 28,
+  "interval": [
+   0.8593169048674879,
+   0.9922691920272618
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.95,
+  "failures": 28,
+  "interval": [
+   0.8282447812067973,
+   0.9938867857072374
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.99,
+  "failures": 28,
+  "interval": [
+   0.761745746863587,
+   0.9959385058031162
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.9,
+  "failures": 29,
+  "interval": [
+   0.9146665485165832,
+   1.0
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.95,
+  "failures": 29,
+  "interval": [
+   0.8830302015002593,
+   1.0
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.99,
+  "failures": 29,
+  "interval": [
+   0.813809012123496,
+   1.0
+  ],
+  "total": 29
+ },
+ {
+  "confidence": 0.9,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.08272430812509926
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.95,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.11351339317396876
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.99,
+  "failures": 0,
+  "interval": [
+   0.0,
+   0.1811086482181108
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.9,
+  "failures": 1,
+  "interval": [
+   0.007471878764942305,
+   0.136404142151817
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.95,
+  "failures": 1,
+  "interval": [
+   0.005908590381612455,
+   0.16670390991409173
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.99,
+  "failures": 1,
+  "interval": [
+   0.003925688565395352,
+   0.2317757164381747
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.9,
+  "failures": 2,
+  "interval": [
+   0.022312170833331826,
+   0.1827155628750875
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.95,
+  "failures": 2,
+  "interval": [
+   0.018477023791270378,
+   0.2132345836261692
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.99,
+  "failures": 2,
+  "interval": [
+   0.013131331935656854,
+   0.2771628298533725
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.9,
+  "failures": 3,
+  "interval": [
+   0.04067696700923086,
+   0.22550247949084856
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.95,
+  "failures": 3,
+  "interval": [
+   0.03459988874733419,
+   0.25621082579184085
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.99,
+  "failures": 3,
+  "interval": [
+   0.025651657291585916,
+   0.31923526128290275
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.9,
+  "failures": 4,
+  "interval": [
+   0.061297134557995195,
+   0.26603402473374427
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.95,
+  "failures": 4,
+  "interval": [
+   0.053096554840547455,
+   0.296813266820363
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.99,
+  "failures": 4,
+  "interval": [
+   0.04056089975067417,
+   0.3589187756092737
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.9,
+  "failures": 5,
+  "interval": [
+   0.08356237232284014,
+   0.30492049976055935
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.95,
+  "failures": 5,
+  "interval": [
+   0.0733654237184855,
+   0.3356435050641603
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.99,
+  "failures": 5,
+  "interval": [
+   0.05733512174897806,
+   0.3967373103964291
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.9,
+  "failures": 6,
+  "interval": [
+   0.10712367619626649,
+   0.342510908678793
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.95,
+  "failures": 6,
+  "interval": [
+   0.0950510717728987,
+   0.3730569641314825
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.99,
+  "failures": 6,
+  "interval": [
+   0.07564455755125435,
+   0.4330206313796121
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.9,
+  "failures": 7,
+  "interval": [
+   0.13176024453803759,
+   0.379026053128682
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.95,
+  "failures": 7,
+  "interval": [
+   0.11792388144489496,
+   0.40928326158122164
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.99,
+  "failures": 7,
+  "interval": [
+   0.09526697661156017,
+   0.46799096910476556
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.9,
+  "failures": 8,
+  "interval": [
+   0.15732306356240028,
+   0.4146149468959793
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.95,
+  "failures": 8,
+  "interval": [
+   0.14182663319596317,
+   0.4444796169518888
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.99,
+  "failures": 8,
+  "interval": [
+   0.11604559922648372,
+   0.5018051032753013
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.9,
+  "failures": 9,
+  "interval": [
+   0.18370722707644055,
+   0.4493824961735991
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.95,
+  "failures": 9,
+  "interval": [
+   0.16664748268243793,
+   0.47875787458714947
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.99,
+  "failures": 9,
+  "interval": [
+   0.13786641757918833,
+   0.534577041708056
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.9,
+  "failures": 10,
+  "interval": [
+   0.21083692749579525,
+   0.4834045085459044
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.95,
+  "failures": 10,
+  "interval": [
+   0.19230498083676134,
+   0.5121994835545616
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.99,
+  "failures": 10,
+  "interval": [
+   0.16064502728248914,
+   0.5663911887902144
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.9,
+  "failures": 11,
+  "interval": [
+   0.23865671851348857,
+   0.516736430319871
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.95,
+  "failures": 11,
+  "interval": [
+   0.21873920806100708,
+   0.5448643634520511
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.99,
+  "failures": 11,
+  "interval": [
+   0.1843185543816184,
+   0.5973104184765444
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.9,
+  "failures": 12,
+  "interval": [
+   0.26712616957413504,
+   0.5494186920508849
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.95,
+  "failures": 12,
+  "interval": [
+   0.24590628116801852,
+   0.5767963974667752
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.99,
+  "failures": 12,
+  "interval": [
+   0.2088405157588335,
+   0.6273812138847887
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.9,
+  "failures": 13,
+  "interval": [
+   0.29621649497445135,
+   0.5814800794422286
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.95,
+  "failures": 13,
+  "interval": [
+   0.2737748557646652,
+   0.6080269299918639
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.99,
+  "failures": 13,
+  "interval": [
+   0.23417747725118654,
+   0.6566370091778949
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.9,
+  "failures": 14,
+  "interval": [
+   0.3259084134126021,
+   0.6129398737957379
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.95,
+  "failures": 14,
+  "interval": [
+   0.30232388907699753,
+   0.638577003801267
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.99,
+  "failures": 14,
+  "interval": [
+   0.26030688187680956,
+   0.6851003613377311
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.9,
+  "failures": 15,
+  "interval": [
+   0.35619083119885986,
+   0.6438091688011401
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.95,
+  "failures": 15,
+  "interval": [
+   0.33154125640533766,
+   0.6684587435946623
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.99,
+  "failures": 15,
+  "interval": [
+   0.2872156912398668,
+   0.7127843087601332
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.9,
+  "failures": 16,
+  "interval": [
+   0.3870601262042622,
+   0.6740915865873979
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.95,
+  "failures": 16,
+  "interval": [
+   0.36142299619873297,
+   0.6976761109230025
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.99,
+  "failures": 16,
+  "interval": [
+   0.3148996386622688,
+   0.7396931181231904
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.9,
+  "failures": 17,
+  "interval": [
+   0.41851992055777143,
+   0.7037835050255485
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.95,
+  "failures": 17,
+  "interval": [
+   0.3919730700081361,
+   0.7262251442353347
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.99,
+  "failures": 17,
+  "interval": [
+   0.3433629908221051,
+   0.7658225227488135
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.9,
+  "failures": 18,
+  "interval": [
+   0.4505813079491151,
+   0.732873830425865
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.95,
+  "failures": 18,
+  "interval": [
+   0.42320360253322475,
+   0.7540937188319815
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.99,
+  "failures": 18,
+  "interval": [
+   0.37261878611521126,
+   0.7911594842411664
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.9,
+  "failures": 19,
+  "interval": [
+   0.48326356968012885,
+   0.7613432814865113
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.95,
+  "failures": 19,
+  "interval": [
+   0.4551356365479487,
+   0.7812607919389929
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.99,
+  "failures": 19,
+  "interval": [
+   0.4026895815234556,
+   0.8156814456183815
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.9,
+  "failures": 20,
+  "interval": [
+   0.5165954914540956,
+   0.7891630725042047
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.95,
+  "failures": 20,
+  "interval": [
+   0.4878005164454384,
+   0.8076950191632386
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.99,
+  "failures": 20,
+  "interval": [
+   0.4336088112097855,
+   0.8393549727175107
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.9,
+  "failures": 21,
+  "interval": [
+   0.5506175038264007,
+   0.8162927729235594
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.95,
+  "failures": 21,
+  "interval": [
+   0.5212421254128504,
+   0.8333525173175619
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.99,
+  "failures": 21,
+  "interval": [
+   0.465422958291944,
+   0.8621335824208116
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.9,
+  "failures": 22,
+  "interval": [
+   0.5853850531040206,
+   0.8426769364375997
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.95,
+  "failures": 22,
+  "interval": [
+   0.555520383048111,
+   0.8581733668040368
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.99,
+  "failures": 22,
+  "interval": [
+   0.49819489672469863,
+   0.8839544007735162
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.9,
+  "failures": 23,
+  "interval": [
+   0.6209739468713181,
+   0.8682397554619624
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.95,
+  "failures": 23,
+  "interval": [
+   0.5907167384187784,
+   0.8820761185551049
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.99,
+  "failures": 23,
+  "interval": [
+   0.5320090308952345,
+   0.9047330233884399
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.9,
+  "failures": 24,
+  "interval": [
+   0.6574890913212069,
+   0.8928763238037335
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.95,
+  "failures": 24,
+  "interval": [
+   0.6269430358685175,
+   0.9049489282271013
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.99,
+  "failures": 24,
+  "interval": [
+   0.5669793686203879,
+   0.9243554424487457
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.9,
+  "failures": 25,
+  "interval": [
+   0.6950795002394407,
+   0.9164376276771599
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.95,
+  "failures": 25,
+  "interval": [
+   0.6643564949358398,
+   0.9266345762815145
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.99,
+  "failures": 25,
+  "interval": [
+   0.6032626896035709,
+   0.9426648782510219
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.9,
+  "failures": 26,
+  "interval": [
+   0.7339659752662558,
+   0.9387028654420048
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.95,
+  "failures": 26,
+  "interval": [
+   0.703186733179637,
+   0.9469034451594526
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.99,
+  "failures": 26,
+  "interval": [
+   0.6410812243907262,
+   0.9594391002493259
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.9,
+  "failures": 27,
+  "interval": [
+   0.7744975205091515,
+   0.9593230329907692
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.95,
+  "failures": 27,
+  "interval": [
+   0.7437891742081593,
+   0.9654001112526658
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.99,
+  "failures": 27,
+  "interval": [
+   0.6807647387170972,
+   0.9743483427084141
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.9,
+  "failures": 28,
+  "interval": [
+   0.8172844371249125,
+   0.9776878291666681
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.95,
+  "failures": 28,
+  "interval": [
+   0.7867654163738308,
+   0.9815229762087295
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.99,
+  "failures": 28,
+  "interval": [
+   0.7228371701466275,
+   0.9868686680643431
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.9,
+  "failures": 29,
+  "interval": [
+   0.863595857848183,
+   0.9925281212350576
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.95,
+  "failures": 29,
+  "interval": [
+   0.8332960900859082,
+   0.9940914096183874
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.99,
+  "failures": 29,
+  "interval": [
+   0.7682242835618251,
+   0.9960743114346045
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.9,
+  "failures": 30,
+  "interval": [
+   0.9172756918749007,
+   0.9999999999999999
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.95,
+  "failures": 30,
+  "interval": [
+   0.8864866068260312,
+   0.9999999999999999
+  ],
+  "total": 30
+ },
+ {
+  "confidence": 0.99,
+  "failures": 30,
+  "interval": [
+   0.8188913517818892,
+   1.0
+  ],
+  "total": 30
+ }
+]
