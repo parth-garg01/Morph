@@ -37,6 +37,9 @@ pub struct RunSpec {
     pub command: String,
     pub timeout: Duration,
     pub cwd: Option<PathBuf>,
+    /// Extra environment for an unconstrained run (`POST /run` without a
+    /// profile). Profile runs take theirs from `env_vars`.
+    pub env: std::collections::BTreeMap<String, String>,
 }
 
 impl RunSpec {
@@ -45,6 +48,7 @@ impl RunSpec {
             command: command.into(),
             timeout: Duration::from_secs_f64(timeout_s.max(0.001)),
             cwd: None,
+            env: Default::default(),
         }
     }
 
@@ -122,6 +126,7 @@ impl Controller {
             command: spec.command.clone(),
             timeout: spec.timeout,
             cwd: spec.cwd.clone(),
+            env_overrides: spec.env.iter().map(|(k, v)| (k.clone(), Some(v.clone()))).collect(),
             ..ExecSpec::default()
         };
         match morph_exec::run(&exec) {
