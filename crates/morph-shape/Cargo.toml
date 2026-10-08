@@ -1,0 +1,29 @@
+[package]
+name = "morph-shape"
+description = "Applies a profile's conditions: the user-space proxy, runtime hints, locale, and native shaping through the helper."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+morph-types.workspace = true
+morph-shape-proto.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+rand.workspace = true
+rand_chacha.workspace = true
+rand_distr.workspace = true
+chrono.workspace = true
+chrono-tz.workspace = true
+indexmap.workspace = true
+dirs.workspace = true
+socket2 = "0.5"
+uuid.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+nix = { version = "0.29", features = ["user", "signal"] }
+
+[lints]
+workspace = true
