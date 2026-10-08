@@ -1,0 +1,35 @@
+[package]
+name = "morph-cli"
+description = "The morph command."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "morph"
+path = "src/main.rs"
+
+[dependencies]
+morph-types.workspace = true
+morph-profile.workspace = true
+morph-shape.workspace = true
+morph-shape-proto.workspace = true
+morph-runtime.workspace = true
+morph-engine.workspace = true
+morph-regress.workspace = true
+morph-projects.workspace = true
+morph-remote.workspace = true
+morph-service.workspace = true
+morph-daemon.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+clap.workspace = true
+tokio.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true
