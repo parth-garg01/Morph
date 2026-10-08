@@ -5,5 +5,6 @@
 
 pub mod special;
 pub mod anytime;
+pub mod boundary;
 pub mod comparison;
 pub mod classify;
