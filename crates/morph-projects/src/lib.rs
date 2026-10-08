@@ -7,3 +7,4 @@
 
 pub mod registry;
 pub mod github;
+pub mod env;
