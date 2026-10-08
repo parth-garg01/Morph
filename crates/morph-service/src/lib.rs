@@ -8,3 +8,4 @@ pub mod defaults;
 pub mod config;
 pub mod errors;
 pub mod experiments;
+pub mod jobs;
