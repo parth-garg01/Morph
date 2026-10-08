@@ -494,6 +494,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "morph-remote"
+version = "0.2.0"
+dependencies = [
+ "morph-profile",
+ "morph-runtime",
+ "morph-types",
+ "regex",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "morph-runtime"
 version = "0.2.0"
 dependencies = [
