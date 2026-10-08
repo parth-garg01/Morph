@@ -796,6 +796,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "morph-corpus"
+version = "0.2.0"
+dependencies = [
+ "chrono",
+ "chrono-tz",
+ "iana-time-zone",
+ "libc",
+ "morph-shape",
+ "rlimit",
+ "serde_json",
+]
+
+[[package]]
 name = "morph-daemon"
 version = "0.2.0"
 dependencies = [
