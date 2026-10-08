@@ -1,0 +1,23 @@
+[package]
+name = "morph-profile"
+description = "Captures the host's conditions into an EnvironmentProfile."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+morph-types.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+hex.workspace = true
+tempfile.workspace = true
+sysinfo = { version = "0.33", default-features = false, features = ["system", "disk"] }
+iana-time-zone = "0.1"
+sys-locale = "0.3"
+
+[target.'cfg(unix)'.dependencies]
+rlimit = "0.10"
+
+[lints]
+workspace = true
