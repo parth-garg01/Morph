@@ -460,6 +460,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "morph-runtime"
+version = "0.2.0"
+dependencies = [
+ "morph-exec",
+ "morph-profile",
+ "morph-shape",
+ "morph-types",
+ "rand",
+ "serde_json",
+]
+
+[[package]]
 name = "morph-shape"
 version = "0.2.0"
 dependencies = [
