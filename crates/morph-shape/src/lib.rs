@@ -5,7 +5,10 @@
 //! - [`hints`], [`locale`]: environment hand-offs for CPU, memory, locale, TZ.
 //! - [`journal`]: the crash-safe record of changes made without the helper.
 
-pub mod proxy;
+pub mod adapter;
 pub mod hints;
-pub mod locale;
 pub mod journal;
+pub mod locale;
+pub mod proxy;
+
+pub use adapter::{plan_proxy_path, Adapter, ClassCaps, Native, NativeError, Platform};
