@@ -5,3 +5,4 @@
 //! replay. It does no IO; every observable step goes to an event sink.
 
 pub mod progress;
+pub mod sequential;
