@@ -10,7 +10,12 @@
 //!   sampled at 10 Hz.
 
 pub mod parser;
+pub mod runner;
 #[cfg(unix)]
 pub mod unix;
 #[cfg(windows)]
 pub mod windows;
+
+pub use runner::{
+    invalid_exit_reason, run, run_with_hook, ExecError, ExecSpec, StartHook, MAX_CAPTURE_CHARS,
+};
