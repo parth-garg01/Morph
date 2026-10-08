@@ -5,3 +5,4 @@
 //! into a silent local run.
 
 pub mod capability;
+pub mod worker;
