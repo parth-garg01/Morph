@@ -10,3 +10,5 @@
 //!   sampled at 10 Hz.
 
 pub mod parser;
+#[cfg(unix)]
+pub mod unix;
