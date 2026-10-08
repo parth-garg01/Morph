@@ -6,3 +6,4 @@
 //! - [`github`]: repo names, tokens, clone, and HTTP calls for the device flow.
 
 pub mod registry;
+pub mod github;
