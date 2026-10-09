@@ -126,7 +126,11 @@ impl Controller {
             command: spec.command.clone(),
             timeout: spec.timeout,
             cwd: spec.cwd.clone(),
-            env_overrides: spec.env.iter().map(|(k, v)| (k.clone(), Some(v.clone()))).collect(),
+            env_overrides: spec
+                .env
+                .iter()
+                .map(|(k, v)| (k.clone(), Some(v.clone())))
+                .collect(),
             ..ExecSpec::default()
         };
         match morph_exec::run(&exec) {
