@@ -25,7 +25,9 @@ pub const ENTRYPOINT_NAMES: [&str; 7] = [
     "index.js",
     "server.js",
 ];
-const PYTHON: &str = "python3";
+/// The interpreter a detected command names. The Windows installers ship
+/// `python.exe` and no `python3.exe`.
+const PYTHON: &str = if cfg!(windows) { "python" } else { "python3" };
 
 /// Files under `dir`, skipping VCS, dependency and build directories.
 pub fn count_files(dir: &Path) -> u64 {
@@ -250,7 +252,7 @@ pub fn connect(
     Ok(project)
 }
 
-/// The command with any environment path put back to `python3` (or
+/// The command with any environment path put back to the bare interpreter (or
 /// re-detected), so a fresh install can rewrite it cleanly.
 pub fn bare_command(project: &Project) -> Option<String> {
     let cmd = project.command.clone()?;
@@ -261,7 +263,7 @@ pub fn bare_command(project: &Project) -> Option<String> {
                 .map_or((cmd.as_str(), None), |(h, r)| (h, Some(r)));
             if head.contains("/python") || head.contains("\\python") {
                 Some(format!(
-                    "python3{}",
+                    "{PYTHON}{}",
                     rest.map(|r| format!(" {r}")).unwrap_or_default()
                 ))
             } else {
