@@ -10,7 +10,7 @@
 # What it sets up, in the order that matters:
 #   1. system packages, including iproute2 (`tc` is the network shaping tool)
 #   2. the `morph`, `morph-shaperd` and `morph-demo` binaries
-#   3. passwordless `sudo tc`, without which shaping silently cannot run
+#   3. passwordless `sudo tc`, which the worker probe (`morph cloud`) checks
 #   4. a self-check that proves shaping actually works on this box
 #
 # Step 4 is the point of the whole script: the worker is not "ready" until it
@@ -138,6 +138,12 @@ else
   exit 1
 fi
 "$MORPH" doctor --no-network || true
+
+# Native shaping goes through the helper, morph-shaperd. It is reachable when
+# this user has passwordless sudo for it (the default on a GCP VM) or when it
+# runs as a service: `morph helper install` prints the unit. Without it runs
+# still work, through the user-space proxy, and say so in their fidelity.
+"$MORPH" helper status || true
 
 printf '\n\033[32mWorker ready.\033[0m Point Morph at it with:\n\n'
 printf '    export MORPH_CLOUD_HOST=%s\n' "$(hostname -I 2>/dev/null | awk '{print $1}')"

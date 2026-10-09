@@ -121,7 +121,7 @@ Two surfaces share one service layer:
 - **CLI**: everything above, with `--json` on every command for scripting and documented exit codes (`morph --help`).
 - **Dashboard**: `morph serve` starts a local API and, after `cd frontend && npm ci && npm run build`, serves the React dashboard from the same port (projects, run, experiment, threshold, regressions, environment diff). Hosting notes are in [`docs/deployment.md`](docs/deployment.md).
 
-Native shaping (real `tc` and cgroup limits) goes through the root helper `morph-shaperd`; `morph helper install` prints a service unit for it. Without it Morph uses the proxy and runtime hints and says so on every field.
+Native shaping (real `tc` and cgroup limits) goes through the root helper `morph-shaperd`; `morph helper install` prints a service unit for it ([`docs/helper.md`](docs/helper.md)). Without it Morph uses the proxy and runtime hints and says so on every field.
 
 ---
 
@@ -165,7 +165,7 @@ flowchart TD
     shaperd[morph-shaperd<br/>binary, root] --> proto
 ```
 
-One environment-profile format, native adapters per OS: the profile stays portable, the implementation underneath doesn't have to. Crate-by-crate detail is in [`docs/architecture.md`](docs/architecture.md), the design record in [`docs/adr/0001-rust-port.md`](docs/adr/0001-rust-port.md), cloud workers in [`docs/cloud.md`](docs/cloud.md), and connecting a project in [`docs/projects.md`](docs/projects.md).
+One environment-profile format, native adapters per OS: the profile stays portable, the implementation underneath doesn't have to. Crate-by-crate detail is in [`docs/architecture.md`](docs/architecture.md), the privileged helper in [`docs/helper.md`](docs/helper.md), the design record in [`docs/adr/0001-rust-port.md`](docs/adr/0001-rust-port.md), cloud workers in [`docs/cloud.md`](docs/cloud.md), and connecting a project in [`docs/projects.md`](docs/projects.md).
 
 ---
 
@@ -220,7 +220,7 @@ cargo test --workspace -- --ignored flagship         # the 90-second end-to-end 
 cd frontend && npm ci && npm run lint && npm run build
 ```
 
-The statistics and the engine are checked against `fixtures/golden/`: the exact outputs of the original Python implementation, recorded once and kept as the oracle. That implementation is at the tag `python-final`. `MORPH_NO_NETWORK=1` keeps every test off the network.
+The test tiers, the parity rule and the cross-platform checks are in [`docs/contributing.md`](docs/contributing.md). The statistics and the engine are checked against `fixtures/golden/`: the exact outputs of the original Python implementation, recorded once and kept as the oracle. That implementation is at the tag `python-final`. `MORPH_NO_NETWORK=1` keeps every test off the network.
 
 ---
 

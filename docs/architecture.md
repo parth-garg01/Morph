@@ -1,605 +1,603 @@
-# Morph: Software Architecture Document
+# Morph: architecture
 
-> Build guide for developers. Read this, understand the system, then read the module docstrings, which are the source of truth for the maths.
+> The map of the Rust workspace: which crate does what, how one run flows through them, and where each contract lives.
 
-This document describes every module, interface, data flow and file of Morph as it exists in the repository. It is derived from the [Morph PRD](./Morph_PRD.md); where the PRD and the code disagree, this document follows the code and says so. The statistical pipeline is explained in [how-it-works.md](./how-it-works.md); the demo corpus in [faultyapps.md](./faultyapps.md); cloud execution in [cloud.md](./cloud.md); project registration in [projects.md](./projects.md).
+This document follows the code. Where it and the [PRD](./Morph_PRD.md) disagree, the code wins. Related pages:
 
----
+| Page | Covers |
+|---|---|
+| [how-it-works.md](./how-it-works.md) | The pipeline and the statistics, step by step |
+| [helper.md](./helper.md) | The privileged helper `morph-shaperd`: protocol, journal, install, security |
+| [faultyapps.md](./faultyapps.md) | The demo corpus (`morph-demo`) |
+| [cloud.md](./cloud.md) | Running on an SSH worker |
+| [projects.md](./projects.md) | Connecting a repository or a directory |
+| [deployment.md](./deployment.md) | Laptop, CI runner and worker setups |
+| [contributing.md](./contributing.md) | Workspace layout, test tiers, golden fixtures |
+| [adr/0001-rust-port.md](./adr/0001-rust-port.md) | Why Rust, and what changed during the port |
 
-## 1. System Overview
-
-Morph is a local-first developer tool that:
-
-1. **Captures** environment conditions from a machine (OS, CPU, RAM, locale, timezone, filesystem, process limits, network).
-2. **Reproduces** those conditions on another machine with OS-native controls, or a user-space proxy when it has no privileges.
-3. **Runs** an application under the reproduced conditions and collects telemetry and provenance.
-4. **Experiments**: paired sequential trials with anytime-valid evidence, or a fixed-N batch; a 2x2 interaction test; probabilistic bisection for thresholds; delta debugging for the minimal condition set.
-5. **Classifies** the failure: environment-caused, environment-exposed, application-internal, or no effect.
-6. **Exports** the discovered failure as a replayable regression bundle and a standalone CI test.
-
-### Core loop
-
-```
-CAPTURE/DEFINE --> REPRODUCE --> RUN --> ISOLATE (sequential) --> INTERACTION --> THRESHOLD --> MINIMIZE --> CLASSIFY --> FIX --> REPLAY --> EXPORT
-```
-
-### High-level architecture
-
-```
-        CLI (Typer)        TUI (Textual)        Dashboard (React/Vite)
-             |                   |                        |
-             +-------------------+------------------------+
-                                 |
-                       API service layer (morph/api/service.py)
-                                 |
-              +------------------+------------------+
-              |                  |                  |
-          Profiler        Runtime controller    Experiment engine
-              |                  |                  |
-              |            OS adapter              |
-              |      +-----------+-----------+      |
-              |    Linux       macOS      Windows   |
-              |      \           |           /      |
-              |       +-- ProxyAdapter (no root) ---+
-              |                  |
-              |           Target process  <--- telemetry collector (rlimits, kill tree, provenance)
-              |
-        EnvironmentProfile JSON  <---  cloud worker over SSH (same `morph run`)
-```
+The PRD, the [Design Spec](./Morph_Design_Spec.md), [ui-spec.md](./ui-spec.md) and the pitch deck in `docs/deck/` are kept as historical documents. They describe the original Python build.
 
 ---
 
-## 2. Module Inventory
+## 1. What Morph does
 
-| Module | Directory | Responsibility |
+1. **Capture.** Read the conditions an application can see on a machine: OS, CPU, RAM, locale, timezone, filesystem, process limits, network link.
+2. **Reproduce.** Apply those conditions on another machine. Native controls go through a root helper when one is available. Otherwise a user-space proxy and environment hints are used.
+3. **Run.** Start the application under the conditions and record what happened.
+4. **Experiment.** Paired sequential trials with anytime-valid evidence, or a fixed-N batch. A 2x2 interaction test. Probabilistic bisection for thresholds. Delta debugging for the minimal condition set.
+5. **Classify.** `environment_caused`, `environment_exposed`, `application_internal` or `no_effect`.
+6. **Export.** Save the failure as a replayable bundle and a CI test.
+
+```
+CAPTURE or DEFINE -> REPRODUCE -> RUN -> ISOLATE -> INTERACTION -> THRESHOLD -> MINIMIZE -> CLASSIFY -> FIX -> REPLAY -> EXPORT
+```
+
+Morph ships as three binaries and one web app:
+
+| Binary | Crate | Runs as | Purpose |
+|---|---|---|---|
+| `morph` | `morph-cli` | the user | CLI, and the API server behind the dashboard (`morph serve`) |
+| `morph-shaperd` | `morph-shaperd` | root | Native network shaping and per-run cgroups (Linux, macOS) |
+| `morph-demo` | `morph-corpus` | the user | Six deliberately faulty apps for demos and tests |
+| dashboard | `frontend/` | the browser | React, TypeScript and Vite, served by `morph serve` |
+
+---
+
+## 2. Crate map
+
+Sixteen crates in one Cargo workspace. An arrow means "depends on".
+
+```mermaid
+flowchart TD
+    cli["morph-cli<br/>binary: morph"] --> daemon
+    cli --> service
+    daemon["morph-daemon<br/>axum, /api/v1 and root, WebSocket"] --> service
+    service["morph-service<br/>use cases, config, jobs, doctor"] --> engine
+    service --> runtime
+    service --> regress
+    service --> projects
+    service --> remote
+    engine["morph-engine<br/>sequential, batch, threshold, ddmin"] --> stats
+    regress["morph-regress<br/>bundles, replay, export"] --> runtime
+    remote["morph-remote<br/>capability check, SSH worker"] --> runtime
+    runtime["morph-runtime<br/>profile to RunResult"] --> shape
+    runtime --> exec
+    runtime --> profile
+    shape["morph-shape<br/>proxy, adapter, helper client"] --> proto
+    shaperd["morph-shaperd<br/>binary, root"] --> proto
+    corpus["morph-corpus<br/>binaries: morph-demo, morph-probe"] --> shape
+    projects["morph-projects<br/>registry, clone, setup"] --> types
+    exec["morph-exec<br/>spawn, limits, kill tree"] --> types
+    profile["morph-profile<br/>host capture"] --> types
+    stats["morph-stats<br/>e-values, Fisher, posterior"] --> types
+    engine --> types
+    shape --> types
+    proto["morph-shape-proto<br/>helper wire protocol"]
+    types["morph-types<br/>the data contract"]
+```
+
+### Dependency rules
+
+1. Arrows point down only. There are no cycles.
+2. `morph-types`, `morph-stats` and `morph-engine` do no IO and read no clock for decisions. The same trial outcomes give the same result.
+3. Only `morph-runtime` joins shaping and process execution.
+4. `morph-shaperd` depends only on `morph-shape-proto` and system crates. The root binary stays small and easy to audit.
+5. `morph-cli` and `morph-daemon` hold no business logic. They validate, call `morph-service`, and present the result.
+6. Other crates use `morph-corpus` only as a dev-dependency, for its test binaries.
+
+### What each crate holds
+
+| Crate | Modules | Responsibility |
 |---|---|---|
-| CLI | `morph/cli/main.py` | Typer app: `connect`, `reinstall`, `projects`, `capture`, `define`, `run`, `experiment`, `demo`, `threshold`, `minimize`, `cloud`, `save`, `replay`, `export`, `serve`, `tui`, `doctor` |
-| TUI | `morph/tui/` | Textual console: `app.py`, `orchestrator.py` (engine bridge), `screens/`, `widgets/`, `demo.py` (recorded replay), `profiles.py`, `perf.py` |
-| API server | `morph/api/app.py`, `routes/`, `service.py`, `defaults.py`, `validation.py` | FastAPI; every route mounted at `/api/v1` and at the root; shared defaults with the CLI |
-| Profiler | `morph/profiler/capture.py`, `collectors/{cpu,memory,os_info,locale_info,network,filesystem,process_limits}.py` | Captures the host into an `EnvironmentProfile` |
-| Runtime | `morph/runtime/controller.py`, `runner.py`, `state.py` | Applies a profile through an adapter, runs the command, guarantees cleanup; crash-safe record of native side effects |
-| OS adapters | `morph/runtime/adapters/{base,linux,macos,windows,proxy}.py` | Native shaping when privileged, `ProxyAdapter` otherwise; per-field fidelity |
-| Experiment engine | `morph/engine/` | `sequential.py`, `anytime.py`, `experiment.py`, `comparison.py`, `classifier.py`, `threshold.py`, `boundary.py`, `minimize.py`, `runners.py`, `progress.py`, `errors.py`, `validator.py`, `surface.py`, `blame.py`, `exporter.py` |
-| Telemetry | `morph/telemetry/collector.py`, `parser.py`, `provenance.py` | Subprocess launch, rlimits, output capture, error extraction, seed/version/host fingerprint |
-| Regression | `morph/regression/artifact.py`, `replay.py`, `exporter.py` | Save, load, replay `.morph` bundles; generate `test_morph_invariant.py` |
-| Cloud | `morph/cloud/capability.py`, `worker.py`, `dispatch.py` | Local capability check, SSH worker, explicit `--cloud` routing |
-| Projects | `morph/projects.py`, `project_setup.py`, `github.py`, `runenv.py` | Registry under `~/.morph`, clones, per-project venvs, GitHub auth |
-| Config | `morph/config.py`, `schema/config.py`, `morph.yaml` | `morph.yaml` discovery (stops at the git root or `$HOME`), `cloud:` block |
-| Environment helper | `morph/environment.py` | `morph.environment()` context manager used by exported invariant tests |
-| Schema | `morph/schema/` | Pydantic models: `profile`, `telemetry`, `trials`, `experiment`, `comparison`, `events`, `regression`, `parameters`, `project`, `surface`, `blame`, `config` |
-| Demo corpus | `apps/` | Six deliberately faulty apps, shared `conftest.py`, `netshape.py` hand-off |
-| Demo profiles | `profiles/` | One `EnvironmentProfile` per demo condition |
-| Frontend | `frontend/` | React + TypeScript + Vite dashboard |
-| Tests | `tests/` | pytest suite for `morph/`; `apps/*/test_app.py` for the corpus |
+| `morph-types` | `profile`, `telemetry`, `results`, `events`, `records`, `pyfmt` | Every JSON shape Morph reads or writes. `pyfmt` reproduces Python's `%g` and `repr` so summaries stay byte-identical. |
+| `morph-stats` | `anytime`, `comparison`, `boundary`, `interaction`, `classify`, `special` | Pure statistics: the e-process, Fisher, Wilson, Newcombe, Holm, the boundary posterior, the 2x2 contrast, the four-way verdict. |
+| `morph-engine` | `sequential`, `batch`, `boundary`, `threshold`, `minimize`, `progress` | Experiment designs. Takes trial callbacks and an event sink, so it runs the same against a real target or a scripted oracle. |
+| `morph-profile` | `collectors`, `host` | Captures the host into an `EnvironmentProfile`. Host fingerprint. |
+| `morph-exec` | `runner`, `unix`, `windows`, `parser` | Starts the command without a shell, applies rlimits, samples memory and CPU, kills the whole tree on timeout. |
+| `morph-shape-proto` | `lib` | The helper's wire protocol: one JSON object per line. |
+| `morph-shape` | `adapter`, `proxy`, `helper`, `hints`, `locale`, `journal` | Decides how each condition is applied and reports the fidelity per field. Holds the user-space proxy and the helper client. |
+| `morph-shaperd` | `main`, `session`, `journal`, `backend` | The root helper: `tc netem`, dummynet through `pf`, cgroup v2, a crash-safe journal. |
+| `morph-runtime` | `lib` | `Controller`: apply a profile, run once, clean up. `reconcile_profile_statuses`. |
+| `morph-regress` | `bundle`, `replay`, `export` | Regression bundles on disk, replay, CI test export. |
+| `morph-projects` | `registry`, `setup`, `env`, `github` | Connected projects under `~/.morph`, command detection, per-project environments, GitHub auth. |
+| `morph-remote` | `capability`, `worker`, `lib` | Does this host fall short of the profile, and the SSH worker that can take the run. |
+| `morph-service` | `experiments`, `config`, `defaults`, `doctor`, `jobs`, `errors` | The one orchestration path shared by the CLI and the daemon. |
+| `morph-daemon` | `routes/*`, `ws`, `security`, `dashboard`, `openapi`, `state`, `error` | HTTP and WebSocket API, and static serving of the dashboard. |
+| `morph-cli` | `main`, `commands`, `ui` | Argument parsing and terminal output. |
+| `morph-corpus` | `timeout`, `pool_retry`, `race`, `locale_parse`, `fd_limit`, `tz_dst`, `http`, `common`, `bin/morph-probe` | The demo apps, and a deterministic stand-in app for tests. |
 
 ---
 
-## 3. Directory Structure
+## 3. Repository layout
 
 ```
-morph/
-  __init__.py
-  config.py                      # morph.yaml discovery and loading
-  environment.py                 # morph.environment(latency_ms=..., packet_loss=...) for exported tests
-  github.py                      # token resolution, device flow, repo listing
-  projects.py                    # project registry (~/.morph/projects)
-  project_setup.py               # clone + per-project venv / npm install
-  runenv.py                      # interpreter / venv resolution for a project command
-
-  cli/
-    main.py                      # the Typer app (see section 7)
-
-  api/
-    app.py                       # FastAPI factory: CORS, /health, /version, routers at /api/v1 and /
-    service.py                   # shared orchestration used by CLI and routes (experiment, threshold, minimize, doctor)
-    defaults.py                  # TRIALS, SEQUENTIAL_MAX_ROUNDS, ALPHA, THRESHOLD_*, DEMO_*, SERVE_*
-    validation.py
-    routes/
-      profiles.py                # capture, save/list/get/delete, reconcile
-      parameters.py              # parameter metadata for the UI
-      runs.py                    # one run under a profile
-      experiments.py             # blocking, streaming, list/get/delete
-      threshold.py               # blocking and streaming
-      minimize.py                # ddmin over deviating conditions
-      surface.py                 # 2D failure surface, differential blame, invariant export
-      regressions.py             # list/save/get/replay/delete
-      projects.py                # upload/local/github connect, install, get/put/delete, GitHub auth
-      platform.py                # host OS and run targets
-      ws.py                      # /ws/experiment/{id}, /ws/threshold/{id}
-
-  schema/
-    profile.py                   # EnvironmentProfile, ProfileField, FieldStatus
-    telemetry.py                 # RunResult (invalid, provenance, fidelity), TelemetryData
-    trials.py                    # TrialBatch
-    experiment.py                # ExperimentConfig, ExperimentResult
-    comparison.py                # ComparisonResult, ThresholdResult, SearchPoint
-    events.py                    # TrialEvent (the live event stream)
-    regression.py                # RegressionArtifact, ReplayResult
-    parameters.py                # ParameterMetadata
-    project.py                   # ProjectInfo
-    surface.py, blame.py         # SurfaceRequest/Result, DifferentialBlameResult
-    config.py                    # MorphConfig, AdaptersConfig, CloudConfig
-
-  profiler/
-    capture.py                   # capture_environment()
-    collectors/
-      cpu.py, memory.py, os_info.py, locale_info.py, network.py, filesystem.py, process_limits.py
-
-  runtime/
-    controller.py                # RuntimeController: apply -> run -> cleanup; reconcile_profile_statuses
-    runner.py                    # execute_command(): os.environ + overrides -> collector
-    state.py                     # ~/.morph/state/shaping.json: tc/dnctl/cgroup entries with undo commands
-    adapters/
-      base.py                    # BaseAdapter, Fidelity, ProxyAdapter, locale/timezone helpers, plan_proxy_path
-      linux.py                   # tc netem on lo, cgroup cpu.max / memory.max (root or MORPH_CGROUP_PATH)
-      macos.py                   # dummynet pipe + pf anchor when root; proxy fallback; CPU/RAM hints only
-      windows.py                 # proxy fallback; CPU/RAM hints only
-      proxy.py                   # ProxyServer: RTT delay line, RTO-stall loss model, bandwidth bucket, seed
-
-  engine/
-    sequential.py                # run_sequential_experiment: paired round-robin, early stopping
-    anytime.py                   # PairedEvidence: Beta-mixture e-process, anytime p, Bonferroni bar
-    experiment.py                # run_trials, isolate_variables, detect_interaction, run_experiment (batch)
-    comparison.py                # one-sided Fisher, Wilson, Newcombe CI, Holm
-    classifier.py                # four-way classification
-    threshold.py                 # search_threshold: deterministic bisection
-    boundary.py                  # locate_boundary: probabilistic bisection, credible interval
-    minimize.py                  # ddmin, batch_oracle
-    runners.py                   # profile -> run_fn / run_at builders shared by CLI and API
-    progress.py                  # OnEvent, emit, coerce_result, run_valid_trial (invalid-trial retry)
-    errors.py                    # InvalidTrialError
-    validator.py                 # profile validation against parameter metadata
-    surface.py                   # 2D grid (latency x loss) with safe/failing contour
-    blame.py                     # differential blame: diff pass vs fail traces
-    exporter.py                  # generate_invariant_test_code
-
-  telemetry/
-    collector.py                 # run_with_telemetry: shell=False, interpreter pinning, session kill, rlimits, invalid exit codes
-    parser.py                    # extract_error_type / message / stack_trace
-    provenance.py                # morph_version, host_fingerprint, seed_from_env
-
-  regression/
-    artifact.py                  # save / load .morph bundles
-    replay.py                    # replay_regression -> ReplayResult
-    exporter.py                  # export_ci_test
-
-  cloud/
-    capability.py                # assess_locally -> HostCapability (shortfalls)
-    worker.py                    # RemoteWorker: ssh argv, probe, run
-    dispatch.py                  # run_anywhere, NotReproducibleAnywhere
-
-  tui/
-    app.py, app.tcss, messages.py, orchestrator.py, demo.py, profiles.py, perf.py
-    screens/  home, environment, experiment, monitor, threshold, projects, regressions
-    widgets/  condition_lane, interaction_matrix, profile_diff, slider, threshold_gauge, verdict_card
-
-apps/                            # see docs/faultyapps.md
-  conftest.py, netshape.py, requirements.txt, README.md
-  timeout/  pool_retry/  race/  locale_parse/  fd_limit/  tz_dst/
-    __init__.py  __main__.py  app.py  test_app.py  README.md
-
-profiles/                        # flagship.json, high_latency.json, locale_de.json, tz_dst.json, fd_limit.json, race_yield.json
-
-frontend/                        # React + TypeScript + Vite
-  src/  App.tsx  main.tsx  api/  components/  screens/  theme/
-
-scripts/
-  setup_gcp_worker.sh            # bootstrap an SSH worker: packages, venv, sudo tc, delegated cgroup, shaping self-check
-
-tests/                           # 28 modules; see section 15
-morph.yaml                       # project config (section 13)
-pyproject.toml                   # package config, pytest markers (slow, needs_linux, needs_root), ruff
+Cargo.toml                  workspace manifest, shared dependency versions
+crates/                     the sixteen crates above
+frontend/                   React dashboard (src/api, src/screens, src/components, src/theme)
+Website/                    landing page (separate app, not served by morph)
+profiles/                   one EnvironmentProfile per demo condition
+fixtures/golden/            recorded outputs of the Python engine: the parity oracle
+fixtures/bundles/           a v1 regression bundle that must keep loading
+contracts/                  openapi.python.json and parameters.json: the API contract
+scripts/setup_gcp_worker.sh bootstrap an SSH worker
+docs/                       this folder
+morph.yaml                  project configuration (committed, nothing secret)
+.env.example                every environment variable Morph reads
+deny.toml                   licence, advisory and ban policy for cargo-deny
+.github/                    workflows (rust.yml, release.yml), Dependabot, CODEOWNERS, templates
 ```
 
-Runtime state lives under `~/.morph/`: `projects/`, `checkouts/`, `venvs/`, `state/shaping.json`; regression bundles under `.morph/regressions/` in the working directory.
+State outside the repository:
+
+| Path | Holds |
+|---|---|
+| `~/.morph/projects/<id>.json` | Registry of connected projects (`MORPH_HOME` moves `~/.morph`) |
+| `~/.morph/checkouts/`, `~/.morph/venvs/` | Cloned repositories and per-project environments |
+| `~/.morph/state/shaping.json` | User-level journal of native side effects (`MORPH_STATE_DIR` moves it) |
+| `/run/morph/` (Linux), `/var/run/morph/` (macOS) | The helper's journal and service socket, root only |
+| `.morph/regressions/<id>/` | Regression bundles, in the project |
 
 ---
 
-## 4. Data Models (Schema)
+## 4. Data contract (`morph-types`)
 
-### 4.1 Environment profile (`schema/profile.py`)
+These types are the JSON the CLI prints with `--json`, the daemon serves, the dashboard renders and bundles store. Field names and enum spellings match the Python implementation at the tag `python-final`.
 
-Every field is a `ProfileField {value, status}`. `FieldStatus` is `captured`, `requested`, `reproduced`, `approximated`, `unavailable`.
+### 4.1 Environment profile (`profile.rs`)
 
-```python
-class OSInfo:         family, version, kernel_version?
-class CPUInfo:        architecture, cores, logical_processors, clock_mhz?, quota_percent?
-class MemoryInfo:     total_mb, swap_mb?, pressure_percent?
-class LocaleInfo:     locale, timezone, language_tag?
-class FilesystemInfo: case_sensitive, filesystem_type?, read_only?, disk_space_limit_mb?, disk_read_latency_ms?, disk_write_latency_ms?
-class NetworkInfo:    latency_ms (an RTT), packet_loss_percent, bandwidth_mbps?, jitter_ms?, available?, connection_type?
-class ProcessInfo:    timeout_s?, max_processes?, thread_limit?, fd_limit?
+Every field is a `ProfileField {value, status}`. `status` is one of `captured`, `requested`, `reproduced`, `approximated`, `unavailable`.
 
-class EnvironmentProfile:
-    version = "1.0"; os; cpu; memory; locale; filesystem?; network?; process?; env_vars: dict[str, str] = {}
-```
+| Section | Fields |
+|---|---|
+| `os` | `family`, `version`, `kernel_version?` |
+| `cpu` | `architecture`, `cores`, `logical_processors`, `clock_mhz?`, `quota_percent?` |
+| `memory` | `total_mb`, `swap_mb?`, `pressure_percent?` |
+| `locale` | `locale`, `timezone`, `language_tag?` |
+| `filesystem?` | `case_sensitive`, `filesystem_type?`, `read_only?`, `disk_space_limit_mb?`, `disk_read_latency_ms?`, `disk_write_latency_ms?` |
+| `network?` | `latency_ms`, `packet_loss_percent`, `bandwidth_mbps?`, `jitter_ms?`, `available?`, `connection_type?` |
+| `process?` | `timeout_s?`, `max_processes?`, `thread_limit?`, `fd_limit?` |
+| `env_vars` | A map exported to the child as written. It wins over the adapter's own exports. |
 
-`network.latency_ms` is a **round-trip** time everywhere (profile, proxy, native adapters, threshold results). `env_vars` are exported verbatim to the child and override the adapter's own exports. `jitter_ms` is carried by the schema and supported by the proxy but not yet passed through the controller.
+Rules that hold everywhere:
 
-### 4.2 Run result (`schema/telemetry.py`)
+- `network.latency_ms` is a **round-trip** time: in the profile, the proxy, the helper and every threshold result.
+- `network.available = false` means offline. It is applied as 100 % loss.
+- A captured value the host does not reveal is `null`. It is never guessed.
+- The profile is validated on every parse.
 
-```python
-class RunResult:
-    run_id, exit_code, stdout, stderr, duration_ms, peak_memory_mb?, passed  # passed == (exit_code == 0)
-    error_type?, error_message?, timestamp, telemetry: TelemetryData
-    # invalid-trial convention
-    invalid: bool = False           # exit 2, 126, 127, or the command could not launch
-    invalid_reason: str | None
-    # provenance
-    command, seed?, morph_version, host_fingerprint, profile_hash?, adapter?, fidelity: dict[str, Fidelity]
-```
+### 4.2 Run result (`telemetry.rs`)
 
-`fidelity` maps a profile path (`network.latency_ms`, `cpu.quota_percent`, ...) to `{status, mechanism, detail}`: what the adapter actually did.
+`RunResult` carries `run_id`, `exit_code`, `stdout`, `stderr`, `duration_ms`, `peak_memory_mb?`, `passed`, `error_type?`, `error_message?`, `timestamp` and `telemetry`.
 
-### 4.3 Trials and comparisons (`schema/trials.py`, `schema/comparison.py`)
+Two groups of fields make results trustworthy:
 
-```python
-class TrialBatch:        condition_label, total_runs, failures, failure_rate, run_results
+- **Invalid trials.** `invalid` and `invalid_reason`. Set for exit codes 2, 126 and 127, and when the command cannot launch.
+- **Provenance.** `command`, `seed`, `morph_version`, `host_fingerprint`, `profile_hash`, `adapter` and `fidelity`.
 
-class ComparisonResult:  condition_label, baseline_failures/total, treatment_failures/total,
-                         p_value, is_significant, effect_label ("no_effect" | "significant_increase" | "significant_decrease"),
-                         method ("fisher" | "fisher_holm" | "paired_e_value"), alpha,
-                         p_value_decrease?, p_value_adjusted?, e_value?, pairs?, stopped_early?,
-                         risk_difference?, risk_difference_ci?
+`fidelity` maps a profile path such as `network.latency_ms` to `{status, mechanism, detail}`: what was really done for that field.
 
-class ThresholdResult:   parameter, safe_value?, failure_value?, boundary_estimate?, search_points,
-                         outcome ("boundary_found" | "never_fails" | "always_fails" | "inconclusive"),
-                         method ("bisection" | "probabilistic_bisection"), trials?,
-                         credible_mass?, credible_low?, credible_high?,
-                         probability_boundary_in_range?, probability_never_fails?, probability_always_fails?,
-                         floor_failure_rate?, ceiling_failure_rate?, posterior[], dose_response[]
-```
+### 4.3 Results (`results.rs`)
 
-### 4.4 Experiment (`schema/experiment.py`)
+| Type | Main fields |
+|---|---|
+| `TrialBatch` | `condition_label`, `total_runs`, `failures`, `failure_rate`, `run_results` |
+| `ComparisonResult` | baseline and treatment counts, `p_value`, `is_significant`, `effect_label`, `method` (`fisher`, `fisher_holm`, `paired_e_value`), `alpha`, `e_value?`, `pairs?`, `stopped_early?`, `risk_difference?`, `risk_difference_ci?` |
+| `ExperimentResult` | `experiment_id`, `target_profile?`, `baseline`, `comparisons`, `classification`, `strongest_condition`, `summary` |
+| `ThresholdResult` | `parameter`, `safe_value?`, `failure_value?`, `boundary_estimate?`, `search_points`, `outcome`, `method`, `credible_low?`, `credible_high?`, the three hypothesis probabilities, `posterior`, `dose_response` |
 
-```python
-class ExperimentConfig:  command, target_profile?, trials, timeout_sec, cwd?, mode ("sequential" | "batch"), max_rounds, alpha
-class ExperimentResult:  experiment_id?, target_profile?, baseline: TrialBatch, comparisons, classification, strongest_condition, summary
-```
+`outcome` is `boundary_found`, `never_fails`, `always_fails` or `inconclusive`.
 
-`classification` is one of `environment_caused`, `environment_exposed`, `application_internal`, `no_effect`.
+### 4.4 Events (`events.rs`)
 
-### 4.5 Events (`schema/events.py`)
+`TrialEvent.kind` is one of `phase_start`, `condition_start`, `trial`, `condition_done`, `comparison`, `evidence`, `search_probe`, `verdict`, `phase_done`.
 
-`TrialEvent.kind` is `phase_start`, `condition_start`, `trial`, `condition_done`, `comparison`, `evidence`, `search_probe`, `verdict`, `phase_done`. A `trial` event never carries a p-value; `evidence` carries the anytime-valid `e_value`, `evidence_threshold`, `pairs`, `decisive`; `search_probe` carries `param_value`, `safe_value`, `failure_value`, `boundary_estimate`. Invalid trials appear as `trial` events with `passed=None` and `extra={"invalid": True, "reason": ...}`.
+- A `trial` event never carries a p-value.
+- An `evidence` event carries `e_value`, `evidence_threshold`, `pairs` and `decisive`. The e-value is the one statistic that may be streamed live, because it is anytime-valid.
+- A `search_probe` event carries `param_value`, `safe_value`, `failure_value` and `boundary_estimate`.
 
-### 4.6 Regression artifact (`schema/regression.py`)
+### 4.5 Records (`records.rs`)
 
-```python
-class RegressionArtifact: regression_id, environment: EnvironmentProfile, command, expected_exit_code,
-                          expected_max_failure_rate, failure_signature?, created_at, metadata
-class ReplayResult:       regression_id, total_runs, failures, failure_rate, matches_expected
-```
+`RegressionArtifact` (`regression_id`, `environment`, `command`, `expected_exit_code`, `expected_max_failure_rate`, `failure_signature?`, `created_at`, `metadata`), `ReplayResult`, `ProjectInfo`, `MorphConfig` and `ParameterMetadata`. The parameter catalog the dashboard builds its controls from lives in `crates/morph-types/catalog/`.
 
 ---
 
-## 5. Module Deep Dives
+## 5. One run, end to end
 
-### 5.1 Profiler (`morph/profiler/`)
+`morph run -p profile.json -c "<command>"` and `POST /run` take the same path.
 
-`capture_environment()` runs every collector and returns a profile with every field `captured`. `network` is `None` in a capture (nothing measures the host's own path); `runners.with_unconstrained_network` fills it as 0 ms / 0 % when a search needs it. `process_limits.py` reads the soft `RLIMIT_NOFILE` / `RLIMIT_NPROC`, which is how a captured profile can carry a `fd_limit`.
+```mermaid
+sequenceDiagram
+    autonumber
+    participant U as CLI or daemon
+    participant S as morph-service
+    participant R as morph-runtime
+    participant A as morph-shape adapter
+    participant H as helper or proxy
+    participant E as morph-exec
+    participant C as target process
 
-### 5.2 Runtime controller and adapters (`morph/runtime/`)
-
+    U->>S: run profile and command
+    S->>R: Controller run
+    R->>A: apply network, resources and locale
+    alt helper reachable and a condition is requested
+        A->>H: ApplyNetwork and ApplyResources
+        H-->>A: Applied with mechanism and detail
+    else no helper
+        A->>H: start the user-space proxy
+        Note over A: export MORPH_NET variables and runtime hints
+    end
+    R->>E: run_with_hook with env, limits and timeout
+    E->>C: spawn, the child waits at the start gate
+    C-->>E: pid on the pid pipe
+    E->>A: start hook with the pid
+    A->>H: Attach pid to the run cgroup
+    H-->>A: Done
+    E->>C: release the gate, exec the command
+    C-->>E: exit code, stdout and stderr
+    E-->>R: RunResult
+    R->>A: cleanup
+    A->>H: Revert the run
+    R-->>S: RunResult with seed, profile hash, adapter and fidelity
+    S-->>U: result
 ```
-controller.run(profile, command, timeout, cwd)
-    |
-    +--> adapter.apply_network(latency_ms, packet_loss_percent, bandwidth_mbps)   # profile.network; available=False => loss 100 %
-    +--> adapter.apply_cpu(max_cores, quota_percent)
-    +--> adapter.apply_memory(limit_mb)
-    +--> adapter.apply_locale(locale_str, timezone)                              # LC_ALL, LANG, TZ
-    +--> env = adapter.get_env_overrides() | profile.env_vars
-    +--> execute_command(command, env_overrides=env, timeout, cwd,
-                         max_processes=profile.process.max_processes, fd_limit=profile.process.fd_limit)
-    +--> finally: adapter.cleanup()
-```
 
-`get_default_adapter()` picks `LinuxAdapter`, `MacOSAdapter` or `WindowsAdapter` by `platform.system()`; `force_proxy=True` picks `ProxyAdapter` directly. `reconcile_profile_statuses()` marks each field `reproduced` / `approximated` / `unavailable` from the adapter's `capabilities()` before a run; the adapter's `plan(profile)` and post-run `fidelity()` report the mechanism per field.
+Steps 8 to 13 are the start gate. It is only used when the helper created a cgroup for the run. Without one, `morph-exec` starts the command directly.
+
+### 5.1 The controller (`morph-runtime`)
+
+`Controller::run(profile, spec)`:
+
+1. Takes the timeout from `process.timeout_s` when the profile sets one.
+2. Picks a seed: an explicit one, else `MORPH_SEED`, else a fresh one. The seed is always recorded on the result.
+3. Builds a fresh `Adapter`. The helper is discovered lazily, and only when the profile asks for network shaping or a **requested** CPU quota or memory limit.
+4. Applies network, resources and locale. A failure here returns an invalid result with `error_type = "SetupError"`.
+5. Builds the child environment: the adapter's exports, then `MORPH_SEED`, then the profile's `env_vars` on top.
+6. Runs the command through `morph-exec`, with the attach hook when a helper cgroup exists.
+7. Stamps the result with seed, profile hash, adapter name and fidelity. Then cleans up.
+
+`run_unconstrained` runs the same command with nothing applied. That is the experiment baseline.
+
+### 5.2 How each condition is applied (`morph-shape`)
 
 | Condition | Linux | macOS | Windows |
 |---|---|---|---|
-| Network shaping | `tc qdisc netem` on `lo` (root or `sudo -n`); else proxy | dummynet pipe + `pf` anchor `morph` (root); else proxy | proxy |
-| CPU quota / cores | cgroup v2 `cpu.max` (root, or a delegated `MORPH_CGROUP_PATH`); else `MORPH_CPU_QUOTA_PERCENT` hint, `unavailable` | hint only, `unavailable` | hint only, `unavailable` |
-| Memory limit | cgroup v2 `memory.max` (same conditions); else hint | hint only, `unavailable` | hint only, `unavailable` |
-| Locale / timezone | `LC_ALL`, `LANG`, `TZ` | same | same (the CRT ignores `LC_ALL`; the corpus apps read it themselves) |
-| Process limits | `setrlimit` in the child | same | ignored |
+| Network | Helper: `tc qdisc replace dev lo root netem`. No helper: proxy. | Helper: dummynet pipe through the `pf` anchor `com.apple/morph`. No helper: proxy. | Proxy. |
+| CPU quota | Helper cgroup `cpu.max`, or a delegated `MORPH_CGROUP_PATH`. Otherwise a hint. | Hint only. | Hint only. |
+| Memory limit | Helper cgroup `memory.max` (swap disabled), or a delegated cgroup. Otherwise a hint. | Hint only. | Hint only. |
+| CPU cores | Runtime hints. | Runtime hints. | Runtime hints. |
+| Locale | `LC_ALL`, `LANG`. | Same. | Exported, but the MSVC runtime ignores them: `approximated`. |
+| Timezone | `TZ` (IANA name). | Same. | `TZ` in POSIX offset form plus `MORPH_TZ` with the IANA name: `approximated`. |
+| Process limits | `setrlimit` in the child before `exec`. | Same. | Not applied. |
 
-Native delays are per direction, so the adapters apply `latency_ms / 2`. Every native change is recorded in `~/.morph/state/shaping.json` **before** it is applied (`runtime/state.py`), with the undo command; `morph doctor` finds and undoes what a killed process left behind.
+Three rules decide the status of a field:
 
-**The proxy hand-off contract (`ProxyAdapter`, `adapters/proxy.py`).** Without privileges the adapter cannot intercept anything. It starts a `ProxyServer` and exports:
+- **Cgroups only for requested fields.** A CPU or memory value captured from another host is never enforced. Only a value with status `requested` is.
+- **A hint is `approximated`.** Hints are `OMP_NUM_THREADS` and its family, `GOMAXPROCS`, `NODE_OPTIONS`, `JAVA_TOOL_OPTIONS`, `GOMEMLIMIT`, plus `MORPH_CPU_QUOTA_PERCENT` and `MORPH_MEMORY_LIMIT_MB`. A program that ignores them is not constrained.
+- **Native delay is halved.** `netem` and dummynet delay each pass. A packet crosses loopback once per direction, so the helper applies half the round-trip time.
 
-```
-MORPH_NET_LATENCY_MS         RTT to inject
-MORPH_NET_PACKET_LOSS_PCT    per-chunk loss probability
-MORPH_NET_BANDWIDTH_KBPS     optional token-bucket cap
-MORPH_SEED                   reproducible loss pattern
-MORPH_PROXY_HOST/PORT, MORPH_UPSTREAM_PORT   the adapter's own listener (for targets with an external upstream)
-```
+`reconcile_profile_statuses` copies those statuses back into a profile, so the dashboard can show what this host can really do before a run.
 
-A target that hosts its own localhost server (every app under `apps/`) reads `MORPH_NET_*` and fronts its server with the same `ProxyServer` class in-process (`apps/netshape.py`). `ProxyServer` semantics: `latency_ms` is an RTT, half per direction, chunks pipelined; a lost chunk is delivered late after `max(200 ms, 3 x RTT)`, doubling on consecutive losses, in order, never corrupted; after `max_retransmits` (6) consecutive losses the connection is reset (`ECONNRESET`), which is how "offline" surfaces; `bandwidth_kbps` is a shared token bucket; `jitter_ms` is Gaussian extra delay. The proxy is the default path on a developer laptop and on CI.
+### 5.3 The proxy hand-off
 
-### 5.3 Experiment engine (`morph/engine/`)
+Without the helper, nothing system-wide is intercepted. The adapter starts a `Proxy` and exports:
 
-Engine functions take `run_fn` callbacks (returning `bool` or `RunResult`) and an optional `on_event`, so they are testable without a target. `runners.py` builds the callbacks from a profile and a command: `build_baseline_and_candidates` yields `latency_only`, `loss_only` and `full_treatment` (`full_target` in the CLI) for a profile that requests both network fields.
+| Variable | Meaning |
+|---|---|
+| `MORPH_NET_LATENCY_MS` | Round-trip time to inject |
+| `MORPH_NET_PACKET_LOSS_PCT` | Loss probability per chunk |
+| `MORPH_NET_BANDWIDTH_KBPS` | Optional token-bucket cap |
+| `MORPH_NET_JITTER_MS` | Optional extra delay |
+| `MORPH_SEED` | Makes the loss pattern reproducible |
+| `MORPH_PROXY_HOST`, `MORPH_PROXY_PORT`, `MORPH_UPSTREAM_PORT` | The adapter's own listener, for a target with an external upstream |
+
+A target that hosts its own localhost server reads `MORPH_NET_*` and puts the same proxy in front of that server. Every `morph-demo` app does this.
+
+Proxy behaviour (`proxy.rs`):
+
+- Latency is a round trip. Each direction adds half. Chunks are pipelined, so latency never caps throughput.
+- Loss never corrupts or drops bytes. A lost chunk arrives late, after a stall of `max(200 ms, 3 x RTT)` that doubles on each consecutive loss. Order is kept.
+- After `max_retransmits` consecutive losses the connection is reset. That is how "offline" looks.
+- Bandwidth is one token bucket per direction, shared by every connection.
+- The loss pattern comes from ChaCha8 seeded with the run's seed.
+
+### 5.4 Process execution (`morph-exec`)
+
+- **No shell.** POSIX tokenises the command with shell rules. Windows passes the command line through untouched.
+- **Own process tree.** A new process group on POSIX. A Job Object on Windows: the child is created suspended, assigned to the job, then resumed.
+- **Limits.** `RLIMIT_NPROC` and `RLIMIT_NOFILE` in the child, clamped to the hard limit with a note. The child can also join a delegated cgroup by itself.
+- **Start gate.** When the helper must attach a cgroup, the child reports its pid on one pipe and waits on a second. The parent releases it after the attach. If the attach fails the gate closes and the child exits 126 without running the target.
+- **Timeout.** The whole tree gets SIGTERM, a grace period, then SIGKILL. On Windows the job is terminated. `error_type` is `TimeoutExpired`.
+- **Output.** stdout and stderr are bounded to 2 MiB each. The tail is kept. `parser.rs` extracts the error type, message and stack trace.
+- **Sampling.** Peak memory and CPU at 10 Hz. Faster sampling disturbed the timing-sensitive runs Morph measures.
+- **Open-file limit.** `sysinfo` raises the soft `RLIMIT_NOFILE` on its first use. `morph-exec` restores the original value, so a captured `fd_limit` does not drift during a session.
+
+---
+
+## 6. Experiment engine (`morph-engine`, `morph-service`)
+
+Engine functions take trial callbacks and an event sink. `morph-service` builds the callbacks from a profile and a command: a baseline, one candidate per isolated network variable (`latency_only`, `loss_only`) and the full target (`full_treatment`).
 
 | Mode | Function | What it does |
 |---|---|---|
-| Sequential isolation (default) | `sequential.run_sequential_experiment` | Paired round-robin trials; per-candidate `PairedEvidence` e-process (`anytime.py`); stop at `E >= K/alpha`; min 3 rounds, max 12 by default |
-| Batch isolation | `experiment.run_experiment` | N trials per condition; one-sided Fisher (`comparison.py`) with Holm across candidates; Newcombe CI |
-| Interaction | `experiment.detect_interaction` | The 2x2: `neither`, A, B, A+B; `interaction_confirmed` when only A+B is significant |
-| Threshold, Bayesian (default) | `boundary.locate_boundary` | Probabilistic bisection; logistic dose-response with floor/ceiling nuisance grid; credible interval; `never_fails` / `always_fails` guards |
-| Threshold, bisection | `threshold.search_threshold` | Deterministic halving, majority vote per probe |
-| Minimal set | `minimize.ddmin` | Delta debugging over deviating conditions; `batch_oracle` for flaky targets |
-| Classification | `classifier.classify_failure` | Four-way, Wilson lower bound for "internally flaky" |
-| Surface | `surface.py` | Latency x loss grid with safe / failing contour |
-| Blame | `blame.py` | Diff of passing vs failing traces (file, line, exception, duration) |
-| Invariant export | `exporter.py` | `test_morph_invariant.py` code generation |
+| Sequential isolation (default) | `sequential::run_sequential_experiment` | Paired round-robin trials. One e-process per candidate. Stops a candidate at `E >= K / alpha`. At least 3 rounds, 12 by default. |
+| Batch isolation | `batch::run_experiment` | N trials per condition. One-sided Fisher with Holm across candidates. Newcombe interval. |
+| Interaction | `batch::detect_interaction` | The 2x2 design with a Bayesian test for super-additivity. |
+| Threshold, Bayesian (default) | `boundary::locate_boundary` | Probabilistic bisection with a credible interval and two no-boundary hypotheses. |
+| Threshold, bisection | `threshold::search_threshold` | Deterministic halving with a majority vote per probe. |
+| Minimal set | `minimize::ddmin` | Delta debugging over the deviating conditions. |
+| Classification | `morph_stats::classify::classify_failure` | The four-way verdict. |
 
-Invalid trials: `progress.run_valid_trial` retries a `RunResult.invalid` result up to `INVALID_TRIAL_ATTEMPTS` times and raises `InvalidTrialError` if every attempt is invalid, so a setup problem is reported as such, never as a verdict.
+Before any experiment, `probe_setup` runs the command once with nothing applied. Its outcome is never evidence. It exists so an experiment stops with a setup error before spending trials on a command that cannot start.
 
-The maths, with references, is in [how-it-works.md](./how-it-works.md).
+Invalid trials are retried a few times. If every attempt is invalid the engine returns an error, never a verdict.
 
-### 5.4 Telemetry collector (`morph/telemetry/`)
-
-`run_with_telemetry(command, env, timeout, cwd, max_processes, fd_limit)`:
-
-- **`shell=False`.** POSIX: `shlex.split`, a bare `python`/`python3`/`python3.x` first token is pinned to `sys.executable`; the child starts in its own session (`start_new_session=True`). Windows: the command line is passed through untouched (only the leading bare `python` rewritten), `CREATE_NEW_PROCESS_GROUP`.
-- **Resource limits.** A `preexec_fn` applies `RLIMIT_NPROC` / `RLIMIT_NOFILE` (clamped to the host's hard limits, with a note) and joins `MORPH_CGROUP_PATH` when set. Installed only when something was requested.
-- **Timeout.** `communicate(timeout)`; on expiry the whole process group is signalled (SIGTERM, grace, SIGKILL) plus a psutil sweep for anything that left the group; `taskkill /T` on Windows. `error_type = "TimeoutExpired"`, exit code -1.
-- **Output.** stdout/stderr bounded to 2 MiB each, tail kept; `error_type` / `error_message` / `stack_trace` extracted from stderr by `parser.py`.
-- **Invalid.** Exit 2, 126, 127 and launch failures (`FileNotFoundError` -> 127, `PermissionError` -> 126) set `invalid=True` with a reason.
-- **Provenance.** `seed`, `morph_version`, `host_fingerprint`, `profile_hash`, `adapter`, `fidelity` (from `provenance.py` and the controller).
-- **Monitoring.** Peak RSS and CPU sampled at 10 Hz (not faster: enumerating the process table at 50 Hz perturbed the timing-sensitive runs Morph measures).
-
-### 5.5 Regression artifacts (`morph/regression/`)
-
-```
-.morph/regressions/<id>/
-  environment.json     # the EnvironmentProfile that triggers the failure
-  command.json         # {"command": ..., "timeout": ...}
-  expected.json        # {"exit_code": 0, "max_failure_rate": ...}
-  metadata.json        # created_at, failure_signature, provenance
-```
-
-`morph save` writes one; `morph replay <path|id> -n N` runs it and reports `COMPLIANT` / `VIOLATION`; `morph export <path|id> -o test_morph_invariant.py` writes a standalone pytest file that uses `morph.environment()` to apply the proxy conditions and asserts the safe envelope.
+The maths, the flow diagrams and the references are in [how-it-works.md](./how-it-works.md).
 
 ---
 
-## 6. API Contract (`morph/api/`)
+## 7. API (`morph-daemon`)
 
-Every route is mounted twice: under `/api/v1` and at the root (for existing clients). CLI and routes share `morph/api/defaults.py` and `morph/api/service.py`, so the same request means the same experiment however it arrives.
+`morph serve` starts an axum server on `127.0.0.1:8000`. Every route is mounted twice: under `/api/v1` and at the root. The dashboard's WebSocket URLs and a split deployment with `VITE_API_URL` use the root paths, so both stay.
 
-| Method | Path | Body | Response | Purpose |
-|---|---|---|---|---|
-| `GET` | `/health`, `/version` | none | status / versions | Liveness, Morph and runtime versions |
-| `POST` | `/profiles/capture` | none | `EnvironmentProfile` | Capture this machine |
-| `POST` / `GET` | `/profiles` | profile / none | `{"id"}` / list | Save, list saved profiles |
-| `GET` / `DELETE` | `/profiles/{id}` | none | profile / `{}` | Get, delete |
-| `POST` | `/profiles/reconcile` | profile | profile with statuses | What this host can reproduce |
-| `GET` | `/parameters` | none | `dict[str, ParameterMetadata]` | Control metadata for the UI |
-| `GET` | `/platform` | none | `PlatformInfo` | Host OS and run targets |
-| `POST` | `/run` | `{command, profile?, timeout?, cwd?}` | `RunResult` | One run under a profile (inline, not by id) |
-| `POST` | `/experiments` | `ExperimentConfig` | `ExperimentResult` | Blocking experiment (sequential or batch) |
-| `POST` | `/experiments/stream` | `ExperimentConfig` | `{experiment_id, status}` | Start in the background; events over WebSocket |
-| `GET` / `DELETE` | `/experiments`, `/experiments/{id}` | none | list / result | Cached results (50 max) |
-| `POST` | `/threshold`, `/threshold/stream` | `ThresholdRequest` (`method`, `max_trials`, `precision`, ...) | `ThresholdResult` / id | Threshold search |
-| `POST` | `/minimize` | `{command, profile, conditions?, runs, fail_rate}` | `MinimizeResult` | ddmin minimal condition set |
-| `POST` | `/surface`, `/blame`, `/export/invariant` | `SurfaceRequest` / ... | `SurfaceResult` / `DifferentialBlameResult` / file | 2D failure surface, differential blame, CI test |
-| `GET` / `POST` | `/regressions` | none / `{profile, command, ...}` | list / `{id}` | List, save |
-| `GET` / `DELETE` | `/regressions/{id}` | none | artifact / `{}` | Get, delete |
-| `POST` | `/regressions/{id}/replay` | `{trials?}` | `ReplayResult` | Replay |
-| `POST` | `/projects/upload`, `/projects/local`, `/projects/github` | ... | `ProjectInfo` | Connect a project |
-| `GET` / `PUT` / `DELETE` | `/projects`, `/projects/{id}` | ... | list / `ProjectInfo` | Registry |
-| `POST` | `/projects/{id}/install` | none | `ProjectInfo` | Build the per-project venv |
-| `GET` / `POST` | `/projects/github/auth-status`, `/github/device-code`, `/github/poll-token`, `/github/repos` | ... | ... | GitHub auth and repo listing |
+Handlers are thin. The CLI and the daemon share `morph-service` and its defaults, so the same request means the same experiment however it arrives. Errors have the shape `{"detail": ...}`. `GET /openapi.json` serves the generated document. `contracts/openapi.python.json` is the contract it must keep honouring.
 
-### WebSocket
-
-| Path | Payload | Purpose |
+| Method | Path | Purpose |
 |---|---|---|
-| `/ws/experiment/{id}` | `{"type": "event", ...TrialEvent}` then `{"type": "done", "result"}` or `{"type": "error"}` | Live experiment |
-| `/ws/threshold/{id}` | same shape with `search_probe` events | Live threshold search |
+| `GET` | `/health`, `/version` | Liveness, Morph version |
+| `GET` | `/parameters`, `/platform` | Control metadata for the UI, host OS and run targets |
+| `POST` | `/profiles/capture` | Capture this machine |
+| `POST`, `GET` | `/profiles` | Save, list |
+| `GET`, `DELETE` | `/profiles/{id}` | Get, delete |
+| `POST` | `/profiles/reconcile`, `/profiles/fidelity` | What this host can reproduce, per field |
+| `POST` | `/run` | One run, under a profile or unconstrained |
+| `POST`, `GET` | `/experiments` | Blocking experiment, list of cached results |
+| `POST` | `/experiments/stream` | Start in the background, events over WebSocket |
+| `GET`, `DELETE` | `/experiments/{id}` | Cached result, cancel or delete |
+| `POST` | `/threshold`, `/threshold/stream` | Threshold search, blocking or streamed |
+| `DELETE` | `/threshold/{id}` | Cancel |
+| `POST` | `/minimize` | Minimal condition set |
+| `POST` | `/export/invariant` | A shell test for a safe envelope |
+| `GET`, `POST` | `/regressions` | List, save |
+| `GET`, `DELETE` | `/regressions/{id}` | Get, delete |
+| `POST` | `/regressions/{id}/replay` | Replay |
+| `POST` | `/projects/upload`, `/projects/local`, `/projects/github` | Connect a project |
+| `GET` | `/projects` | List |
+| `GET`, `PUT`, `DELETE` | `/projects/{id}` | Get, update, remove |
+| `POST` | `/projects/{id}/install` | Build the project's environment |
+| `GET`, `POST` | `/projects/github/auth-status`, `/device-code`, `/poll-token`, `/repos` | GitHub sign-in and repository list |
+
+The server keeps the 50 most recent experiments and threshold searches.
+
+### 7.1 WebSocket streams (`ws.rs`)
+
+`/ws/experiment/{id}` and `/ws/threshold/{id}` deliver one job's progress.
+
+```mermaid
+sequenceDiagram
+    participant D as Dashboard
+    participant API as morph-daemon
+    participant J as background job
+    participant L as per-job event log
+
+    D->>API: POST /experiments/stream
+    API->>J: start the job
+    API-->>D: experiment_id
+    J->>L: event, appended in order
+    D->>API: open the WebSocket for that id
+    alt unknown id
+        API-->>D: close with code 4404
+    else known id
+        API-->>D: frame type connected
+        L-->>D: replay of every event so far
+        loop until the job ends
+            J->>L: event
+            L-->>D: frame type event
+        end
+        J->>L: terminal frame
+        L-->>D: frame type done with the result, or type error
+        API-->>D: close with code 1000
+    end
+```
+
+Guarantees:
+
+- **In order, exactly once.** Each event goes into the job's log and into every subscriber's queue under one lock. A late subscriber gets the log replayed into its queue under that same lock.
+- **No sending under the lock.** Each socket drains its own queue.
+- **Bounded.** At most 50 logs. stdout and stderr tails in events are cut to 2048 characters.
+- **Clear endings.** `{"type": "done", "result": ...}` or `{"type": "error", "message": ...}`. An error frame also says `cancelled` or `setup_error` when that is the cause.
+
+### 7.2 Security (`security.rs`)
+
+The server runs commands on the machine it is started on, and it has no authentication. So:
+
+- It binds loopback by default.
+- CORS allows the dashboard's dev origins and the server's own origin. Never `*`, never with credentials. `MORPH_EXTRA_ORIGINS` and `--origin` add more.
+- The `Host` header must be a loopback name, plus any in `MORPH_ALLOWED_HOSTS`. DNS rebinding cannot get around the origin list.
+- Regression ids are validated and confined to the store. Uploads are limited to 50 MB, and absolute paths or `..` in a file name are refused.
+
+### 7.3 The dashboard (`dashboard.rs`)
+
+`morph serve` serves a built dashboard from the API's own origin: one port, no CORS. It looks in `MORPH_DASHBOARD_DIR`, then `../share/morph/dashboard` next to the binary, then `frontend/dist`. A path that is not an API route or a real file gets `index.html`, but only for a browser navigation.
 
 ---
 
-## 7. CLI Interface (`morph/cli/main.py`)
+## 8. Regression bundles (`morph-regress`)
+
+```mermaid
+flowchart LR
+    subgraph v1["v1 bundle, written by the Python implementation"]
+        e1["environment.json"]
+        c1["command.json"]
+        x1["expected.json<br/>exit_code or expected_exit_code"]
+        m1["metadata.json"]
+    end
+    subgraph v2["v2 bundle, written by morph save"]
+        b2["bundle.json<br/>format morph.bundle, version 2, writer"]
+        e2["environment.json"]
+        c2["command.json"]
+        x2["expected.json<br/>expected_exit_code, expected_max_failure_rate"]
+        m2["metadata.json<br/>regression_id, failure_signature, created_at, metadata"]
+    end
+    v1 --> load["bundle::load_path"]
+    v2 --> load
+    newer["bundle.json with a version above 2"] --> refuse["refused with a clear error"]
+    load --> art["RegressionArtifact"]
+    art --> replay["morph replay<br/>COMPLIANT or VIOLATION"]
+    art --> export["morph export<br/>shell, pytest or GitHub Actions"]
+```
+
+- A bundle lives in `.morph/regressions/<id>/`.
+- A **v2** bundle starts with `bundle.json`. A **v1** bundle has no manifest and may spell the expected keys either way. Both load. `fixtures/bundles/flagship-v1` is the test for that.
+- A bundle written by a newer format is refused. It is never misread.
+- A regression id is a bare name, `[A-Za-z0-9._-]+`. It is looked up in the working directory and then in every parent, the way git finds `.git`. A regression replays from anywhere inside its project.
+- `morph replay <id> -n N` runs the command N times under the bundle's environment. It matches when the failure rate is within `expected_max_failure_rate`.
+- `morph export <id>` writes `test_morph_<id>.sh` (default), a pytest file, or a GitHub Actions step. Each one only calls the `morph` binary, so it works whatever language the project uses.
+
+---
+
+## 9. CLI (`morph-cli`)
 
 ```bash
 # projects
-morph connect owner/repo [--branch b] [--install] [--name n]     # or a URL or a local path
+morph connect owner/repo [--branch b] [--name n] [--no-install]   # or a URL, or a local path
 morph projects [--rm id]
 morph reinstall <id|name>
 
 # environments
 morph capture [-o profile.json] [--json]
-morph define [-t default|high-latency|constrained] [--latency ms] [--loss pct] -o target.json
+morph define [-t default|high-latency|constrained] [--latency ms] [--loss pct] [-o target_profile.json]
 
 # run and experiment
-morph run -c "<cmd>" [-p profile.json] [--cwd d] [--timeout s] [--force-proxy] [--cloud] [--json]
-morph experiment -c "<cmd>" [-p profile.json] [--mode sequential|batch] [-n trials] [--max-rounds r] [--alpha a] [--latency ms] [--loss pct] [--json]
-morph demo [--max-rounds r] [--latency 120] [--loss 18]          # apps/pool_retry, sequential 2x2
-morph threshold -c "<cmd>" --parameter network.latency_ms --low 0 --high 500 [--method bayes|bisect] [-n trials] [--max-trials t] [--precision p]
-morph minimize -c "<cmd>" -p profile.json [--condition f ...] [-n runs] [--fail-rate r]
-morph cloud [-p profile.json]                                     # capability check + worker probe
+morph run -c "<cmd>" [-p profile.json] [--latency ms] [--loss pct] [--cpu-quota pct] [--force-proxy] [--cloud]
+morph experiment -c "<cmd>" [-p profile.json] [--mode sequential|batch] [-n trials] [--max-rounds r] [--alpha a]
+morph demo [--max-rounds r] [--latency 120] [--loss 18]
+morph threshold -c "<cmd>" --parameter network.latency_ms [--low 0] [--high 500] [--method bayes|bisect]
+morph minimize -c "<cmd>" -p profile.json [--condition field ...] [-n runs] [--fail-rate r]
+morph cloud [-p profile.json]
 
 # regressions
-morph save --id <id> -p profile.json -c "<cmd>" [--expected-exit 0] [--max-failure-rate r]
+morph save --id <id> -p profile.json -c "<cmd>" [--max-failure-rate r] [--signature text] [--force]
 morph replay <path|id> [-n trials]
-morph export <path|id> [-o test_morph_invariant.py]
+morph export <path|id> [--format sh|pytest|github] [-o file]
 
 # interfaces and health
-morph serve [--host h] [--port 8000] [--reload] [--origin o]
-morph tui [--demo]
+morph serve [-H host] [-p 8000] [--origin o] [--dashboard dir]
 morph doctor [--no-network] [--json]
+morph version [--json]
+morph helper status|cleanup|install
 ```
 
-`--project <id>` on `run`, `experiment`, `threshold` and `minimize` fills the command and working directory from the registry. Diagnostics go to stderr; `--json` keeps stdout machine-readable. Exit codes: 0 ok, 1 failure/violation, 2 not reproducible / usage.
+Conventions every subcommand follows:
+
+- `--profile/-p`, `--command/-c`, `--project`, `--cwd`, `--trials/-n`, `--timeout` and `--json` mean the same thing everywhere.
+- `--project <id>` fills the command and working directory from the registry.
+- With `--json`, stdout carries exactly one JSON document. Diagnostics and progress go to stderr.
+
+| Exit code | Meaning |
+|---|---|
+| 0 | Success, or no effect found |
+| 1 | A failure result: the run failed, an effect was found, a replay was a violation |
+| 2 | Usage or setup error, or not reproducible anywhere |
+| 3 | No threshold in range |
+| 124 | The run timed out |
+| 128 + n | The run died from signal n |
 
 ---
 
-## 8. Frontend and TUI
+## 10. Configuration
 
-**Dashboard** (`frontend/`, React + TypeScript + Vite): talks to the API at `/api/v1`, subscribes to `/ws/experiment/{id}` for live trials; screens for environment configuration, preparing, experiment, verdict, threshold and surface. The UI contract is in [ui-spec.md](./ui-spec.md).
-
-**TUI** (`morph tui`, Textual): `orchestrator.py` builds `RunResult`-returning runners and drives the engine with an `on_event` callback inside a thread worker; `EXPERIMENT_MODES = ("sequential", "batch")`, `THRESHOLD_METHODS = ("bayesian", "bisection")`. Screens: home, environment, experiment, monitor, threshold, projects, regressions. Widgets: condition lanes (one per candidate, with the live e-value), interaction matrix, profile diff, sliders, threshold gauge, verdict card. `morph tui --demo` replays a recorded experiment with no target app or network.
-
----
-
-## 9. Data Flow: End-to-End Walkthrough
-
-The flagship, as measured (see `apps/pool_retry/README.md`):
-
-```
-1. profile      profiles/flagship.json: network.latency_ms 120 (RTT), packet_loss_percent 18, both `requested`
-2. reproduce    MacOSAdapter (no root) -> ProxyAdapter -> exports MORPH_NET_LATENCY_MS=120, MORPH_NET_PACKET_LOSS_PCT=18, MORPH_SEED
-3. run          collector launches `python -m apps.pool_retry test` (pinned interpreter, own session)
-                app fronts its server with ProxyServer; 16 requests through a 2-slot pool; deadline 2.8 s
-                -> exit 1, stdout {"result":"fail","signal":"DeadlineExceeded",...}, RunResult.fidelity network.*=reproduced (proxy)
-4. isolate      morph experiment (sequential, 12 rounds max)
-                round k: baseline, then latency_only / loss_only / full_target in rotating order; e-value per candidate
-                baseline 0/12, latency_only 0/12, loss_only 0/12, full_target 9/9: E = 102 after 9 pairs, stopped early, anytime p = 0.0098
-5. classify     baseline never failed, full_target significantly worse -> environment_caused; strongest: full_target
-6. interaction  detect_interaction: A alone no_effect, B alone no_effect, A+B significant -> interaction_confirmed
-7. threshold    locate_boundary on network.latency_ms with loss held at 18 %: credible interval around the flip
-8. minimize     ddmin over {latency_ms, packet_loss_percent, ...} -> {latency_ms, packet_loss_percent}
-9. fix          --fixed (pool sized to the batch); the same experiment: every leg 0/12, no_effect
-10. regression  morph save; morph replay -> COMPLIANT; morph export -> test_morph_invariant.py
-```
-
----
-
-## 10. Environment Comparison Logic
-
-`reconcile_profile_statuses(profile, adapter)`: OS family equal -> `reproduced` (version `approximated`), else `unavailable`; CPU cores `approximated` when the adapter claims `cpu`, architecture `reproduced` only when it matches `platform.machine()`; memory `approximated` or `unavailable`; locale and timezone `reproduced` when the adapter claims `locale`; network `reproduced` (bandwidth `approximated`) when it claims `network`. After the run, `RunResult.fidelity` records what actually happened per field, which is what the UI should show.
-
-`cloud.capability.assess_locally(profile)` decides whether **another machine** is needed: more RAM (2 % tolerance), more cores, a different architecture, or a different OS family. Locale, timezone, limits and shaping are never shortfalls.
-
----
-
-## 11. Demo Failure Corpus
-
-Six apps under `apps/`, each with a one-line fix behind `--fixed`, a two-tier self-test and a profile under `profiles/`. Numbers are failures / trials on macOS through Morph's own paths.
-
-| App | Knob | Baseline | Under condition | Classification |
-|---|---|---|---|---|
-| A `timeout` | `network.latency_ms` (RTT) | 0/20 | 20/20 at 120 ms; flips at ~42 ms | environment-caused |
-| B `pool_retry` (flagship) | latency **and** loss | 0/20 | 19/20 at 120 ms / 18 %; each alone 0/20 | environment-caused, interaction |
-| C `race` | `cpu.quota_percent` (Linux root) or `env_vars.MORPH_C_YIELD_EVERY` | 0/10 | 10/10 | environment-exposed |
-| D `locale_parse` | `locale.locale` = de_DE (comma decimal) | 0/5 | 5/5 | environment-caused |
-| E `fd_limit` | `process.fd_limit` = 64 | 0/10 | 10/10; flips between 96 and 112 | environment-caused |
-| F `tz_dst` | `locale.timezone` = America/Sao_Paulo | 0/5 | 5/5 | environment-caused |
-
-Signals: `TimeoutException`, `DeadlineExceeded`, `RaceDetected`, `LocaleParseMismatch`, `EMFILE`, `ScheduleDrift`. Details, mechanisms and the verification protocol: [faultyapps.md](./faultyapps.md).
-
----
-
-## 12. Cloud Fallback Architecture
-
-```
-morph run --cloud -p profile.json -c "<cmd>"
-      |
-  assess_locally(profile)
-      |
-  reproducible here?  --yes-->  local RuntimeController.run
-      |
-      no
-      |
-  worker configured (morph.yaml cloud: / MORPH_CLOUD_*)?  --no-->  NotReproducibleAnywhere (exit 2)
-      |
-      yes
-      |
-  ssh worker 'morph run --profile <stdin> --command ... --json'  -->  RunResult (with the worker's provenance)
-```
-
-Transport is SSH to any Linux box (GCP instance, Raspberry Pi); there is no second execution engine and no provider API. Dispatch is **explicit**: without `--cloud`, a configured worker never changes a local run. Details and worker setup: [cloud.md](./cloud.md).
-
----
-
-## 13. Configuration
-
-`morph.yaml` is found by walking up from the working directory, stopping at a git root or `$HOME`; a malformed file warns and falls back to defaults.
+`morph.yaml` holds project settings and is committed. `.env` holds secrets and per-machine values and is gitignored. Both are found by walking up from the working directory, stopping at a git root or the home directory. A value already in the environment wins over `.env`.
 
 ```yaml
 version: "1.0"
 default_trials: 5
 significance_level: 0.05
-proxy_port: 9876              # ProxyAdapter's own listener; targets that host their own server use MORPH_NET_* instead
+proxy_port: 9876
 
 adapters:
-  network: proxy              # "proxy" | "native"
+  network: proxy          # proxy or native
   cpu: native
   memory: native
   locale: native
 
+github:
+  client_id: ""           # public id of an OAuth App with the device flow enabled
+  scope: repo,read:user
+
 cloud:
-  provider: ssh               # provenance only: ssh | gcp | pi
-  host: ""                    # keep blank in git; MORPH_CLOUD_HOST wins
-  user: ""                    # MORPH_CLOUD_USER
-  python: ~/morph/.venv/bin/python
-  workdir: ~/morph
+  enabled: true
+  provider: gcp           # provenance only: the transport is always SSH
+  host: ""                # keep blank in git, MORPH_CLOUD_HOST wins
+  user: "morph-worker"
+  ssh_key: ~/.ssh/morph_gcp
+  binary: /home/morph-worker/.cargo/bin/morph
+  workdir: /home/morph-worker/morph
 ```
 
-Environment: `MORPH_CLOUD_HOST` / `MORPH_CLOUD_USER` / `MORPH_CLOUD_SSH_KEY` (aliases `MORPH_WORKER_*`), `MORPH_NO_NETWORK=1` (no SSH ever), `MORPH_SEED` (reproducible loss), `MORPH_CGROUP_PATH` (delegated cgroup for quota/memory without root), `MORPH_GITHUB_TOKEN` / `GITHUB_TOKEN` / `GH_TOKEN`.
+| Variable | Effect |
+|---|---|
+| `MORPH_CLOUD_HOST`, `MORPH_CLOUD_USER`, `MORPH_CLOUD_SSH_KEY` | The worker (`MORPH_WORKER_*` are aliases) |
+| `MORPH_NO_NETWORK` | No SSH and no native shaping, ever. Set in tests and CI. |
+| `MORPH_NO_NATIVE` | Never use the helper |
+| `MORPH_NO_SUDO` | Never try `sudo -n` to start the helper |
+| `MORPH_SEED` | Reproducible loss pattern |
+| `MORPH_CGROUP_PATH` | A delegated cgroup v2 directory for CPU and memory limits without root |
+| `MORPH_SHAPERD`, `MORPH_SHAPERD_SOCKET` | Where the helper binary and its service socket are |
+| `MORPH_HOME`, `MORPH_STATE_DIR` | Move `~/.morph` and the user journal |
+| `MORPH_DASHBOARD_DIR` | A built dashboard to serve |
+| `MORPH_EXTRA_ORIGINS`, `MORPH_ALLOWED_HOSTS` | Extra browser origins and host names for `morph serve` |
+| `MORPH_GITHUB_TOKEN`, `GITHUB_TOKEN`, `GH_TOKEN`, `GITHUB_CLIENT_ID` | GitHub access |
+| `MORPH_ENV_FILE` | A specific `.env` file |
 
 ---
 
-## 14. Error Handling Rules
+## 11. Error handling rules
 
-As implemented today; intent is noted where the code still falls short.
-
-1. **Adapter failures fall back, and say so.** A native shaping command that fails is undone and recorded; the adapter falls back to the proxy and reports the mechanism in `fidelity`. Conditions with no mechanism on this host (CPU/RAM on macOS) are `unavailable` with an env hint, never claimed as applied.
-2. **Subprocess timeouts.** Default 30 s, `profile.process.timeout_s` overrides. The whole process tree is killed. A timeout counts as a failure (`TimeoutExpired`, exit -1).
-3. **Invalid trials are not evidence.** Exit 2 / 126 / 127 / launch failure -> `invalid`; the engine retries a few times, then raises `InvalidTrialError` rather than reporting a verdict.
-4. **Partial reproduction is visible.** `reconcile_profile_statuses` before, `fidelity` after: a run never claims full reproduction when a condition was skipped.
-5. **Native side effects survive crashes.** `runtime/state.py` records every `tc` / dummynet / cgroup change with its undo command before applying it; `morph doctor` cleans up. Intent not yet implemented: a proxy that dies mid-batch does not automatically invalidate and re-queue that batch's trials.
-6. **Statistics stay honest under live viewing.** Only anytime-valid quantities (e-values, credible intervals, Wilson bounds) are streamed; Fisher p-values are computed once, at the end, and labelled.
-
----
-
-## 15. Testing Strategy
-
-| Tier | Scope | Command | When |
-|---|---|---|---|
-| Unit + integration (`tests/`, 28 modules) | schema, comparison maths, anytime e-process, boundary posterior, sequential engine, threshold, classifier, adapters, proxy, collector, runner, controller, regression, API routes, WebSocket stream, projects, cloud (SSH mocked, `MORPH_NO_NETWORK`), TUI, e2e | `pytest -q --timeout=120` | every push and PR, blocking |
-| Corpus contract tier (`apps/`) | baseline passes, condition fails, exit codes, JSON line, clean stderr; ~10 s | `pytest apps -m "not slow"` | every push and PR, blocking (`sudo locale-gen de_DE.UTF-8` first; Linux/root-only tests skip themselves) |
-| Corpus statistical tier | acceptance rates over 10 to 20 trials with binomial-aware bounds | `pytest apps -m slow` | every push and PR, advisory (`continue-on-error`) |
-| Lint | `ruff check morph/ tests/ apps/` | | blocking |
-| CLI smoke, proxy self-check | `morph --help`, `morph capture`, `morph run`, `python -m morph.runtime.adapters.proxy` | | blocking |
-| Frontend smoke | dashboard loads against a running `morph serve` | manual / Playwright | pre-review |
-| End to end on hardware | `tc netem` on the Pi vs the proxy; `apps/race` under a real cgroup quota | manual | pre-demo |
-
-Markers `slow`, `needs_linux`, `needs_root` are registered in `pyproject.toml` with `--strict-markers`; `apps/conftest.py` turns the platform markers into skips.
+1. **Fall back, and say so.** When the helper is missing or refuses, the adapter uses the proxy or a hint and records the mechanism in `fidelity`. A condition with no mechanism on this host is `unavailable`. It is never claimed as applied.
+2. **Timeouts are failures.** The default is 30 s. `process.timeout_s` overrides it. The whole process tree is killed.
+3. **Invalid trials are not evidence.** Exit 2, 126, 127 and launch failures are retried, then reported as a setup problem.
+4. **Partial reproduction is visible.** `reconcile` before a run, `fidelity` after. A run never claims full reproduction when a condition was skipped.
+5. **Native side effects survive crashes.** The helper journals every change before making it and reverts on disconnect. `morph helper cleanup` undoes what a dead helper left, and `morph doctor` undoes leftovers in the user-level journal. See [helper.md](./helper.md).
+6. **Statistics stay honest under live viewing.** Only anytime-valid numbers are streamed. Fisher p-values are computed once, at the end, and labelled.
+7. **No silent rerouting.** A worker is used only with `--cloud`. A worker that is down is an error, not a quiet local run.
 
 ---
 
-## 16. Security and Privacy
+## 12. Testing
 
-- The profiler captures application-relevant conditions only: no browser history, documents or credentials. `env_vars` in a profile are the ones a developer typed, not a dump of `os.environ`.
-- Targets run with `shell=False`; a command string is tokenised, never handed to a shell.
-- The proxy relays only connections made to its own port (or the in-app proxy an app opts into); nothing system-wide is intercepted.
-- Cloud workers receive the profile and the command over SSH in batch mode with no password prompts; the worker uses its own checkout, never the developer's filesystem.
-- `morph.yaml` is committed without a worker host or key; credentials come from `MORPH_CLOUD_*`.
+`cargo test --workspace` runs unit tests in every crate and one integration suite per crate. The statistics and the engine are compared with `fixtures/golden/`. The tiers, the parity rule and the cross-platform checks are in [contributing.md](./contributing.md).
 
 ---
 
-## 17. Glossary
+## 13. Security and privacy
+
+- The profiler reads application-relevant conditions only. No browser history, documents or credentials. `env_vars` in a profile are the ones a developer typed, not a dump of the environment.
+- Targets run without a shell. A command string is tokenised, never handed to `sh`.
+- The proxy relays only connections made to its own port. Nothing system-wide is intercepted without the helper.
+- The helper is a separate root binary with a small protocol, validated inputs and fixed tool paths. See [helper.md](./helper.md).
+- A GitHub token is never put in a URL or on a command line. `git` gets it through its env-only config for one process.
+- A worker gets the profile and the command over SSH in batch mode. It uses its own checkout, never the developer's files.
+- `morph.yaml` is committed without a worker host or key.
+
+---
+
+## 14. Glossary
 
 | Term | Definition |
 |---|---|
-| **Profile** | A portable JSON description of a machine's environment conditions, one `{value, status}` per field |
-| **Capture / Define** | Recording a real machine's conditions / typing a target by hand |
-| **Reproduction** | Applying a profile's conditions on another machine; per-field fidelity says how |
-| **Baseline** | Trials under the unconstrained host |
-| **Treatment / candidate** | Trials with one condition (or the full target) applied |
-| **Pair** | One baseline trial and one treatment trial run back to back in the same round |
-| **E-value** | Anytime-valid evidence against "no difference"; reject at `K/alpha` |
-| **Isolation** | Determining which condition raises the failure rate |
+| **Profile** | A portable JSON description of a machine's conditions, one `{value, status}` per field |
+| **Capture, define** | Recording a real machine's conditions, or typing a target by hand |
+| **Reproduction** | Applying a profile on another machine. Per-field fidelity says how. |
+| **Adapter** | The object that applies one run's conditions and reports the fidelity |
+| **Helper** | `morph-shaperd`, the root process that makes native changes |
+| **User-space proxy** | A TCP relay with a delay line and a retransmission-stall loss model. Needs no privileges. |
+| **Baseline** | Trials on the unconstrained host |
+| **Candidate** | One condition, or the full target, applied |
+| **Pair** | One baseline trial and one candidate trial from the same round |
+| **E-value** | Anytime-valid evidence against "no difference". Reject at `K / alpha`. |
 | **Interaction** | A failure that only occurs when two conditions are combined |
-| **Threshold / boundary** | The parameter value where failures begin; reported as a credible interval |
-| **Minimal set** | The 1-minimal subset of conditions that still reproduces the failure (ddmin) |
-| **Environment-caused / exposed / application-internal / no effect** | The four-way verdict |
-| **Invalid trial** | A run the app could not attempt (exit 2, 126, 127, launch failure); retried, never counted |
-| **Fidelity** | Per-field record of the mechanism actually used and its status |
-| **Regression bundle** | A saved, replayable record of a discovered failure and its conditions |
-| **Adapter** | Platform-specific application of conditions; `ProxyAdapter` is the unprivileged fallback |
-| **User-space proxy** | A TCP relay with an RTT delay line and an RTO-based loss model, no kernel access needed |
+| **Boundary** | The parameter value where failures begin, reported as a credible interval |
+| **Minimal set** | The 1-minimal subset of conditions that still reproduces the failure |
+| **Invalid trial** | A run the app could not attempt. Retried, never counted. |
+| **Fidelity** | Per-field record of the mechanism used and its status |
+| **Regression bundle** | A saved, replayable record of a failure and its conditions |

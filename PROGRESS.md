@@ -1,117 +1,105 @@
-# Morph Build Progress
+# Morph build progress
 
-> Living status file. Update this after any future work on this codebase so a
-> fresh agent or session can pick up with full context.
+> Living status file. Update it after any work on this codebase, so a new
+> session can pick up with full context.
 
-## Where things stand (2026-09-07, branch `feat/production-hardening`)
+## Where things stand (2026-10-09, `main`)
 
-A full audit-and-fix pass was run over every layer (engine, runtime, API, CLI,
-TUI, GUI, demo apps, docs) ahead of the hackathon's first review
-(1:00 to 5:00 am on 2026-09-08). Work lives on `feat/production-hardening`,
-built in a git worktree so the landing-page session on `feat/landing-page`
-was never disturbed. Commit identity: `Ad1th <adith2505@outlook.com>`, no AI
-attribution trailers, no em dashes in docs or UI copy.
+Morph is a Rust workspace. The port from Python is complete and the Python
+implementation is removed from `main`. The baseline is the tag `python-final`
+(`ea9d9f4`). Read the old source with `git show python-final:morph/...`.
 
-**Verified state:** `pytest tests` 465 passed / 1 skipped; `pytest apps -m
-"not slow"` 40 passed (slow statistical tier 17 passed, 1 Linux-only skip);
-`ruff check morph tests apps` clean; `npm run build` and `oxlint` clean;
-`morph demo` runs end to end in 1 min 46 s on macOS with no root and reaches
-`environment_caused` (E = 102 after 9 pairs, anytime p = 0.0098).
+| Part | State |
+|---|---|
+| Rust workspace | 16 crates under `crates/`, three binaries: `morph`, `morph-shaperd`, `morph-demo` |
+| Dashboard | `frontend/` (React, TypeScript, Vite), served by `morph serve` |
+| Python | none: `git ls-files '*.py'` is empty |
+| CI | `rust.yml` and `release.yml` are in place. Runs are blocked by org billing (see Known gaps). |
+| Docs | rewritten for Rust, with diagrams, in `docs/` |
 
-### Research-grade engine additions (`morph/engine/`)
+House rules: commit with your own verified GitHub account, no AI attribution
+trailers, no em dashes in docs, UI copy or comments.
 
-- `anytime.py`: exact paired e-values (Robbins' Beta-mixture against the
-  fair-coin conditional null). Monte Carlo: 2.1 % false positives under
-  continuous monitoring at alpha 5 %, power 1.0 at 30 pairs for 5 % vs 70 %.
-- `sequential.py`: paired round-robin isolation with a K/alpha evidence
-  budget (family-wise error at alpha) and early stopping. Default mode for
-  `morph experiment`, the API, the TUI and the GUI.
-- `boundary.py`: probabilistic bisection (Horstein; Waeber, Frazier and
-  Henderson) with a logistic dose-response model, learned floor/ceiling, two
-  no-boundary hypotheses, credible intervals, `increasing=False` for
-  parameters that hurt when smaller (fd limits). 40 noisy runs: median error
-  4 ms vs 21 ms for plain bisection, worst 24 ms vs 150 ms.
-- `comparison.py`: one-sided Fisher, Holm-Bonferroni across candidates,
-  risk difference with Newcombe intervals, `minimum_trials_for_significance`.
-- `experiment.py`: Bayesian 2x2 interaction test (`interaction_probability`,
-  Jeffreys posteriors, confirmed only above 0.95 with weaker singles).
-- `minimize.py`: ddmin over conditions, `batch_oracle`.
-- `errors.py`: `InvalidTrialError`; invalid trials (exit 2, 126, 127, launch
-  failures) are retried three times then reported as a setup problem, never a
-  failure. `blame.py` no longer fabricates file/line/fix.
+## How it was built
 
-### Runtime (`morph/runtime`, `morph/telemetry`, `morph/cloud`)
+Branches are numbered in the order they merged.
 
-- Proxy rewritten: per-direction delay line (latency_ms is RTT), loss as a
-  retransmission stall (max(200 ms, 3 x RTT), doubling), never corruption;
-  bandwidth token bucket, jitter, `seed`/`MORPH_SEED`. `tests/test_proxy.py`.
-- Adapters: per-field fidelity report (`fidelity_report()`), crash-safe
-  shaping state in `~/.morph/state/shaping.json` (`morph/runtime/state.py`),
-  `tc qdisc replace`, real pf anchor on macOS root path, honest capabilities.
-- Controller never dispatches to a worker; `--cloud` goes through
-  `morph/cloud/dispatch.py` and fails loudly. One `cloud:` config block
-  (`WorkerConfig` is an alias). `MORPH_NO_NETWORK=1` keeps tests offline.
-- Collector: process-group kill, bounded 2 MB capture, `errors="replace"`,
-  rlimits clamped, provenance (`seed`, `morph_version`, `host_fingerprint`,
-  `profile_hash`, `adapter`, `fidelity`) on every `RunResult`.
-- Security: regression ids validated and store-confined; GitHub token only via
-  `GIT_CONFIG_*` env, never argv or `.git/config`; SSH `BatchMode`,
-  `StrictHostKeyChecking=accept-new`.
-- Profiler: IANA timezone, POSIX locale plus BCP-47 `language_tag`.
+| Branch | What it added |
+|---|---|
+| 01 | fixtures, contracts, the workspace, the ADR |
+| 02 to 05 | `morph-types`, `morph-stats`, `morph-engine`, `morph-profile` |
+| 06 to 09 | `morph-exec`, `morph-shape-proto`, `morph-shape`, `morph-shaperd`, `morph-runtime` |
+| 10 to 13 | `morph-regress`, `morph-projects`, `morph-remote`, `morph-service` |
+| 14 to 16 | `morph-daemon`, `morph-cli`, `morph-corpus` |
+| 17 | build fixes: the workspace compiles and formats on Windows, the open-file limit no longer drifts (#17, #19, #20, #21, #22) |
+| 18 | contract tests for the six demo apps, and the end-to-end flagship test |
+| 19 | capture and export fixes: Windows locale, link type on every OS, interpreter detection, exports that work from any folder (#18, #23, #24, #25, #26) |
+| 20 | the integration tests run on Windows, through the `morph-probe` test binary (#27) |
+| 21 | the Python implementation removed; README rewritten; dashboard checked against `morph serve` |
+| 22 | CI jobs for the dashboard, `cargo deny` and a smoke test; the release workflow; Dependabot, CODEOWNERS, templates |
+| 23 | the docs rewritten for Rust, with mermaid diagrams |
 
-### API and CLI (`morph/api`, `morph/cli`)
+Issues #17 to #27 are closed. The design record and every decision made on
+the way are in [docs/adr/0001-rust-port.md](docs/adr/0001-rust-port.md).
 
-- `service.py` is the single orchestration path for CLI, API and TUI.
-- CORS restricted to localhost origins, `allow_credentials=False`,
-  TrustedHost, loopback bind by default; `/projects/github/cli-token` removed;
-  ids validated; upload symlink/size guards; setup errors are HTTP 422 / CLI
-  exit 2; lifespan cancels jobs and cleans shaping on shutdown.
-- New: `/api/v1` prefix (old paths kept), `/health`, `/version`,
-  `POST /threshold/stream` + `/ws/threshold/{id}`, `DELETE /threshold/{id}`,
-  `POST /minimize`, `POST /profiles/fidelity`, `GET/DELETE /experiments`.
-- CLI: `--mode sequential|batch`, `--max-rounds`, `--alpha`, `threshold
-  --method bayes|bisect`, `minimize`, `doctor`, `demo`, `--version`, pure
-  `--json` on every path, documented exit codes (0/1/2/3/124).
-- CI: frontend job, ubuntu + macOS matrix, blocking apps fast tier.
+## Verified state
 
-### TUI (`morph/tui`)
+Checked on this tree before the last merge:
 
-Redesigned on a wine-palette Textual theme (`theme.py`): sequential evidence
-tracks, DECISIVE stamps, Bayesian gauge with credible band, help overlay,
-command palette, cancel, evidence pane, responsive at 80x24 and up. See
-`docs/tui.md`.
+| Check | Linux (WSL2, Ubuntu 24.04) | Windows 11 (GNU toolchain) | macOS |
+|---|---|---|---|
+| `cargo fmt --all --check` | clean | clean | not run |
+| `cargo clippy --workspace --all-targets -- -D warnings` | clean | clean | type-checked by cross clippy for `aarch64-apple-darwin` |
+| `cargo test --workspace` | 130 passed, 2 ignored | 110 passed, 2 ignored | not run since branch 16 |
+| the ignored flagship test | passes | passes | not run since branch 16 |
+| `cargo deny check` | passes | not run | not run |
+| dashboard against `morph serve` | not run | every screen, no console errors | not run |
 
-### GUI (`frontend/`)
+The flagship experiment (`morph experiment` on `morph-demo pool_retry test`)
+reaches `environment_caused` with `full_treatment` decisive after 9 pairs,
+`E = 102`. Those are the Python numbers.
 
-Rebuilt on one design system (`src/theme/tokens.css`): rail + router,
-persistent run draft, Projects / Run / Experiment / Threshold / Regressions /
-Environment screens, live evidence tracks, dose-response chart, honest
-fidelity chips, no OS skins (the OS switcher is now the run-target badge).
-The landing page (`/`) belongs to the `feat/landing-page` branch; `main.tsx`
-is structured so it can claim `/` without touching the app.
-
-### Demo apps (`apps/`) and docs
-
-Six apps (`timeout`, `pool_retry`, `race`, `locale_parse`, `fd_limit`,
-`tz_dst`), shared `apps/conftest.py`, markers `slow`/`needs_linux`/
-`needs_root`, `profiles/` for each. Docs rewritten: `docs/how-it-works.md`
-(new, the maths with citations), `architecture.md`, `faultyapps.md`,
-`cloud.md`, `projects.md`, `ui-spec.md`, `tui.md`, README. Pitch deck at
-`docs/deck/morph-deck.html`.
+The Windows count is lower because some tests are POSIX-only: the helper,
+descriptor limits, and running an exported shell script.
 
 ## Known gaps
 
-- CPU/memory shaping only enforces on Linux cgroups (reported UNAVAILABLE
-  elsewhere); `apps/race` uses a yield knob off-Linux.
-- `tc netem` on the Raspberry Pi and real-cgroup race rates are unmeasured.
-- The 2D surface heatmap has no GUI screen (API and TUI only).
-- `PROFILES_DIR` and the regressions dir are CWD-relative.
-- Audit reports from this pass were kept outside the repo; the findings are
-  reflected in tests.
+- **GitHub Actions does not run.** Every job fails within seconds with "recent
+  account payments have failed or your spending limit needs to be increased".
+  That is an organisation billing setting, not a code problem. Until it is
+  fixed, the checks above are the local ones.
+- **Root shaping is untested since the port.** `tc netem`, cgroup limits and
+  crash recovery are covered by `crates/morph-shaperd/tests/root_linux.rs`,
+  which needs root and has only run in the dry-run form locally.
+- **macOS has not run the tree since branch 16.** Later branches were only
+  type-checked for it. The macOS link detection added in branch 19 is covered
+  by parser tests on sample output, not by a real Mac.
+- **The Windows MSVC target is unbuilt locally.** Windows was built with the
+  GNU toolchain. The release workflow targets MSVC.
+- **`release.yml` has never executed**, for the billing reason above.
+- **`scripts/setup_gcp_worker.sh` has not been run on a real worker** since it
+  was rewritten for the Rust binaries.
+- **The worker probe checks `sudo tc`, the runtime uses the helper.** On a
+  worker where the user may run `tc` but not `morph-shaperd` under sudo, the
+  probe reports the worker as able to shape while runs fall back to the proxy
+  (and say so in their fidelity). See [docs/cloud.md](docs/cloud.md).
+- **CPU and memory limits are enforced on Linux only.** Elsewhere they travel
+  as runtime hints and are reported `approximated`. The `race` app uses a
+  yield knob off Linux.
+- **Not ported, on purpose:** the Textual TUI, and the 2D surface and blame
+  endpoints, which no dashboard screen called.
+- **`Website/`** (the landing page) is still in this repository. Moving it out
+  is the owner's call.
+- **`graphify-out/`** is no longer tracked. Regenerate it locally when needed.
 
 ## Resuming
 
-1. `git log --oneline` on `feat/production-hardening` is authoritative.
-2. `morph doctor`, then `morph demo`, then `pytest -q` before trusting a change.
-3. Keep the honesty rules: no fabricated numbers, invalid trials are not
+1. `git log --oneline` on `main` is authoritative.
+2. Read [docs/contributing.md](docs/contributing.md) for the checks to run
+   before a pull request.
+3. Run `morph doctor`, then `morph demo`, then `cargo test --workspace` before
+   trusting a change.
+4. Keep the honesty rules: no invented numbers, invalid trials are not
    failures, every field carries its fidelity.
+5. Keep the parity rule: `fixtures/golden/` is the oracle. Never widen a
+   tolerance to make a test pass.
