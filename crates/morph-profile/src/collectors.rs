@@ -259,7 +259,83 @@ pub fn collect_network() -> NetworkInfo {
     }
 }
 
+/// Medium and link speed (Mbit/s) of the adapter that carries the default
+/// route, or of the first adapter that is up when none has a gateway.
+/// Loopback and tunnel adapters are skipped, and so are virtual switches such
+/// as the WSL one in practice, because they have no gateway.
+#[cfg(windows)]
+#[allow(unsafe_code)]
+fn windows_link() -> Option<(&'static str, f64)> {
+    use windows_sys::Win32::NetworkManagement::IpHelper::{GetAdaptersAddresses, IP_ADAPTER_ADDRESSES_LH};
+    const AF_UNSPEC: u32 = 0;
+    // Skip anycast, multicast and DNS lists; include gateways.
+    const FLAGS: u32 = 0x2 | 0x4 | 0x8 | 0x80;
+    const ERROR_BUFFER_OVERFLOW: u32 = 111;
+    const IF_OPER_STATUS_UP: i32 = 1;
+    const IF_TYPE_SOFTWARE_LOOPBACK: u32 = 24;
+    const IF_TYPE_IEEE80211: u32 = 71;
+    const IF_TYPE_TUNNEL: u32 = 131;
+
+    // u64 elements keep the buffer aligned for the adapter records.
+    let mut buf = vec![0u64; 4096];
+    for _ in 0..3 {
+        let mut size = (buf.len() * 8) as u32;
+        // SAFETY: `buf` is writable for `size` bytes and aligned for
+        // IP_ADAPTER_ADDRESSES_LH; the call writes a linked list inside it.
+        let rc = unsafe {
+            GetAdaptersAddresses(
+                AF_UNSPEC,
+                FLAGS,
+                std::ptr::null(),
+                buf.as_mut_ptr().cast(),
+                &mut size,
+            )
+        };
+        if rc == ERROR_BUFFER_OVERFLOW {
+            buf = vec![0u64; size as usize / 8 + 1];
+            continue;
+        }
+        if rc != 0 {
+            return None;
+        }
+        let mut fallback = None;
+        let mut next = buf.as_ptr().cast::<IP_ADAPTER_ADDRESSES_LH>();
+        while !next.is_null() {
+            // SAFETY: `next` is the list head or a `Next` pointer the call
+            // wrote, both inside `buf`, which outlives this loop.
+            let adapter = unsafe { &*next };
+            next = adapter.Next;
+            let skip = [IF_TYPE_SOFTWARE_LOOPBACK, IF_TYPE_TUNNEL].contains(&adapter.IfType);
+            if adapter.OperStatus != IF_OPER_STATUS_UP || skip {
+                continue;
+            }
+            let kind = if adapter.IfType == IF_TYPE_IEEE80211 {
+                "wifi"
+            } else {
+                "ethernet"
+            };
+            // Bits per second; 0 or all ones when the driver does not know.
+            let bps = adapter.TransmitLinkSpeed;
+            let mbps = if bps == 0 || bps == u64::MAX {
+                1000.0
+            } else {
+                (bps as f64 / 1e6).round()
+            };
+            if !adapter.FirstGatewayAddress.is_null() {
+                return Some((kind, mbps));
+            }
+            fallback.get_or_insert((kind, mbps));
+        }
+        return fallback;
+    }
+    None
+}
+
 fn link_type_and_speed() -> (&'static str, f64) {
+    #[cfg(windows)]
+    if let Some(link) = windows_link() {
+        return link;
+    }
     #[cfg(target_os = "linux")]
     {
         if let Ok(entries) = std::fs::read_dir("/sys/class/net") {
@@ -328,6 +404,17 @@ mod tests {
         let tag = windows_user_locale().expect("Windows always has a user locale");
         assert!(!tag.is_empty() && !tag.contains('_'), "{tag}");
         assert_eq!(locale_pair().1, tag);
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn windows_link_is_read_from_the_adapters() {
+        // A machine with no adapter up reports nothing, which is also valid.
+        if let Some((kind, mbps)) = windows_link() {
+            assert!(kind == "wifi" || kind == "ethernet");
+            assert!(mbps > 0.0, "{mbps}");
+            assert_eq!(link_type_and_speed(), (kind, mbps));
+        }
     }
 
     #[test]
