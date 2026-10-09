@@ -1,9 +1,10 @@
-//! The use cases end to end against real (shell) targets, proxy path only.
-#![cfg(unix)]
+//! The use cases end to end against a real target (`morph-probe`), proxy path
+//! only.
 
 use std::sync::atomic::AtomicBool;
 use std::sync::Arc;
 
+use morph_corpus::probe;
 use morph_runtime::Controller;
 use morph_service::config::{parse_config, parse_env_file};
 use morph_service::*;
@@ -24,12 +25,14 @@ fn host_with(extra: serde_json::Value) -> EnvironmentProfile {
 }
 
 /// Fails only when latency AND loss are both applied: the flagship shape.
-const BOTH: &str = r#"sh -c 'test -z "$MORPH_NET_LATENCY_MS" || test -z "$MORPH_NET_PACKET_LOSS_PCT" || awk -v l="$MORPH_NET_LATENCY_MS" -v p="$MORPH_NET_PACKET_LOSS_PCT" "BEGIN{exit (l>0 && p>0)}"'"#;
+fn both() -> String {
+    probe("fail-if-all MORPH_NET_LATENCY_MS:gt:0 MORPH_NET_PACKET_LOSS_PCT:gt:0")
+}
 
 #[test]
 fn sequential_isolation_finds_the_combination() {
     let target = default_target_profile(120.0, 18.0, None);
-    let mut spec = IsolationSpec::new(BOTH, Some(target));
+    let mut spec = IsolationSpec::new(both(), Some(target));
     spec.max_rounds = 12;
     let mut events = Vec::new();
     let r = run_isolation(&spec, &Controller::new(true), None, &mut |e| events.push(e)).unwrap();
@@ -48,7 +51,7 @@ fn sequential_isolation_finds_the_combination() {
 
 #[test]
 fn batch_mode_runs_too() {
-    let mut spec = IsolationSpec::new(BOTH, Some(default_target_profile(120.0, 18.0, None)));
+    let mut spec = IsolationSpec::new(both(), Some(default_target_profile(120.0, 18.0, None)));
     spec.mode = "batch".into();
     spec.trials = 3;
     let r = run_isolation(&spec, &Controller::new(true), None, &mut |_| {}).unwrap();
@@ -58,7 +61,7 @@ fn batch_mode_runs_too() {
 
 #[test]
 fn threshold_search_locates_the_boundary() {
-    let cmd = r#"sh -c 'awk -v l="${MORPH_NET_LATENCY_MS:-0}" "BEGIN{exit (l>137)}"'"#;
+    let cmd = probe("fail-if-all MORPH_NET_LATENCY_MS:gt:137");
     let mut spec = ThresholdSpec::new(cmd, "network.latency_ms");
     spec.max_trials = 16;
     let r = run_threshold(&spec, &Controller::new(true), None, &mut |_| {}).unwrap();
@@ -76,7 +79,7 @@ fn threshold_search_locates_the_boundary() {
 
 #[test]
 fn minimize_finds_the_minimal_set() {
-    let cmd = r#"sh -c 'test "$LC_ALL" != de_DE.UTF-8 || test -z "$MORPH_NET_LATENCY_MS"'"#;
+    let cmd = probe("fail-if-all LC_ALL:eq:de_DE.UTF-8 MORPH_NET_LATENCY_MS");
     let target = host_with(json!({
         "network": {"latency_ms": {"value": 80.0}, "packet_loss_percent": {"value": 0.0}},
         "locale": {"locale": {"value": "de_DE.UTF-8"}, "timezone": {"value": "Asia/Tokyo"}}
@@ -85,7 +88,7 @@ fn minimize_finds_the_minimal_set() {
     base.locale.locale.value = json!("en_US.UTF-8");
     base.locale.timezone.value = json!("UTC");
     let spec = MinimizeSpec {
-        command: cmd.into(),
+        command: cmd,
         target_profile: target,
         conditions: None,
         base_profile: Some(base),
@@ -112,10 +115,10 @@ fn setup_errors_and_cancellation() {
         "{err}"
     );
     let stop: StopFlag = Arc::new(AtomicBool::new(true));
-    let spec = IsolationSpec::new("true", Some(default_target_profile(50.0, 0.0, None)));
+    let spec = IsolationSpec::new(probe("exit 0"), Some(default_target_profile(50.0, 0.0, None)));
     let err = run_isolation(&spec, &Controller::new(true), Some(&stop), &mut |_| {}).unwrap_err();
     assert!(matches!(err, ServiceError::Cancelled(_)));
-    let mut bad = IsolationSpec::new("true", None);
+    let mut bad = IsolationSpec::new(probe("exit 0"), None);
     assert!(matches!(
         run_isolation(&bad, &Controller::new(true), None, &mut |_| {}),
         Err(ServiceError::Invalid(_))
