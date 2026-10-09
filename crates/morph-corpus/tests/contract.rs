@@ -255,3 +255,36 @@ fn fd_limit_leaks_descriptors_under_a_low_limit() {
     assert_eq!(starved.code, 2, "{}", starved.json);
     assert_eq!(starved.signal(), "LimitTooLowToRun");
 }
+
+/// The flagship, end to end through the real `morph` binary: latency alone
+/// passes, loss alone passes, together they fail.
+///
+/// Statistical and about 90 seconds long, so it runs on request:
+/// `cargo test --workspace -- --ignored flagship`. It needs the `morph`
+/// binary beside `morph-demo`, which a workspace build puts there.
+#[test]
+#[ignore = "statistical and slow; run with -- --ignored"]
+fn flagship_experiment_blames_the_combination() {
+    let _g = one_at_a_time();
+    let morph = std::path::Path::new(DEMO).with_file_name(if cfg!(windows) { "morph.exe" } else { "morph" });
+    assert!(
+        morph.is_file(),
+        "build the workspace first: {} is missing",
+        morph.display()
+    );
+    let home = std::env::temp_dir().join(format!("morph-corpus-flagship-{}", std::process::id()));
+    let quote = if cfg!(windows) { '"' } else { '\'' };
+    let command = format!("{quote}{DEMO}{quote} pool_retry test");
+    let mut cmd = Command::new(morph);
+    cmd.args(["experiment", "-c", &command, "--max-rounds", "14", "--json"])
+        .env("MORPH_HOME", &home)
+        .env("MORPH_NO_SUDO", "1");
+    let run = finish(cmd, &[]);
+    let _ = std::fs::remove_dir_all(&home);
+    assert_eq!(
+        run.json["classification"], "environment_caused",
+        "{} {}",
+        run.json, run.stderr
+    );
+    assert_eq!(run.json["strongest_condition"], "full_treatment");
+}
