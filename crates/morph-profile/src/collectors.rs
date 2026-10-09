@@ -92,18 +92,36 @@ fn apple_locale() -> Option<String> {
     is_posix_locale(&name).then_some(name)
 }
 
+/// The user's regional format on Windows as a BCP-47 tag (`en-IN`): the
+/// locale that number, date and currency formatting follow, and what the C
+/// runtime's `setlocale(LC_ALL, "")` selects. `sys_locale` reports the display
+/// language instead, which is a separate setting.
+#[cfg(windows)]
+fn windows_user_locale() -> Option<String> {
+    #[link(name = "kernel32")]
+    extern "system" {
+        fn GetUserDefaultLocaleName(name: *mut u16, len: i32) -> i32;
+    }
+    // LOCALE_NAME_MAX_LENGTH, terminator included.
+    let mut buf = [0u16; 85];
+    #[allow(unsafe_code)]
+    // SAFETY: the buffer is valid for `len` UTF-16 units and the call writes
+    // at most that many, returning the count including the terminator.
+    let n = unsafe { GetUserDefaultLocaleName(buf.as_mut_ptr(), buf.len() as i32) };
+    (n > 1).then(|| String::from_utf16_lossy(&buf[..n as usize - 1]))
+}
+
 /// The locale a child would inherit, as a POSIX name, and its BCP-47 tag.
 fn locale_pair() -> (String, String) {
-    if cfg!(windows) {
-        if let Some(tag) = sys_locale::get_locale() {
-            let (lang, region) = tag.split_once('-').unwrap_or((&tag, ""));
-            let posix = if region.is_empty() {
-                format!("{}.UTF-8", lang.to_lowercase())
-            } else {
-                format!("{}_{}.UTF-8", lang.to_lowercase(), region.to_uppercase())
-            };
-            return (posix, tag);
-        }
+    #[cfg(windows)]
+    if let Some(tag) = windows_user_locale().or_else(sys_locale::get_locale) {
+        let (lang, region) = tag.split_once('-').unwrap_or((&tag, ""));
+        let posix = if region.is_empty() {
+            format!("{}.UTF-8", lang.to_lowercase())
+        } else {
+            format!("{}_{}.UTF-8", lang.to_lowercase(), region.to_uppercase())
+        };
+        return (posix, tag);
     }
     let mut posix = None;
     for var in ["LC_ALL", "LC_CTYPE", "LANG"] {
@@ -303,6 +321,14 @@ extern "C" {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[cfg(windows)]
+    #[test]
+    fn windows_locale_is_the_regional_format() {
+        let tag = windows_user_locale().expect("Windows always has a user locale");
+        assert!(!tag.is_empty() && !tag.contains('_'), "{tag}");
+        assert_eq!(locale_pair().1, tag);
+    }
 
     #[test]
     fn posix_locale_shapes() {
