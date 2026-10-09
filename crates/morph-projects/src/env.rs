@@ -55,6 +55,36 @@ fn venv_bin(venv: &Path) -> PathBuf {
     venv.join(if cfg!(windows) { "Scripts" } else { "bin" })
 }
 
+/// How a detected command names the Python interpreter: the first of the
+/// usual launchers on PATH. A python.org install on Windows often has only
+/// the `py` launcher there, and no Windows installer ships `python3.exe`.
+pub fn python_command() -> &'static str {
+    static FOUND: std::sync::OnceLock<&'static str> = std::sync::OnceLock::new();
+    FOUND.get_or_init(|| {
+        let (order, fallback): (&[(&str, &str)], &str) = if cfg!(windows) {
+            (
+                &[("py", "py -3"), ("python", "python"), ("python3", "python3")],
+                "python",
+            )
+        } else {
+            (&[("python3", "python3"), ("python", "python")], "python3")
+        };
+        order
+            .iter()
+            .find(|(launcher, _)| which(launcher).is_some())
+            .map_or(fallback, |(_, command)| command)
+    })
+}
+
+/// The arguments after a `py` launcher, without its `-3` or `-3.12` switch.
+fn after_py_switch(rest: &str) -> &str {
+    match rest.split_once(' ') {
+        Some((switch, tail)) if switch.starts_with("-3") => tail.trim_start(),
+        None if rest.starts_with("-3") => "",
+        _ => rest,
+    }
+}
+
 fn which(name: &str) -> Option<PathBuf> {
     let exts: &[&str] = if cfg!(windows) {
         &["", ".exe", ".cmd"]
@@ -304,8 +334,8 @@ pub fn prepare(
     })
 }
 
-/// Point a leading `python`/`python3`/`pytest`, or a console script the
-/// install created, at the environment.
+/// Point a leading `python`/`python3`/`py -3`/`pytest`, or a console script
+/// the install created, at the environment.
 pub fn command_in_env(command: &str, venv: Option<&Path>) -> String {
     let Some(venv) = venv else {
         return command.to_string();
@@ -317,8 +347,13 @@ pub fn command_in_env(command: &str, venv: Option<&Path>) -> String {
     let (head, rest) = command
         .split_once(' ')
         .map_or((command, None), |(h, r)| (h, Some(r)));
+    let rest = if head == "py" {
+        rest.map(after_py_switch).filter(|r| !r.is_empty())
+    } else {
+        rest
+    };
     let sep_rest = rest.map(|r| format!(" {r}")).unwrap_or_default();
-    if head == "python" || head == "python3" || head.starts_with("python3.") {
+    if head == "py" || head == "python" || head == "python3" || head.starts_with("python3.") {
         return format!("\"{}\"{sep_rest}", py.display());
     }
     if head == "pytest" {

@@ -6,9 +6,6 @@ use morph_projects::github::{git_auth_env, normalize_repo, redact};
 use morph_projects::setup::looks_like_repo;
 use morph_projects::*;
 
-/// What a detected command calls the interpreter on this platform.
-const PY: &str = if cfg!(windows) { "python" } else { "python3" };
-
 fn dir_with(files: &[(&str, &str)]) -> tempfile::TempDir {
     let d = tempfile::tempdir().unwrap();
     for (name, body) in files {
@@ -54,7 +51,7 @@ fn detects_how_to_run_a_project() {
         (&[("README.md", "")], None),
     ];
     for (files, want) in cases {
-        let want = want.map(|w| w.replace("python3", PY));
+        let want = want.map(|w| w.replace("python3", morph_projects::env::python_command()));
         let d = dir_with(files);
         let (cmd, cwd) = detect_command(d.path());
         assert_eq!(cmd, want, "{files:?}");
@@ -106,7 +103,10 @@ fn connect_a_local_directory() {
     .unwrap();
     assert_eq!(p.name, "demo");
     assert_eq!(p.source, "local");
-    assert_eq!(p.command, Some(format!("{PY} main.py")));
+    assert_eq!(
+        p.command,
+        Some(format!("{} main.py", morph_projects::env::python_command()))
+    );
     assert_eq!(p.entrypoints, ["main.py"]);
     assert_eq!(p.file_count, 2, "node_modules is skipped");
     assert_eq!(reg.load("demo").unwrap(), p);
@@ -162,6 +162,12 @@ fn commands_point_at_the_environment() {
     );
     assert!(command_in_env("sample --help", Some(venv.path())).ends_with("bin/sample\" --help"));
     assert_eq!(command_in_env("npm test", Some(venv.path())), "npm test");
+    // The Windows launcher and its version switch are replaced as one.
+    assert_eq!(
+        command_in_env("py -3 main.py", Some(venv.path())),
+        format!("\"{py}\" main.py")
+    );
+    assert_eq!(command_in_env("py -3.12", Some(venv.path())), format!("\"{py}\""));
     assert_eq!(command_in_env("python3 x.py", None), "python3 x.py");
 }
 

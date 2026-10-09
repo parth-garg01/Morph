@@ -3,7 +3,7 @@
 
 use std::path::{Path, PathBuf};
 
-use crate::env::{command_in_env, prepare};
+use crate::env::{command_in_env, prepare, python_command};
 use crate::github;
 use crate::registry::{morph_home, Project, Registry};
 
@@ -25,9 +25,6 @@ pub const ENTRYPOINT_NAMES: [&str; 7] = [
     "index.js",
     "server.js",
 ];
-/// The interpreter a detected command names. The Windows installers ship
-/// `python.exe` and no `python3.exe`.
-const PYTHON: &str = if cfg!(windows) { "python" } else { "python3" };
 
 /// Files under `dir`, skipping VCS, dependency and build directories.
 pub fn count_files(dir: &Path) -> u64 {
@@ -71,7 +68,10 @@ fn pytest_target(dir: &Path) -> String {
         .into_iter()
         .find(|n| dir.join(n).is_dir())
         .unwrap_or(".");
-    format!("{PYTHON} -m pytest -q -x -p no:cacheprovider -o addopts= {target}")
+    format!(
+        "{} -m pytest -q -x -p no:cacheprovider -o addopts= {target}",
+        python_command()
+    )
 }
 
 /// `(command, cwd)` for a project: a detection, never a guess. Prefers
@@ -84,15 +84,15 @@ pub fn detect_command(dir: &Path) -> (Option<String>, Option<String>) {
         return some(format!("{script} --help"));
     }
     if dir.join("__main__.py").is_file() {
-        return some(format!("{PYTHON} __main__.py"));
+        return some(format!("{} __main__.py", python_command()));
     }
     for name in ["main.py", "app.py", "run.py", "server.py", "cli.py"] {
         if dir.join(name).is_file() {
-            return some(format!("{PYTHON} {name}"));
+            return some(format!("{} {name}", python_command()));
         }
     }
     if dir.join("manage.py").is_file() {
-        return some(format!("{PYTHON} manage.py check"));
+        return some(format!("{} manage.py check", python_command()));
     }
     if let Ok(text) = std::fs::read_to_string(dir.join("package.json")) {
         let scripts = serde_json::from_str::<serde_json::Value>(&text)
@@ -136,7 +136,7 @@ pub fn detect_command(dir: &Path) -> (Option<String>, Option<String>) {
             .file_name()
             .map(|n| n.to_string_lossy().into_owned())
             .unwrap_or_default();
-        return some(format!("{PYTHON} {name}"));
+        return some(format!("{} {name}", python_command()));
     }
     if dir.join("pytest.ini").is_file() || dir.join("tests").is_dir() || dir.join("test").is_dir() {
         return some(pytest_target(dir));
@@ -263,7 +263,8 @@ pub fn bare_command(project: &Project) -> Option<String> {
                 .map_or((cmd.as_str(), None), |(h, r)| (h, Some(r)));
             if head.contains("/python") || head.contains("\\python") {
                 Some(format!(
-                    "{PYTHON}{}",
+                    "{}{}",
+                    python_command(),
                     rest.map(|r| format!(" {r}")).unwrap_or_default()
                 ))
             } else {
