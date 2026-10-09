@@ -11,7 +11,7 @@ export const PRESETS: { id: string; label: string; hint: string; values: Record<
   {
     id: 'flagship',
     label: 'Flagship fault',
-    hint: '120 ms latency and 18 % loss: the pair that breaks apps/pool_retry',
+    hint: '120 ms latency and 18 % loss: the pair that breaks morph-demo pool_retry',
     values: { 'network.latency_ms': 120, 'network.packet_loss_percent': 18 },
   },
   {

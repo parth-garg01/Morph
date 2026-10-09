@@ -562,7 +562,7 @@ export function Experiment({ onNavigate }: { onNavigate: (s: ScreenId) => void }
       {!jobId && !result && stream.events.length === 0 && (
         <div className="empty">
           <h2>No experiment yet</h2>
-          <p>Pick a project and a target environment, then start. The flagship demo is apps/pool_retry at 120 ms latency and 18 % loss.</p>
+          <p>Pick a project and a target environment, then start. The flagship demo is morph-demo pool_retry test at 120 ms latency and 18 % loss.</p>
         </div>
       )}
     </>
