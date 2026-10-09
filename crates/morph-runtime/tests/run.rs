@@ -1,10 +1,8 @@
-//! The controller end to end, on POSIX hosts.
-#![cfg(unix)]
+//! The controller end to end. Commands are `morph-probe` invocations, so the
+//! same tests run on every platform; what only POSIX has is marked.
 
-use std::sync::Arc;
-
+use morph_corpus::probe;
 use morph_runtime::{reconcile_profile_statuses, Controller, RunSpec};
-use morph_shape::{HelperClient, Native, Platform};
 use morph_types::{EnvironmentProfile, FieldStatus};
 use serde_json::json;
 
@@ -29,7 +27,7 @@ fn conditions_reach_the_child_with_provenance() {
         "env_vars": {"MORPH_TEST": "from-profile", "TZ": "UTC"}
     }));
     let spec = RunSpec::new(
-        "sh -c 'echo $MORPH_NET_LATENCY_MS $MORPH_NET_PACKET_LOSS_PCT $LC_ALL $TZ $MORPH_TEST'",
+        probe("echo-env MORPH_NET_LATENCY_MS MORPH_NET_PACKET_LOSS_PCT LC_ALL TZ MORPH_TEST"),
         20.0,
     );
     let r = c.run(&p, &spec);
@@ -48,13 +46,21 @@ fn conditions_reach_the_child_with_provenance() {
 }
 
 #[test]
-fn profile_timeout_and_fd_limit_apply() {
+fn the_profile_timeout_applies() {
     let c = Controller::new(true);
-    let p = profile(json!({"process": {"fd_limit": {"value": 64}, "timeout_s": {"value": 0.5}}}));
+    let p = profile(json!({"process": {"timeout_s": {"value": 0.5}}}));
+    let r = c.run(&p, &RunSpec::new(probe("sleep 5"), 20.0));
+    assert_eq!(r.error_type.as_deref(), Some("TimeoutExpired"));
+}
+
+/// A descriptor limit is a POSIX resource limit; Windows has no equivalent.
+#[cfg(unix)]
+#[test]
+fn the_profile_fd_limit_applies() {
+    let c = Controller::new(true);
+    let p = profile(json!({"process": {"fd_limit": {"value": 64}}}));
     let r = c.run(&p, &RunSpec::new("sh -c 'ulimit -n'", 20.0));
     assert_eq!(r.stdout.trim(), "64");
-    let r = c.run(&p, &RunSpec::new("sleep 5", 20.0));
-    assert_eq!(r.error_type.as_deref(), Some("TimeoutExpired"));
 }
 
 #[test]
@@ -63,7 +69,7 @@ fn the_seed_is_handed_to_the_child() {
     c.seed = Some(1234);
     let r = c.run(
         &profile(json!({})),
-        &RunSpec::new("sh -c 'echo $MORPH_SEED'", 20.0),
+        &RunSpec::new(probe("echo-env MORPH_SEED"), 20.0),
     );
     assert_eq!(r.stdout.trim(), "1234");
     assert_eq!(r.seed, Some(1234));
@@ -71,7 +77,7 @@ fn the_seed_is_handed_to_the_child() {
 
 #[test]
 fn unconstrained_runs_are_stamped() {
-    let r = Controller::new(true).run_unconstrained(&RunSpec::new("sh -c 'exit 1'", 20.0));
+    let r = Controller::new(true).run_unconstrained(&RunSpec::new(probe("exit 1"), 20.0));
     assert!(!r.passed && !r.invalid);
     assert!(r.morph_version.is_some() && r.host_fingerprint.is_some());
     assert!(r.adapter.is_none());
@@ -101,8 +107,14 @@ fn reconcile_marks_what_this_host_can_do() {
     );
 }
 
+/// The helper only exists on POSIX hosts.
+#[cfg(unix)]
 #[test]
 fn a_requested_quota_attaches_the_child_through_the_helper() {
+    use std::sync::Arc;
+
+    use morph_shape::{HelperClient, Native, Platform};
+
     let bin = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../target/debug/morph-shaperd");
     if !bin.exists() {
         eprintln!("skipping: build morph-shaperd first");
@@ -123,7 +135,7 @@ fn a_requested_quota_attaches_the_child_through_the_helper() {
         "architecture": {"value": "x"}, "cores": {"value": 2}, "logical_processors": {"value": 2},
         "quota_percent": {"value": 50.0, "status": "requested"}
     }}));
-    let r = c.run(&p, &RunSpec::new("sh -c 'echo $$'", 20.0));
+    let r = c.run(&p, &RunSpec::new(probe("pid"), 20.0));
     assert!(r.passed, "{r:?}");
     assert_eq!(r.fidelity["cpu.quota_percent"].status, "reproduced");
     let child_pid = r.stdout.trim();
