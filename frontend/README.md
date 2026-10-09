@@ -8,7 +8,7 @@ begins, and keep the verdict as a regression.
 
 ```sh
 # backend (from the repo root)
-.venv/bin/python -m uvicorn morph.api.app:app --port 8000
+morph serve --port 8000
 
 # frontend
 cd frontend
@@ -35,7 +35,7 @@ src/
   hooks/useJobStream.ts WebSocket subscriber with reconnect + replay
   hooks/useGithubAuth.ts GitHub device flow; the token never touches storage
   api/client.ts         fetch wrapper; backend {"detail"} unwrapped into ApiError
-  api/types.ts          mirrors morph/schema/*.py
+  api/types.ts          mirrors crates/morph-types/src
   lib/format.ts         p-values (7.4×10⁻⁷), rates, ms, MiB/GiB
   lib/summary.ts        the one shared profile summary formatter
   components/           Rail, TargetSelect, ParameterRow, ParamGroup, ui/*, charts/*

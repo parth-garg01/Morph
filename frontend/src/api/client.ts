@@ -71,7 +71,7 @@ export function errorMessage(err: unknown): string {
   if (err instanceof ApiError && err.status === 409) return 'That name is already in use. Choose a different one.'
   if (err instanceof ApiError) return err.message
   if (err instanceof TypeError && /fetch/i.test(err.message)) {
-    return 'Could not reach the Morph server. Start it with `morph serve` (or uvicorn morph.api.app:app).'
+    return 'Could not reach the Morph server. Start it with `morph serve`.'
   }
   if (err instanceof Error) return err.message
   return String(err)

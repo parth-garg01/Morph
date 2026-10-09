@@ -78,7 +78,7 @@ export function Regressions({ onNavigate }: { onNavigate: (s: ScreenId) => void 
         command: reg.command,
         param_name: thresholdIsLatency ? 'network.latency_ms' : latency > 0 ? 'network.latency_ms' : 'network.packet_loss_percent',
         safe_latency_ms: thresholdIsLatency ? (lastThreshold!.safe_value ?? lastThreshold!.credible_low ?? latency) : latency,
-        // The exporter takes packet loss in percent (morph/engine/exporter.py).
+        // The exporter takes packet loss in percent (crates/morph-regress/src/export.rs).
         safe_packet_loss: loss,
         safe_cpu_quota: quota > 0 ? quota / 100 : 1,
         boundary_estimate: thresholdIsLatency ? lastThreshold!.boundary_estimate : null,

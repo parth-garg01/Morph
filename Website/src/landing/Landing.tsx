@@ -277,7 +277,7 @@ function Products() {
           Raspberry Pi, cgroups make the CPU and memory limits real.
         </p>
         <pre className="install"><code>{`git clone https://github.com/Ad1th/Morph && cd Morph
-pip install -r requirements.txt && pip install -e .
+cargo install --locked --path crates/morph-cli
 morph demo`}</code></pre>
         <div className="product-cta">
           <a className="btn btn-primary" href="/app">
