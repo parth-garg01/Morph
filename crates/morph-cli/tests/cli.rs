@@ -153,6 +153,14 @@ fn projects_connect_local() {
     assert_eq!(p["command"], "python3 main.py");
     let list = json(&morph(d.path(), &["projects", "--json"]));
     assert_eq!(list.as_array().unwrap().len(), 1);
+    // The human-readable path prints a table; it used to panic after connecting.
+    let plain = morph(d.path(), &["connect", "app", "--no-install"]);
+    assert!(
+        plain.status.success(),
+        "{}",
+        String::from_utf8_lossy(&plain.stderr)
+    );
+    assert!(String::from_utf8_lossy(&plain.stdout).contains("Connected: app"));
     let id = p["id"].as_str().unwrap();
     assert!(morph(d.path(), &["projects", "--rm", id]).status.success());
 }

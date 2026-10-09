@@ -169,7 +169,12 @@ impl Table {
                     };
                     s.push_str(&format!(
                         " {} │",
-                        pad(&text, *w, self.right[i.min(self.right.len() - 1)] && !header)
+                        pad(
+                            &text,
+                            *w,
+                            // A table with no headers has no alignment flags at all.
+                            self.right.get(i).or(self.right.last()).copied().unwrap_or(false) && !header
+                        )
                     ));
                 }
                 s.push('\n');
@@ -227,5 +232,14 @@ mod tests {
         let r = t.render();
         assert!(r.contains("│ xxx │  1 │"), "{r}");
         assert_eq!(visible_len("\x1b[1mab\x1b[0m"), 2);
+    }
+
+    #[test]
+    fn headerless_tables_render() {
+        // `morph connect` prints its result as a key/value table with no header row.
+        let mut t = Table::new("Connected: demo", &[]);
+        t.row(vec!["id".into(), "proj-1".into()]);
+        let r = t.render();
+        assert!(r.contains("│ id │ proj-1 │"), "{r}");
     }
 }
