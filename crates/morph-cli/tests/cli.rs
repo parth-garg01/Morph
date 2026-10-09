@@ -136,6 +136,36 @@ fn regressions_round_trip() {
     assert!(std::fs::read_to_string(d.path().join("check.sh"))
         .unwrap()
         .contains("morph replay"));
+    // A regression replays from anywhere inside its project.
+    std::fs::create_dir_all(d.path().join("src/deep")).unwrap();
+    let nested = morph(&d.path().join("src/deep"), &["replay", "r1", "--json"]);
+    assert_eq!(
+        nested.status.code(),
+        Some(0),
+        "{}",
+        String::from_utf8_lossy(&nested.stderr)
+    );
+    // The exported test finds its bundle from its own location, so it passes
+    // from any working directory.
+    let elsewhere = tempfile::tempdir().unwrap();
+    let bin_dir = Path::new(env!("CARGO_BIN_EXE_morph")).parent().unwrap();
+    let path = format!(
+        "{}:{}",
+        bin_dir.display(),
+        std::env::var("PATH").unwrap_or_default()
+    );
+    let exported = Command::new("sh")
+        .arg(d.path().join("check.sh"))
+        .current_dir(elsewhere.path())
+        .env("PATH", path)
+        .env("MORPH_HOME", d.path().join("home"))
+        .output()
+        .unwrap();
+    assert!(
+        exported.status.success(),
+        "{}",
+        String::from_utf8_lossy(&exported.stderr)
+    );
     assert_eq!(
         morph(d.path(), &["replay", "missing", "--json"]).status.code(),
         Some(2)
@@ -153,6 +183,14 @@ fn projects_connect_local() {
     assert_eq!(p["command"], "python3 main.py");
     let list = json(&morph(d.path(), &["projects", "--json"]));
     assert_eq!(list.as_array().unwrap().len(), 1);
+    // The human-readable path prints a table; it used to panic after connecting.
+    let plain = morph(d.path(), &["connect", "app", "--no-install"]);
+    assert!(
+        plain.status.success(),
+        "{}",
+        String::from_utf8_lossy(&plain.stderr)
+    );
+    assert!(String::from_utf8_lossy(&plain.stdout).contains("Connected: app"));
     let id = p["id"].as_str().unwrap();
     assert!(morph(d.path(), &["projects", "--rm", id]).status.success());
 }
