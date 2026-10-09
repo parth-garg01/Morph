@@ -18,7 +18,7 @@ export function Projects({ onNavigate }: { onNavigate: (s: ScreenId) => void }) 
   const [recentError, setRecentError] = useState<string | null>(null)
   const [busy, setBusy] = useState<Busy>(null)
   const [error, setError] = useState<string | null>(null)
-  const [localPath, setLocalPath] = useState('apps/pool_retry')
+  const [localPath, setLocalPath] = useState('')
   const [install, setInstall] = useState(false)
   const [githubOpen, setGithubOpen] = useState(false)
   const folderRef = useRef<HTMLInputElement>(null)
@@ -179,7 +179,7 @@ export function Projects({ onNavigate }: { onNavigate: (s: ScreenId) => void }) 
                 className="input"
                 value={localPath}
                 onChange={(e) => setLocalPath(e.target.value)}
-                placeholder="apps/pool_retry or /Users/you/service"
+                placeholder="/Users/you/service"
                 spellCheck={false}
               />
             </div>

@@ -18,7 +18,7 @@ import './screens.css'
 
 type Phase = 'idle' | 'reconciling' | 'running' | 'done' | 'setup-error' | 'error'
 
-/** Last JSON line of stdout per the apps/ contract, if there is one. */
+/** Last JSON line of stdout per the morph-demo contract, if there is one. */
 function structuredOutcome(stdout: string): Record<string, unknown> | null {
   const lines = stdout.trim().split('\n').reverse()
   for (const line of lines.slice(0, 5)) {

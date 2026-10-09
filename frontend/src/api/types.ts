@@ -1,4 +1,4 @@
-// Mirrors morph/schema/*.py. Kept in sync by hand; every optional backend
+// Mirrors crates/morph-types/src. Kept in sync by hand; every optional backend
 // field is optional here so a newer or older server never crashes the UI.
 
 export type FieldStatus = 'captured' | 'requested' | 'reproduced' | 'approximated' | 'unavailable'
@@ -71,7 +71,7 @@ export interface EnvironmentProfile {
   env_vars: Record<string, string>
 }
 
-// --- runs (morph/schema/telemetry.py) ---
+// --- runs (crates/morph-types/src/telemetry.rs) ---
 
 export interface TelemetryData {
   cpu_percent?: number | null
@@ -110,7 +110,7 @@ export interface RunResult {
   fidelity?: Record<string, FidelityEntry>
 }
 
-// --- events (morph/schema/events.py) ---
+// --- events (crates/morph-types/src/events.rs) ---
 
 export type EventKind =
   | 'phase_start'
@@ -153,7 +153,7 @@ export interface TrialEvent {
   extra?: Record<string, unknown>
 }
 
-// --- comparisons (morph/schema/comparison.py) ---
+// --- comparisons (crates/morph-types/src/results.rs) ---
 
 export type ComparisonMethod = 'fisher' | 'fisher_holm' | 'paired_e_value'
 
@@ -217,7 +217,7 @@ export interface ThresholdResult {
   dose_response?: { value: number; failure_probability: number }[]
 }
 
-// --- experiments (morph/schema/experiment.py) ---
+// --- experiments (crates/morph-types/src/results.rs) ---
 
 export type Classification =
   | 'environment_caused'
@@ -259,7 +259,7 @@ export type JobFrame =
   | { type: 'done'; result: ExperimentResult | ThresholdResult }
   | { type: 'error'; message: string; setup_error?: boolean; cancelled?: boolean }
 
-// --- projects (morph/schema/project.py) ---
+// --- projects (crates/morph-types/src/records.rs) ---
 
 export interface ProjectInfo {
   project_id: string
@@ -303,7 +303,7 @@ export interface PlatformInfo {
   targets: RunTarget[]
 }
 
-// --- parameters (morph/schema/parameters.py) ---
+// --- parameters (crates/morph-types/src/records.rs, catalog/parameters.json) ---
 
 export interface ParameterMetadata {
   name: string
@@ -339,7 +339,7 @@ export interface ThresholdRequest {
   target?: string
 }
 
-// --- regressions (morph/schema/regression.py) ---
+// --- regressions (crates/morph-types/src/records.rs) ---
 
 export interface RegressionArtifact {
   regression_id: string
