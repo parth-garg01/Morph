@@ -242,9 +242,31 @@ fn format_pid(mut pid: u32, buf: &mut [u8]) -> usize {
     n
 }
 
+/// Keep sysinfo from moving this process's open-file limit.
+///
+/// The first time sysinfo scans processes on Linux it raises the soft
+/// `RLIMIT_NOFILE` to the hard limit, so it can keep `/proc` files open
+/// between scans. Morph reports that limit in a capture and children inherit
+/// it, so it has to stay where the user set it: tell sysinfo to keep no files
+/// open, then put the soft limit back. Runs once per process.
+pub(crate) fn leave_fd_limit_alone() {
+    #[cfg(target_os = "linux")]
+    {
+        static ONCE: std::sync::Once = std::sync::Once::new();
+        ONCE.call_once(|| {
+            let before = rlimit::Resource::NOFILE.get();
+            sysinfo::set_open_files_limit(0);
+            if let Ok((soft, hard)) = before {
+                let _ = rlimit::Resource::NOFILE.set(soft, hard);
+            }
+        });
+    }
+}
+
 /// Every live descendant of `root`, from one process-table snapshot.
 fn descendants(root: u32) -> Vec<u32> {
     use sysinfo::{ProcessRefreshKind, ProcessesToUpdate, System};
+    leave_fd_limit_alone();
     let mut sys = System::new();
     sys.refresh_processes_specifics(ProcessesToUpdate::All, true, ProcessRefreshKind::nothing());
     let mut out = Vec::new();

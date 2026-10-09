@@ -192,6 +192,8 @@ struct Stats {
 /// Sample the tree's resident memory and the root's CPU until told to stop.
 fn monitor(pid: u32, stop: Arc<AtomicBool>, stats: Arc<Mutex<Stats>>) -> thread::JoinHandle<()> {
     use sysinfo::{Pid, ProcessRefreshKind, ProcessesToUpdate, System};
+    #[cfg(unix)]
+    crate::unix::leave_fd_limit_alone();
     thread::spawn(move || {
         let mut sys = System::new();
         let kind = ProcessRefreshKind::nothing().with_memory().with_cpu();
