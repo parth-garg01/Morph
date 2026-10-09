@@ -136,6 +136,27 @@ fn regressions_round_trip() {
     assert!(std::fs::read_to_string(d.path().join("check.sh"))
         .unwrap()
         .contains("morph replay"));
+    // The exported test finds its bundle from its own location, so it passes
+    // from any working directory.
+    let elsewhere = tempfile::tempdir().unwrap();
+    let bin_dir = Path::new(env!("CARGO_BIN_EXE_morph")).parent().unwrap();
+    let path = format!(
+        "{}:{}",
+        bin_dir.display(),
+        std::env::var("PATH").unwrap_or_default()
+    );
+    let exported = Command::new("sh")
+        .arg(d.path().join("check.sh"))
+        .current_dir(elsewhere.path())
+        .env("PATH", path)
+        .env("MORPH_HOME", d.path().join("home"))
+        .output()
+        .unwrap();
+    assert!(
+        exported.status.success(),
+        "{}",
+        String::from_utf8_lossy(&exported.stderr)
+    );
     assert_eq!(
         morph(d.path(), &["replay", "missing", "--json"]).status.code(),
         Some(2)
