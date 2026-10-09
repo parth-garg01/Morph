@@ -136,6 +136,15 @@ fn regressions_round_trip() {
     assert!(std::fs::read_to_string(d.path().join("check.sh"))
         .unwrap()
         .contains("morph replay"));
+    // A regression replays from anywhere inside its project.
+    std::fs::create_dir_all(d.path().join("src/deep")).unwrap();
+    let nested = morph(&d.path().join("src/deep"), &["replay", "r1", "--json"]);
+    assert_eq!(
+        nested.status.code(),
+        Some(0),
+        "{}",
+        String::from_utf8_lossy(&nested.stderr)
+    );
     // The exported test finds its bundle from its own location, so it passes
     // from any working directory.
     let elsewhere = tempfile::tempdir().unwrap();

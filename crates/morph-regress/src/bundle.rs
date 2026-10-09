@@ -78,7 +78,17 @@ fn is_bundle(p: &Path) -> bool {
 }
 
 /// The bundle directory for an id (inside the store) or an existing path.
+///
+/// A relative store is looked up in the working directory first and then in
+/// every parent, the way git finds `.git`, so a regression replays from
+/// anywhere inside its project.
 pub fn locate(path_or_id: &str, dir: Option<&Path>) -> Result<PathBuf, BundleError> {
+    let cwd = std::env::current_dir().unwrap_or_default();
+    locate_from(&cwd, path_or_id, dir)
+}
+
+/// [`locate`], with the directory whose parents are searched given explicitly.
+pub fn locate_from(start: &Path, path_or_id: &str, dir: Option<&Path>) -> Result<PathBuf, BundleError> {
     if is_valid_id(path_or_id) {
         let by_id = resolve_id(path_or_id, dir)?;
         if by_id.is_dir() {
@@ -87,6 +97,12 @@ pub fn locate(path_or_id: &str, dir: Option<&Path>) -> Result<PathBuf, BundleErr
         let as_path = PathBuf::from(path_or_id);
         if is_bundle(&as_path) {
             return Ok(as_path);
+        }
+        if by_id.is_relative() {
+            let in_a_parent = start.ancestors().skip(1).map(|a| a.join(&by_id));
+            if let Some(found) = in_a_parent.into_iter().find(|p| p.is_dir()) {
+                return Ok(found);
+            }
         }
         return Ok(by_id);
     }

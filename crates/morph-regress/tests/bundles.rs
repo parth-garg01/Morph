@@ -56,6 +56,20 @@ fn save_load_round_trip_and_the_manifest() {
 }
 
 #[test]
+fn a_bundle_is_found_from_a_subdirectory_of_its_project() {
+    let project = tempfile::tempdir().unwrap();
+    let store = project.path().join(DEFAULT_DIR);
+    save(&artifact("lease-001", "true", 0.0), Some(&store), false, "test").unwrap();
+    let nested = project.path().join("services").join("checkout");
+    // No store here or in the working directory: the project's own is used.
+    let found = morph_regress::bundle::locate_from(&nested, "lease-001", None).unwrap();
+    assert_eq!(found, store.join("lease-001"));
+    // An id nobody saved still resolves to the default place, for the error.
+    let missing = morph_regress::bundle::locate_from(&nested, "nope-001", None).unwrap();
+    assert_eq!(missing, Path::new(DEFAULT_DIR).join("nope-001"));
+}
+
+#[test]
 fn ids_are_confined_to_the_store() {
     let dir = tempfile::tempdir().unwrap();
     for bad in ["..", ".", "a/b", "../x", ""] {
