@@ -50,7 +50,8 @@ cloud:
   user: "morph-worker"
   ssh_key: ~/.ssh/morph_gcp
 
-  # Interpreter and checkout on the worker, built by scripts/setup_gcp_worker.sh.
-  # A bare "python3" also works.
-  python: /home/morph-worker/morph/.venv/bin/python
+  # The morph binary and checkout on the worker, installed by
+  # scripts/setup_gcp_worker.sh. A bare "morph" works when it is on the
+  # worker's non-interactive PATH.
+  binary: /home/morph-worker/.cargo/bin/morph
   workdir: /home/morph-worker/morph
