@@ -24,6 +24,7 @@ thiserror.workspace = true
 dirs.workspace = true
 
 [dev-dependencies]
+morph-corpus.workspace = true
 tempfile.workspace = true
 
 [lints]

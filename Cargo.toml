@@ -25,6 +25,7 @@ morph-projects = { path = "crates/morph-projects" }
 morph-remote = { path = "crates/morph-remote" }
 morph-service = { path = "crates/morph-service" }
 morph-daemon = { path = "crates/morph-daemon" }
+morph-corpus = { path = "crates/morph-corpus" }
 
 # external crates
 anyhow = "1"

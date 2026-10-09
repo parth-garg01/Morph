@@ -1,12 +1,15 @@
 //! A streamed experiment over a real socket.
-#![cfg(unix)]
 
 use futures_util::StreamExt;
+use morph_corpus::probe;
 use morph_daemon::{app, AppState, ServeOptions};
 use serde_json::{json, Value};
 use tokio_tungstenite::tungstenite::Message;
 
-const BOTH: &str = r#"sh -c 'test -z "$MORPH_NET_LATENCY_MS" || test -z "$MORPH_NET_PACKET_LOSS_PCT" || awk -v l="$MORPH_NET_LATENCY_MS" -v p="$MORPH_NET_PACKET_LOSS_PCT" "BEGIN{exit (l>0 && p>0)}"'"#;
+/// Fails only when latency AND loss are both applied: the flagship shape.
+fn both() -> String {
+    probe("fail-if-all MORPH_NET_LATENCY_MS:gt:0 MORPH_NET_PACKET_LOSS_PCT:gt:0")
+}
 
 #[tokio::test(flavor = "multi_thread")]
 async fn experiment_streams_events_then_done_and_late_subscribers_replay() {
@@ -46,7 +49,7 @@ async fn experiment_streams_events_then_done_and_late_subscribers_replay() {
     target["network"] = json!({"latency_ms": {"value": 120.0}, "packet_loss_percent": {"value": 18.0}});
     let started = client(
         "/api/v1/experiments/stream",
-        json!({"command": BOTH, "target_profile": target, "max_rounds": 12}),
+        json!({"command": both(), "target_profile": target, "max_rounds": 12}),
     )
     .await;
     let id = started["experiment_id"]
