@@ -1,0 +1,6 @@
+# Review is requested from these people when a pull request touches the path.
+
+# The parity oracle and the API contract: a change here changes what "correct"
+# means, so the repository owner reviews it.
+/fixtures/   @Ad1th
+/contracts/  @Ad1th

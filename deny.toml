@@ -1,0 +1,45 @@
+# cargo-deny: checked in CI by the "deny" job (cargo deny check).
+
+[graph]
+all-features = true
+
+[advisories]
+# A vulnerability or a yanked crate anywhere in the tree fails the check. An
+# unmaintained crate fails it only when a workspace crate depends on it
+# directly, because that is the only place we can replace it.
+yanked = "deny"
+unmaintained = "workspace"
+
+[licenses]
+# Permissive licences only.
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Unicode-3.0",
+    "Zlib",
+]
+confidence-threshold = 0.9
+
+# option-ext comes in through `dirs` and is MPL-2.0: copyleft per file, with no
+# effect on code that only links to it. Allowed for this crate alone.
+[[licenses.exceptions]]
+crate = "option-ext"
+allow = ["MPL-2.0"]
+
+[licenses.private]
+# The workspace crates are not published and carry no licence yet.
+ignore = true
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+# Path dependencies between workspace crates have no version on purpose.
+allow-wildcard-paths = true
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

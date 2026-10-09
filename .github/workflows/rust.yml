@@ -9,9 +9,13 @@ concurrency:
   group: rust-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 env:
   CARGO_TERM_COLOR: always
   RUST_BACKTRACE: "1"
+  MORPH_NO_SUDO: "1"
 
 jobs:
   fmt:
@@ -64,3 +68,55 @@ jobs:
         env:
           MORPH_ROOT_TESTS: "1"
         run: cargo test -p morph-shaperd --test root_linux --locked -- --test-threads=1 --nocapture
+
+  frontend:
+    name: dashboard (lint and build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+
+  deny:
+    name: cargo deny (licenses, advisories, bans)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          command: check
+          arguments: --workspace --locked
+
+  smoke:
+    name: smoke (release binaries)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Build the release binaries
+        run: cargo build --release --locked -p morph-cli -p morph-shaperd -p morph-corpus
+      - name: Put them on PATH
+        run: echo "$PWD/target/release" >> "$GITHUB_PATH"
+      - name: The binary answers
+        run: |
+          morph version --json
+          morph doctor --no-network --json
+      - name: The flagship demo app passes on its own
+        run: morph-demo pool_retry test
+      - name: An experiment runs end to end
+        # A short budget: this checks the pipeline, not the statistics. Exit 0
+        # is "no effect yet" and 1 is "effect found"; 2 would be a setup error.
+        run: |
+          code=0
+          morph experiment -c "morph-demo timeout test" --latency 120 --loss 0 --max-rounds 3 --json || code=$?
+          test "$code" -le 1

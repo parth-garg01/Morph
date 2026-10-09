@@ -7,6 +7,8 @@ version = "0.2.0"
 edition = "2021"
 rust-version = "1.85"
 license = "UNLICENSED"
+# Not on crates.io: no licence has been chosen yet.
+publish = false
 repository = "https://github.com/morph-proj/morph"
 authors = ["Morph contributors"]
 
