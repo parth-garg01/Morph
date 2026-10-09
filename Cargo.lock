@@ -777,6 +777,7 @@ name = "morph-cli"
 version = "0.2.0"
 dependencies = [
  "clap",
+ "morph-corpus",
  "morph-daemon",
  "morph-engine",
  "morph-profile",
@@ -816,6 +817,7 @@ dependencies = [
  "futures-util",
  "http-body-util",
  "indexmap 2.14.2",
+ "morph-corpus",
  "morph-engine",
  "morph-profile",
  "morph-projects",
@@ -925,6 +927,7 @@ dependencies = [
 name = "morph-runtime"
 version = "0.2.0"
 dependencies = [
+ "morph-corpus",
  "morph-exec",
  "morph-profile",
  "morph-shape",
@@ -938,6 +941,7 @@ name = "morph-service"
 version = "0.2.0"
 dependencies = [
  "dirs",
+ "morph-corpus",
  "morph-engine",
  "morph-exec",
  "morph-profile",

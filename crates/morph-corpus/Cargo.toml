@@ -1,6 +1,6 @@
 [package]
 name = "morph-corpus"
-description = "Six deliberately faulty demo apps (morph-demo), one per kind of environment failure."
+description = "Six deliberately faulty demo apps (morph-demo), one per kind of environment failure, and the test stand-in morph-probe."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
