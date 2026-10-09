@@ -860,10 +860,15 @@ fn demo_binary() -> Option<PathBuf> {
 fn demo(max_rounds: u32, latency: f64, loss: f64, timeout: f64, as_json: bool) -> Res {
     let bin = demo_binary()
         .ok_or_else(|| usage("morph-demo is not installed next to morph or on PATH", as_json))?;
-    let command = format!(
-        "{} pool_retry test",
-        morph_remote::worker::sh_quote(&bin.display().to_string())
-    );
+    let path = bin.display().to_string();
+    // The Windows runner splits the program off the command line with
+    // CreateProcess rules, which know double quotes only.
+    let quoted = if cfg!(windows) {
+        format!("\"{path}\"")
+    } else {
+        morph_remote::worker::sh_quote(&path)
+    };
+    let command = format!("{quoted} pool_retry test");
     eprintln!(
         "{} {} under {latency:.0} ms / {loss:.0} % loss (sequential, {max_rounds} rounds max)",
         err("Demo:", Style::BoldCyan),

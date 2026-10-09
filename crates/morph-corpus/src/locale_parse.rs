@@ -11,6 +11,23 @@ use std::ffi::{CStr, CString};
 
 use crate::common::{env_f64, Args, Outcome};
 
+#[cfg(not(windows))]
+use libc::localeconv;
+
+/// `libc` binds `localeconv` on every platform except Windows, although the
+/// C runtime there has it. `lconv` starts with these two fields everywhere.
+#[cfg(windows)]
+#[repr(C)]
+struct Lconv {
+    decimal_point: *mut libc::c_char,
+    thousands_sep: *mut libc::c_char,
+}
+
+#[cfg(windows)]
+extern "C" {
+    fn localeconv() -> *mut Lconv;
+}
+
 struct Known {
     base: &'static str,
     aliases: &'static [&'static str],
@@ -94,7 +111,7 @@ fn conventions() -> (String, String) {
     // SAFETY: localeconv returns a pointer to static storage that stays
     // valid until the next setlocale; we copy the strings out immediately.
     unsafe {
-        let lc = libc::localeconv();
+        let lc = localeconv();
         if lc.is_null() {
             return (".".into(), String::new());
         }

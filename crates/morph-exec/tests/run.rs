@@ -115,6 +115,18 @@ mod unix {
         assert_eq!(r.stdout, "");
     }
 
+    /// sysinfo raises the soft limit to the hard one on its first process
+    /// scan. A run must leave it alone: captures report it and children
+    /// inherit it. (Only meaningful where soft < hard, the usual case.)
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn a_run_leaves_the_open_file_limit_alone() {
+        let before = rlimit::Resource::NOFILE.get().unwrap();
+        // Long enough for the monitor thread to scan the process table.
+        assert!(run(&spec("sleep 0.3")).unwrap().passed);
+        assert_eq!(rlimit::Resource::NOFILE.get().unwrap(), before);
+    }
+
     fn tempfile_dir() -> std::path::PathBuf {
         let d = std::env::temp_dir().join(format!("morph-exec-cwd-{}", std::process::id()));
         std::fs::create_dir_all(&d).unwrap();

@@ -1,4 +1,7 @@
 //! The helper binary end to end, in --dry-run mode (no root needed).
+//! The helper refuses to start on Windows (no native shaping there), so these
+//! tests are Unix-only.
+#![cfg(unix)]
 
 use std::io::{BufRead, BufReader, Write};
 use std::path::{Path, PathBuf};
