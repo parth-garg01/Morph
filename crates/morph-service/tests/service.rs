@@ -10,12 +10,17 @@ use morph_service::*;
 use morph_types::{Classification, EnvironmentProfile, ThresholdOutcome};
 use serde_json::json;
 
-fn host_with(extra: serde_json::Value) -> EnvironmentProfile {
-    let mut p = serde_json::to_value(morph_profile::capture_environment()).unwrap();
+/// `base` with the given top-level sections replaced.
+fn with(base: &EnvironmentProfile, extra: serde_json::Value) -> EnvironmentProfile {
+    let mut p = serde_json::to_value(base).unwrap();
     for (k, v) in extra.as_object().unwrap() {
         p[k] = v.clone();
     }
     serde_json::from_value(p).unwrap()
+}
+
+fn host_with(extra: serde_json::Value) -> EnvironmentProfile {
+    with(&morph_profile::capture_environment(), extra)
 }
 
 /// Fails only when latency AND loss are both applied: the flagship shape.
@@ -137,9 +142,13 @@ fn config_and_env_files() {
             ("D".into(), "v".into())
         ]
     );
+    // Target and base come from one capture: two captures of a live host need
+    // not agree on every field, and this test is about the requested change.
     let host = morph_profile::capture_environment();
-    let target =
-        host_with(json!({"network": {"latency_ms": {"value": 50.0}, "packet_loss_percent": {"value": 0.0}}}));
+    let target = with(
+        &host,
+        json!({"network": {"latency_ms": {"value": 50.0}, "packet_loss_percent": {"value": 0.0}}}),
+    );
     assert_eq!(deviating_conditions(&target, &host), ["network.latency_ms"]);
 }
 
