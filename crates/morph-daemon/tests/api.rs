@@ -1,6 +1,6 @@
 //! The API end to end: real router, real processes (proxy path only).
-#![cfg(unix)]
 
+use morph_corpus::probe;
 use std::path::PathBuf;
 use std::sync::OnceLock;
 
@@ -60,7 +60,10 @@ async fn call(state: &Shared, method: &str, path: &str, body: Option<Value>) -> 
     (status, serde_json::from_slice(&bytes).unwrap_or(Value::Null))
 }
 
-const BOTH: &str = r#"sh -c 'test -z "$MORPH_NET_LATENCY_MS" || test -z "$MORPH_NET_PACKET_LOSS_PCT" || awk -v l="$MORPH_NET_LATENCY_MS" -v p="$MORPH_NET_PACKET_LOSS_PCT" "BEGIN{exit (l>0 && p>0)}"'"#;
+/// Fails only when latency AND loss are both applied: the flagship shape.
+fn both() -> String {
+    probe("fail-if-all MORPH_NET_LATENCY_MS:gt:0 MORPH_NET_PACKET_LOSS_PCT:gt:0")
+}
 
 async fn target(state: &Shared) -> Value {
     let (s, mut p) = call(state, "POST", "/api/v1/profiles/capture", None).await;
@@ -166,7 +169,7 @@ async fn runs() {
         &st,
         "POST",
         "/api/v1/run",
-        Some(json!({"command": "sh -c 'echo $GREETING'", "env_overrides": {"GREETING": "hi"}})),
+        Some(json!({"command": probe("echo-env GREETING"), "env_overrides": {"GREETING": "hi"}})),
     )
     .await;
     assert_eq!((s, r["stdout"].as_str()), (StatusCode::OK, Some("hi\n")));
@@ -174,7 +177,7 @@ async fn runs() {
         &st,
         "POST",
         "/api/v1/run",
-        Some(json!({"command": "sh -c 'exit 1'"})),
+        Some(json!({"command": probe("exit 1")})),
     )
     .await;
     assert_eq!((s, r["passed"].as_bool()), (StatusCode::OK, Some(false)));
@@ -191,7 +194,7 @@ async fn runs() {
         &st,
         "POST",
         "/api/v1/run",
-        Some(json!({"command": "true", "target": "remote-ssh"})),
+        Some(json!({"command": probe("exit 0"), "target": "remote-ssh"})),
     )
     .await;
     assert_eq!(s, StatusCode::BAD_REQUEST);
@@ -205,7 +208,7 @@ async fn experiments_blocking_and_validation() {
         &st,
         "POST",
         "/api/v1/experiments",
-        Some(json!({"command": BOTH, "target_profile": t})),
+        Some(json!({"command": both(), "target_profile": t})),
     )
     .await;
     assert_eq!(s, StatusCode::OK, "{r}");
@@ -222,7 +225,7 @@ async fn experiments_blocking_and_validation() {
         &st,
         "POST",
         "/api/v1/experiments",
-        Some(json!({"command": "true"})),
+        Some(json!({"command": probe("exit 0")})),
     )
     .await;
     assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY);
@@ -239,7 +242,7 @@ async fn experiments_blocking_and_validation() {
 #[tokio::test]
 async fn threshold_minimize_and_export() {
     let st = state();
-    let cmd = r#"sh -c 'awk -v l="${MORPH_NET_LATENCY_MS:-0}" "BEGIN{exit (l>137)}"'"#;
+    let cmd = probe("fail-if-all MORPH_NET_LATENCY_MS:gt:137");
     let (s, r) = call(
         &st,
         "POST",
@@ -270,7 +273,7 @@ async fn threshold_minimize_and_export() {
         &st,
         "POST",
         "/api/v1/minimize",
-        Some(json!({"command": BOTH, "target_profile": t, "runs": 1})),
+        Some(json!({"command": both(), "target_profile": t, "runs": 1})),
     )
     .await;
     assert_eq!(s, StatusCode::OK, "{r}");
@@ -296,7 +299,7 @@ async fn threshold_minimize_and_export() {
 async fn regressions_lifecycle() {
     let st = state();
     let (_, p) = call(&st, "POST", "/api/v1/profiles/capture", None).await;
-    let artifact = json!({"regression_id": "r-1", "environment": p, "command": "true", "expected_max_failure_rate": 0.0});
+    let artifact = json!({"regression_id": "r-1", "environment": p, "command": probe("exit 0"), "expected_max_failure_rate": 0.0});
     let (s, v) = call(&st, "POST", "/api/v1/regressions", Some(artifact.clone())).await;
     assert_eq!((s, v["status"].as_str()), (StatusCode::OK, Some("created")));
     let (s, _) = call(&st, "POST", "/api/v1/regressions", Some(artifact.clone())).await;
@@ -339,7 +342,10 @@ async fn projects_lifecycle() {
     )
     .await;
     assert_eq!(s, StatusCode::OK, "{p}");
-    assert_eq!(p["suggested_command"], "python3 main.py");
+    assert_eq!(
+        p["suggested_command"],
+        format!("{} main.py", morph_projects::env::python_command())
+    );
     let id = p["project_id"].as_str().unwrap().to_string();
     let (_, again) = call(
         &st,
