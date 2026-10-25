@@ -38,6 +38,7 @@ Branches are numbered in the order they merged.
 | 21 | the Python implementation removed; README rewritten; dashboard checked against `morph serve` |
 | 22 | CI jobs for the dashboard, `cargo deny` and a smoke test; the release workflow; Dependabot, CODEOWNERS, templates |
 | 23 | the docs rewritten for Rust, with mermaid diagrams |
+| 24 | the project workspace: results saved per project on disk, file import with kind detection, one Analyze job (probe, isolate, minimize, threshold), and a Workspace screen with a project tree, tabs, details and tasks |
 
 Issues #17 to #27 are closed. The design record and every decision made on
 the way are in [docs/adr/0001-rust-port.md](docs/adr/0001-rust-port.md).

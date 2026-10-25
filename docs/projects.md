@@ -83,12 +83,41 @@ The Projects screen has three ways in: GitHub (device flow, a personal access to
 
 Pick a project and open Run, Experiment or Threshold: the command is filled in, and every trial runs from the project's directory.
 
+## Workspace
+
+The Workspace screen (the dashboard's first screen) is a project's working view. The left pane is a tree of what the project holds, grouped by kind. Items open as tabs in the centre, the right pane shows details of whatever is selected, and running analyses sit along the bottom.
+
+**Add file** (or dropping a file anywhere on the screen) imports a JSON file. Morph recognises what it is and shows that before anything is saved:
+
+| File | Recognised by |
+|---|---|
+| environment profile | the `os`, `cpu`, `memory` and `locale` sections |
+| regression bundle | `regression_id` and `environment` |
+| experiment result | `classification` or `comparisons` |
+| threshold result | `parameter` and `search_points` |
+
+Anything else is refused with a reason. Nothing is executed or inspected beyond parsing the JSON.
+
+**Analyze** runs, under a chosen profile and with the project's command:
+
+1. a probe run, so a command that cannot start never spends trials;
+2. sequential isolation;
+3. the minimal failing set over the conditions that differ from this host;
+4. a threshold search on up to two numeric conditions of that set, from the host value (or no shaping, for the network) to the profile's value.
+
+Minimize and threshold are skipped, with the reason shown, when isolation finds no environmental cause or the full profile does not fail. Each step's result is saved the moment it finishes, so stopping an analysis keeps what it already learned. Progress streams on `/ws/analysis/{id}`.
+
+Runs, experiments and threshold searches started from the other screens are filed too when the request carries a `project_id`.
+
+The API: `GET /projects/{id}/items`, `GET` and `DELETE /projects/{id}/items/{item}`, `POST /projects/{id}/import` (`dry_run: true` to recognise only), `POST /projects/{id}/analyze`, `DELETE /analysis/{id}` to stop.
+
 ## Where things live
 
 ```
 ~/.morph/projects/<id>.json        registry entries (survive restarts)
 ~/.morph/checkouts/<owner>-<repo>/ cloned repositories
 ~/.morph/venvs/<name>/             per-project virtualenvs
+~/.morph/workspaces/<id>/items/    a project's saved profiles and results, one JSON file each
 ```
 
 `MORPH_HOME` moves `~/.morph` somewhere else. Tests use it to stay out of your real registry.
