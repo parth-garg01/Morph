@@ -285,6 +285,12 @@ pub async fn delete(Path(id): Path<String>) -> ApiResult<Json<Value>> {
     if !reg.delete(&id) {
         return Err(ApiError::not_found(format!("No project '{id}'")));
     }
+    if let Some(store) = project
+        .as_ref()
+        .and_then(|p| morph_projects::ProjectStore::for_project(&p.id).ok())
+    {
+        let _ = store.remove_all();
+    }
     if let Some(p) = project.filter(|p| p.source == "upload") {
         let folder = PathBuf::from(&p.path);
         let in_temp =

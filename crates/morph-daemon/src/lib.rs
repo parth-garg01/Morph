@@ -23,7 +23,7 @@ use axum::{Json, Router};
 
 pub use state::{AppState, ServeOptions, Shared};
 
-use routes::{experiments, meta, profiles, projects, regressions, runs, threshold};
+use routes::{experiments, meta, profiles, projects, regressions, runs, threshold, workspace};
 
 fn api() -> Router<Shared> {
     Router::new()
@@ -72,7 +72,16 @@ fn api() -> Router<Shared> {
             "/projects/{id}",
             get(projects::get).put(projects::update).delete(projects::delete),
         )
+        .route("/projects/{id}/items", get(workspace::list))
+        .route(
+            "/projects/{id}/items/{item}",
+            get(workspace::get).delete(workspace::delete),
+        )
+        .route("/projects/{id}/import", post(workspace::import))
+        .route("/projects/{id}/analyze", post(workspace::analyze))
+        .route("/analysis/{id}", axum::routing::delete(workspace::cancel))
         .route("/ws/experiment/{id}", get(ws_experiment))
+        .route("/ws/analysis/{id}", get(ws_analysis))
         .route("/ws/threshold/{id}", get(ws_threshold))
         .route("/openapi.json", get(|| async { Json(openapi::document()) }))
 }
@@ -91,6 +100,14 @@ async fn ws_threshold(
     upgrade: WebSocketUpgrade,
 ) -> Response {
     upgrade.on_upgrade(move |socket| ws::serve_socket(socket, state.ws.clone(), id, "threshold"))
+}
+
+async fn ws_analysis(
+    State(state): State<Shared>,
+    Path(id): Path<String>,
+    upgrade: WebSocketUpgrade,
+) -> Response {
+    upgrade.on_upgrade(move |socket| ws::serve_socket(socket, state.ws.clone(), id, "analysis"))
 }
 
 /// The whole application.

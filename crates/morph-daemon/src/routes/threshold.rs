@@ -11,6 +11,7 @@ use serde_json::{json, Value};
 use crate::error::{blocking, require_id, service_error, ApiError, ApiResult, Body};
 use crate::routes::experiments::error_frame;
 use crate::routes::runs::{check_target, check_timeout, local};
+use crate::routes::workspace::file_result;
 use crate::state::Shared;
 
 #[derive(Deserialize)]
@@ -39,6 +40,9 @@ pub struct ThresholdRequest {
     timeout: f64,
     #[serde(default = "local")]
     target: String,
+    /// File the result in this project's workspace.
+    #[serde(default)]
+    project_id: Option<String>,
 }
 
 fn low() -> f64 {
@@ -102,22 +106,34 @@ fn prepare(req: ThresholdRequest) -> ApiResult<ThresholdSpec> {
     Ok(spec)
 }
 
+fn threshold_item(r: &ThresholdResult) -> morph_projects::Item {
+    morph_projects::Item::new(
+        "threshold",
+        format!("Threshold {}", r.parameter),
+        serde_json::to_value(r).unwrap_or_default(),
+    )
+    .summary(morph_service::analysis::threshold_line(r))
+}
+
 pub async fn find(
     State(state): State<Shared>,
     Body(req): Body<ThresholdRequest>,
 ) -> ApiResult<Json<ThresholdResult>> {
+    let project_id = req.project_id.clone();
     let spec = blocking(move || prepare(req)).await??;
     let st = state.clone();
-    blocking(move || run_threshold(&spec, &st.controller(), None, &mut |_| {}))
+    let result = blocking(move || run_threshold(&spec, &st.controller(), None, &mut |_| {}))
         .await?
-        .map(Json)
-        .map_err(|e| service_error(e, 400))
+        .map_err(|e| service_error(e, 400))?;
+    file_result(project_id.as_deref(), threshold_item(&result));
+    Ok(Json(result))
 }
 
 pub async fn stream(
     State(state): State<Shared>,
     Body(req): Body<ThresholdRequest>,
 ) -> ApiResult<Json<Value>> {
+    let project_id = req.project_id.clone();
     let mut spec = blocking(move || prepare(req)).await??;
     let st = state.clone();
     let probe_spec = RunSpec {
@@ -141,7 +157,10 @@ pub async fn stream(
             ws.emit(&job_id, v);
         };
         let frame = match run_threshold(&spec, &st.controller(), Some(&stop), &mut sink) {
-            Ok(result) => json!({"type": "done", "result": result}),
+            Ok(result) => {
+                file_result(project_id.as_deref(), threshold_item(&result));
+                json!({"type": "done", "result": result})
+            }
             Err(e) => error_frame(&e),
         };
         st.ws.emit(&job_id, frame);

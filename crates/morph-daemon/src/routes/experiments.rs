@@ -13,6 +13,7 @@ use serde_json::{json, Value};
 
 use crate::error::{blocking, require_id, service_error, ApiError, ApiResult, Body};
 use crate::routes::profiles::load_saved;
+use crate::routes::workspace::file_result;
 use crate::state::Shared;
 
 #[derive(Deserialize)]
@@ -36,6 +37,9 @@ pub struct ExperimentRequest {
     alpha: f64,
     #[serde(default)]
     cwd: Option<String>,
+    /// File the result in this project's workspace.
+    #[serde(default)]
+    project_id: Option<String>,
 }
 
 fn trials() -> u32 {
@@ -103,6 +107,16 @@ impl ExperimentRequest {
     }
 }
 
+/// The experiment as a workspace item.
+pub fn experiment_item(result: &ExperimentResult) -> morph_projects::Item {
+    morph_projects::Item::new(
+        "experiment",
+        "Isolation",
+        serde_json::to_value(result).unwrap_or_default(),
+    )
+    .summary(morph_service::analysis::experiment_line(result))
+}
+
 fn new_id(prefix: &str) -> String {
     format!("{prefix}-{}", &uuid::Uuid::new_v4().simple().to_string()[..8])
 }
@@ -112,6 +126,7 @@ pub async fn create(
     State(state): State<Shared>,
     Body(req): Body<ExperimentRequest>,
 ) -> ApiResult<Json<ExperimentResult>> {
+    let project_id = req.project_id.clone();
     let spec = req.into_spec(&state)?;
     let st = state.clone();
     let result = blocking(move || run_isolation(&spec, &st.controller(), None, &mut |_| {})).await?;
@@ -119,6 +134,7 @@ pub async fn create(
     let id = new_id("exp");
     result.experiment_id = id.clone();
     state.cache_put(&id, result.clone());
+    file_result(project_id.as_deref(), experiment_item(&result));
     Ok(Json(result))
 }
 
@@ -137,6 +153,7 @@ pub async fn stream(
     State(state): State<Shared>,
     Body(req): Body<ExperimentRequest>,
 ) -> ApiResult<Json<Value>> {
+    let project_id = req.project_id.clone();
     let mut spec = req.into_spec(&state)?;
     spec.validate().map_err(|e| service_error(e, 422))?;
     let st = state.clone();
@@ -164,6 +181,7 @@ pub async fn stream(
             Ok(mut result) => {
                 result.experiment_id = job_id.clone();
                 st.cache_put(&job_id, result.clone());
+                file_result(project_id.as_deref(), experiment_item(&result));
                 json!({"type": "done", "result": result})
             }
             Err(e) => error_frame(&e),
