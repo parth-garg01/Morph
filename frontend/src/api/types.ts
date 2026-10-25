@@ -256,8 +256,62 @@ export interface ExperimentStreamRequest {
 export type JobFrame =
   | { type: 'connected'; experiment_id?: string; threshold_id?: string; status: string }
   | ({ type: 'event' } & TrialEvent)
-  | { type: 'done'; result: ExperimentResult | ThresholdResult }
+  | StepFrame
+  | { type: 'done'; result: ExperimentResult | ThresholdResult | AnalysisData; item_id?: string }
   | { type: 'error'; message: string; setup_error?: boolean; cancelled?: boolean }
+
+// --- project workspace (crates/morph-projects/src/workspace.rs) ---
+
+export type ItemKind = 'profile' | 'run' | 'experiment' | 'threshold' | 'minimize' | 'analysis' | 'regression'
+
+export interface WorkspaceItemMeta {
+  id: string
+  kind: ItemKind
+  name: string
+  summary: string
+  created_at: string
+  sources: string[]
+}
+
+export interface WorkspaceItem extends WorkspaceItemMeta {
+  data: unknown
+}
+
+export interface ImportResult {
+  kind: ItemKind
+  name: string
+  summary: string
+  saved: boolean
+  id?: string
+}
+
+/** One analysis step starting or ending (crates/morph-service/src/analysis.rs). */
+export interface StepFrame {
+  type: 'step'
+  step: string
+  status: 'running' | 'done' | 'skipped' | 'failed'
+  detail: string
+  kind?: ItemKind
+  item_id?: string
+}
+
+export interface AnalysisData {
+  command: string
+  summary: string
+  steps: { step: string; status: StepFrame['status']; detail: string }[]
+  items: { step: string; kind: ItemKind; item_id: string }[]
+}
+
+export interface AnalyzeRequest {
+  profile_item?: string
+  target_profile?: EnvironmentProfile
+  command?: string
+  cwd?: string | null
+  steps?: { isolate?: boolean; minimize?: boolean; threshold?: boolean }
+  timeout_sec?: number
+  max_rounds?: number
+  alpha?: number
+}
 
 // --- projects (crates/morph-types/src/records.rs) ---
 

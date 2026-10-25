@@ -4,13 +4,15 @@
 // appended to one array and derived views are computed from it.
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { jobSocketUrl } from '../api/client'
-import type { JobFrame, TrialEvent } from '../api/types'
+import type { JobFrame, StepFrame, TrialEvent } from '../api/types'
 
 export type StreamStatus = 'idle' | 'connecting' | 'live' | 'done' | 'error' | 'disconnected'
 
 export interface JobStream<R> {
   status: StreamStatus
   events: TrialEvent[]
+  /** Analysis jobs only: each step as it starts and ends. */
+  steps: StepFrame[]
   result: R | null
   error: { message: string; setupError: boolean; cancelled: boolean } | null
   reconnect: () => void
@@ -19,9 +21,10 @@ export interface JobStream<R> {
 
 const MAX_AUTO_RETRIES = 3
 
-export function useJobStream<R>(kind: 'experiment' | 'threshold', id: string | null): JobStream<R> {
+export function useJobStream<R>(kind: 'experiment' | 'threshold' | 'analysis', id: string | null): JobStream<R> {
   const [status, setStatus] = useState<StreamStatus>('idle')
   const [events, setEvents] = useState<TrialEvent[]>([])
+  const [steps, setSteps] = useState<StepFrame[]>([])
   const [result, setResult] = useState<R | null>(null)
   const [error, setError] = useState<JobStream<R>['error']>(null)
   const [attempts, setAttempts] = useState(0)
@@ -37,6 +40,7 @@ export function useJobStream<R>(kind: 'experiment' | 'threshold', id: string | n
     if (!id) {
       setStatus('idle')
       setEvents([])
+      setSteps([])
       setResult(null)
       setError(null)
       return
@@ -50,6 +54,7 @@ export function useJobStream<R>(kind: 'experiment' | 'threshold', id: string | n
 
     setStatus('connecting')
     setEvents([])
+    setSteps([])
     setResult(null)
     setError(null)
 
@@ -80,6 +85,9 @@ export function useJobStream<R>(kind: 'experiment' | 'threshold', id: string | n
           if (flushTimer === undefined) flushTimer = window.setTimeout(flush, 32)
           break
         }
+        case 'step':
+          setSteps((prev) => [...prev, frame])
+          break
         case 'done':
           flush()
           terminal = true
@@ -131,5 +139,5 @@ export function useJobStream<R>(kind: 'experiment' | 'threshold', id: string | n
     }
   }, [kind, id, generation])
 
-  return { status, events, result, error, reconnect, attempts }
+  return { status, events, steps, result, error, reconnect, attempts }
 }

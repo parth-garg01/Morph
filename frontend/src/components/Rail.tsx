@@ -3,6 +3,7 @@ import { SCREENS, type ScreenId } from '../routes'
 import { Icon, type IconName } from './ui/Icon'
 
 const ICONS: Record<ScreenId, IconName> = {
+  workspace: 'grid',
   projects: 'folder',
   run: 'play',
   experiment: 'flask',
@@ -31,7 +32,7 @@ export function Rail({ active, onNavigate }: { active: ScreenId; onNavigate: (s:
 
   return (
     <nav className="rail" aria-label="Screens">
-      <a className="rail__brand" href="/app/projects" onClick={(e) => (e.preventDefault(), onNavigate('projects'))}>
+      <a className="rail__brand" href="/app/workspace" onClick={(e) => (e.preventDefault(), onNavigate('workspace'))}>
         Morph
       </a>
       <ul className="rail__list" ref={listRef} onKeyDown={onKey}>

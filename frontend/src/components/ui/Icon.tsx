@@ -33,6 +33,8 @@ const PATHS: Record<string, string> = {
   arrowRight: 'M5 12h14M13 6l6 6-6 6',
   arrowLeft: 'M19 12H5M11 6l-6 6 6 6',
   pulse: 'M3 12h4l3-8 4 16 3-8h4',
+  grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+  file: 'M6 3h8l4 4v14H6zM14 3v4h4',
   dot: 'M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0',
 }
 

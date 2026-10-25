@@ -10,6 +10,7 @@ import { Projects } from './screens/Projects'
 import { Regressions } from './screens/Regressions'
 import { Run } from './screens/Run'
 import { Threshold } from './screens/Threshold'
+import { Workspace } from './screens/Workspace'
 import { setState, useStore } from './state/store'
 import './components/shell.css'
 
@@ -80,7 +81,8 @@ export default function App() {
           </div>
         </header>
 
-        <main className="content" id="main" key={screen}>
+        <main className={screen === 'workspace' ? 'content content--full' : 'content'} id="main" key={screen}>
+          {screen === 'workspace' && <Workspace onNavigate={navigate} />}
           {screen === 'projects' && <Projects onNavigate={navigate} />}
           {screen === 'run' && <Run onNavigate={navigate} />}
           {screen === 'experiment' && <Experiment onNavigate={navigate} />}
