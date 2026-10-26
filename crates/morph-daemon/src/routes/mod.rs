@@ -7,3 +7,4 @@ pub mod projects;
 pub mod regressions;
 pub mod runs;
 pub mod threshold;
+pub mod workspace;

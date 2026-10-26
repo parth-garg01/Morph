@@ -185,6 +185,42 @@ pub const ROUTES: &[(&str, &str, &str, &str)] = &[
         "Forget a connected project",
     ),
     (
+        "get",
+        "/projects/{project_id}/items",
+        "workspace",
+        "List a project's saved profiles and results, newest first",
+    ),
+    (
+        "get",
+        "/projects/{project_id}/items/{item_id}",
+        "workspace",
+        "Fetch one saved item with its body",
+    ),
+    (
+        "delete",
+        "/projects/{project_id}/items/{item_id}",
+        "workspace",
+        "Delete one saved item",
+    ),
+    (
+        "post",
+        "/projects/{project_id}/import",
+        "workspace",
+        "Recognise a profile, bundle or result file and file it in the project",
+    ),
+    (
+        "post",
+        "/projects/{project_id}/analyze",
+        "workspace",
+        "Start an analysis (probe, isolate, minimize, threshold); progress on /ws/analysis/{id}",
+    ),
+    (
+        "delete",
+        "/analysis/{analysis_id}",
+        "workspace",
+        "Stop a running analysis after its current trial",
+    ),
+    (
         "post",
         "/export/invariant",
         "export",

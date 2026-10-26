@@ -4,9 +4,10 @@ import { useCallback, useEffect, useState } from 'react'
 
 export const APP_BASE = '/app'
 
-export type ScreenId = 'projects' | 'run' | 'experiment' | 'threshold' | 'regressions' | 'environment'
+export type ScreenId = 'workspace' | 'projects' | 'run' | 'experiment' | 'threshold' | 'regressions' | 'environment'
 
 export const SCREENS: { id: ScreenId; label: string; hint: string }[] = [
+  { id: 'workspace', label: 'Workspace', hint: 'Load files, analyze, review' },
   { id: 'projects', label: 'Projects', hint: 'Choose what to run' },
   { id: 'run', label: 'Run', hint: 'Set conditions, run once' },
   { id: 'experiment', label: 'Experiment', hint: 'Isolate the cause' },
@@ -15,7 +16,7 @@ export const SCREENS: { id: ScreenId; label: string; hint: string }[] = [
   { id: 'environment', label: 'Environment', hint: 'Capture and compare' },
 ]
 
-export const DEFAULT_SCREEN: ScreenId = 'projects'
+export const DEFAULT_SCREEN: ScreenId = 'workspace'
 
 export function pathFor(screen: ScreenId): string {
   return `${APP_BASE}/${screen}`

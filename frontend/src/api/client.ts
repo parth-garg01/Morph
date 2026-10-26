@@ -1,4 +1,5 @@
 import type {
+  AnalyzeRequest,
   EnvironmentProfile,
   ExperimentResult,
   ExperimentStreamRequest,
@@ -16,6 +17,9 @@ import type {
   SavedProfileRef,
   ThresholdRequest,
   ThresholdResult,
+  ImportResult,
+  WorkspaceItem,
+  WorkspaceItemMeta,
 } from './types'
 
 // Same origin by default, on the versioned prefix the server really mounts
@@ -184,6 +188,25 @@ export const api = {
   deleteRegression: (id: string) =>
     request<{ status: string }>(`/regressions/${encodeURIComponent(id)}`, { method: 'DELETE' }),
 
+  // --- project workspace ---
+  listItems: (projectId: string) =>
+    request<WorkspaceItemMeta[]>(`/projects/${encodeURIComponent(projectId)}/items`),
+  getItem: (projectId: string, itemId: string) =>
+    request<WorkspaceItem>(`/projects/${encodeURIComponent(projectId)}/items/${encodeURIComponent(itemId)}`),
+  deleteItem: (projectId: string, itemId: string) =>
+    request<{ deleted: boolean }>(`/projects/${encodeURIComponent(projectId)}/items/${encodeURIComponent(itemId)}`, {
+      method: 'DELETE',
+    }),
+  importItem: (projectId: string, payload: { content: unknown; file_name?: string; name?: string; dry_run?: boolean }) =>
+    request<ImportResult>(`/projects/${encodeURIComponent(projectId)}/import`, json(payload)),
+  analyze: (projectId: string, payload: AnalyzeRequest) =>
+    request<{ analysis_id: string; status: string; command: string }>(
+      `/projects/${encodeURIComponent(projectId)}/analyze`,
+      json(payload),
+    ),
+  cancelAnalysis: (id: string) =>
+    request<{ cancelled: boolean }>(`/analysis/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+
   exportInvariant: (req: ExportInvariantRequest) =>
     request<ExportInvariantResponse>('/export/invariant', json(req)),
 }
@@ -191,7 +214,7 @@ export const api = {
 /** WebSocket URL for a job. Vite proxies /ws to the API in dev and a bundled
  *  same-origin deploy needs nothing else. When VITE_API_URL points at a separate
  *  host, the socket's host is derived from it (http -> ws, https -> wss). */
-export function jobSocketUrl(kind: 'experiment' | 'threshold', id: string): string {
+export function jobSocketUrl(kind: 'experiment' | 'threshold' | 'analysis', id: string): string {
   if (API_URL) {
     return `${API_URL.replace(/^http/, 'ws')}/ws/${kind}/${encodeURIComponent(id)}`
   }

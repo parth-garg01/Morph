@@ -27,6 +27,9 @@ pub struct RunRequest {
     env_overrides: BTreeMap<String, String>,
     #[serde(default = "local")]
     target: String,
+    /// File the result in this project's workspace.
+    #[serde(default)]
+    project_id: Option<String>,
 }
 
 fn timeout() -> f64 {
@@ -69,6 +72,7 @@ pub async fn run(State(state): State<Shared>, Body(req): Body<RunRequest>) -> Ap
     let force = state.opts.force_proxy || req.force_proxy;
     let cwd = req.cwd.clone();
     let command = req.command.clone();
+    let project_id = req.project_id.clone();
     let result = blocking(move || {
         let c = morph_runtime::Controller::new(force);
         let mut spec = RunSpec::new(req.command, req.timeout).cwd(req.cwd);
@@ -85,5 +89,13 @@ pub async fn run(State(state): State<Shared>, Body(req): Body<RunRequest>) -> Ap
             setup_error_message(&result, &command, cwd.as_deref()),
         ));
     }
+    let line = if result.passed {
+        "passed".to_string()
+    } else {
+        format!("failed (exit {:?})", result.exit_code)
+    };
+    let item = morph_projects::Item::new("run", "Run", serde_json::to_value(&result).unwrap_or_default())
+        .summary(format!("`{command}` {line}"));
+    crate::routes::workspace::file_result(project_id.as_deref(), item);
     Ok(Json(result))
 }

@@ -1,0 +1,316 @@
+/* Workspace: tree | open items | details, with tasks along the bottom. */
+
+.content.content--full {
+  max-width: none;
+  padding: 0;
+}
+
+.ws {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr) 280px;
+  grid-template-rows: minmax(0, 1fr) minmax(120px, 28vh);
+  grid-template-areas:
+    'tree center inspector'
+    'tree tasks tasks';
+  height: calc(100vh - 52px);
+  min-height: 520px;
+}
+
+.ws-tree {
+  grid-area: tree;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-4) var(--s-3);
+  border-right: 1px solid var(--line-1);
+  background: var(--bg-1);
+  overflow-y: auto;
+}
+
+.ws-tree__project {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  align-items: flex-start;
+}
+
+.ws-tree__actions {
+  display: flex;
+  gap: var(--s-2);
+}
+
+.ws-group summary {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-1) 0;
+  color: var(--fg-1);
+  cursor: pointer;
+  user-select: none;
+}
+
+.ws-group summary .faint {
+  margin-left: auto;
+}
+
+.ws-group ul {
+  list-style: none;
+  margin: 0 0 var(--s-2);
+  padding: 0 0 0 var(--s-4);
+}
+
+.ws-node {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: var(--s-1) var(--s-2);
+  border: 0;
+  border-left: 2px solid transparent;
+  border-radius: var(--r-1);
+  background: none;
+  color: var(--fg-0);
+  text-align: left;
+  cursor: pointer;
+}
+
+.ws-node:hover {
+  background: var(--bg-2);
+}
+
+.ws-node[aria-current='true'] {
+  background: var(--bg-2);
+  border-left-color: var(--accent);
+}
+
+.ws-node__name,
+.ws-node__sum {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.ws-node__sum {
+  font-size: var(--t-xs);
+}
+
+.ws-center {
+  grid-area: center;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+
+.ws-center__error {
+  margin: var(--s-3) var(--s-4) 0;
+}
+
+.ws-tabs {
+  display: flex;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line-1);
+}
+
+.ws-tab {
+  display: flex;
+  align-items: center;
+  border-right: 1px solid var(--line-1);
+  border-bottom: 2px solid transparent;
+}
+
+.ws-tab[aria-selected='true'] {
+  border-bottom-color: var(--accent);
+  background: var(--bg-1);
+}
+
+.ws-tab__name,
+.ws-tab__close {
+  border: 0;
+  background: none;
+  color: var(--fg-1);
+  cursor: pointer;
+  padding: var(--s-2) var(--s-3);
+  white-space: nowrap;
+}
+
+.ws-tab[aria-selected='true'] .ws-tab__name {
+  color: var(--fg-0);
+}
+
+.ws-tab__close {
+  padding-left: 0;
+}
+
+.ws-center__body {
+  flex: 1;
+  overflow: auto;
+  padding: var(--s-4) var(--s-5);
+}
+
+.ws-view__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+
+.ws-verdict {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.ws-row {
+  cursor: pointer;
+}
+
+.ws-row:hover,
+.ws-row:focus-visible {
+  background: var(--bg-2);
+  outline: none;
+}
+
+.ws-steps,
+.ws-task__steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.ws-steps li,
+.ws-task__steps li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.ws-inspector {
+  grid-area: inspector;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  padding: var(--s-4);
+  border-left: 1px solid var(--line-1);
+  overflow-y: auto;
+}
+
+.ws-inspector__delete {
+  align-self: flex-start;
+}
+
+.ws-tasks {
+  grid-area: tasks;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  border-top: 1px solid var(--line-1);
+  background: var(--bg-1);
+  overflow-y: auto;
+}
+
+.ws-panel-title {
+  margin: 0;
+  font-size: var(--t-sm);
+  font-weight: 500;
+  color: var(--fg-1);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.ws-task {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-2) var(--s-3);
+  border: 1px solid var(--line-1);
+  border-radius: var(--r-2);
+}
+
+.ws-task__head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.ws-task__head .btn:first-of-type {
+  margin-left: auto;
+}
+
+.ws-empty {
+  max-width: 460px;
+  margin: 12vh auto 0;
+  text-align: center;
+}
+
+.ws-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-6) var(--s-4);
+  border: 1px dashed var(--line-3);
+  border-radius: var(--r-2);
+  color: var(--fg-1);
+  text-align: center;
+  cursor: pointer;
+}
+
+.ws-drop:hover {
+  border-color: var(--accent);
+  color: var(--fg-0);
+}
+
+.ws-steps-pick {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ws-dialog__actions {
+  justify-content: flex-end;
+}
+
+@media (max-width: 1280px) {
+  .ws {
+    grid-template-columns: 230px minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto minmax(110px, 24vh);
+    grid-template-areas:
+      'tree center'
+      'tree inspector'
+      'tree tasks';
+  }
+
+  .ws-inspector {
+    max-height: 26vh;
+    border-left: 0;
+    border-top: 1px solid var(--line-1);
+  }
+}
+
+@media (max-width: 900px) {
+  .ws {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(360px, auto) auto auto;
+    grid-template-areas: 'tree' 'center' 'inspector' 'tasks';
+    height: auto;
+  }
+
+  .ws-inspector {
+    max-height: none;
+  }
+
+  .ws-tree,
+  .ws-inspector {
+    border: 0;
+    border-bottom: 1px solid var(--line-1);
+  }
+}
