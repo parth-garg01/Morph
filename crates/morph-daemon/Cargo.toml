@@ -33,7 +33,7 @@ futures-util = "0.3"
 morph-corpus.workspace = true
 tower = { version = "0.5", features = ["util"] }
 http-body-util = "0.1"
-tokio-tungstenite = "0.24"
+tokio-tungstenite = "0.29"
 
 [lints]
 workspace = true
