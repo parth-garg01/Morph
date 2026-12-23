@@ -36,7 +36,7 @@ serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }
 serde_yaml = "0.9"
 schemars = { version = "0.8", features = ["preserve_order", "indexmap2"] }
-statrs = "0.17"
+statrs = "0.19"
 rand = "0.8"
 rand_chacha = "0.3"
 rand_distr = "0.4"
